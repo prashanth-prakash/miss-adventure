@@ -225,7 +225,7 @@ section.view h2{font-size:34px;margin-bottom:6px}
 .tlp .nm{font-weight:600;font-size:15px}
 .tlp .nm i{font-weight:400;color:var(--mute)}
 .tlp .mt{font-size:13px;color:var(--mute)}
-.tlp a.btnlike{white-space:nowrap;text-decoration:none;color:inherit;min-height:36px;font-size:13px}
+.tlp a.btnlike{flex:0 0 auto;white-space:nowrap;text-decoration:none;color:inherit;min-height:36px;font-size:13px}
 .tlrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 .tlrow input{width:20px;height:20px}
 .tlrow small{color:var(--mute);margin-left:auto}
@@ -860,7 +860,7 @@ const fmtMonth = d => d ? new Date(d+"T12:00:00").toLocaleDateString("en-US",{mo
 function tlPlacesHTML(id){ const doc=S.tlp && S.tlp[id]; const ps=(doc&&doc.places)||[]; if(!ps.length) return "";
   const sorted=[...ps].sort((a,b)=>(b.n-a.n)||String(b.last).localeCompare(String(a.last))); const show=sorted.slice(0, S.tlAll===id?sorted.length:12);
   return `<h4 style="margin:14px 0 0">Places you've been <span class="meta" style="font-weight:400">(from your Timeline, only on this phone)</span></h4><ul class="picks tlp">${show.map(p=>{ const g=p.name?"":guessName(p); const nm=p.name?esc(p.name):(g?`<i>probably</i> ${esc(g)}`:`<i>Unnamed place</i>`);
-    return `<li><div><div class="nm">${nm}</div><div class="mt">${p.n} visit${p.n>1?"s":""}${p.last?` · last ${esc(fmtMonth(p.last))}`:""}${p.ms?` · ${fmtHrs(p.ms)}`:""}${p.addr?` · ${esc(p.addr)}`:""}</div></div><a class="btnlike" href="${esc(mapsUrl(p))}" target="_blank" rel="noopener">Open in Google Maps</a></li>`; }).join("")}</ul>${sorted.length>show.length?`<button data-tl-all="${id}" style="margin-top:8px">Show all ${sorted.length}</button>`:""}`; }
+    return `<li><div><div class="nm">${nm}</div><div class="mt">${p.n} visit${p.n>1?"s":""}${p.last?` · last ${esc(fmtMonth(p.last))}`:""}${p.ms?` · ${fmtHrs(p.ms)}`:""}${p.addr?` · ${esc(p.addr)}`:""}</div></div><a class="btnlike" href="${esc(mapsUrl(p))}" target="_blank" rel="noopener" aria-label="Open in Google Maps">Open in Maps</a></li>`; }).join("")}</ul>${sorted.length>show.length?`<button data-tl-all="${id}" style="margin-top:8px">Show all ${sorted.length}</button>`:""}`; }
 let TL=null, TLV=null;
 function renderTlPreview(){
   const rows=[...TL.entries()].sort((a,b)=>(b[1].stays-a[1].stays)||(b[1].pass-a[1].pass));
