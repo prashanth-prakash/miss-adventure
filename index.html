@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#41b6e6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Miss-adventure">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Miss-adventure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7fafc,#0c1520);--card:light-dark(#ffffff,#132131);--ink:light-dark(#0f1b2d,#eaf1f7);--mute:light-dark(#556578,#9fb0c2);--line:light-dark(#d9e3ec,#243549);--blue:#41b6e6;--blued:light-dark(#1f7fa8,#7fd0f2);--red:#e4002b;--land:light-dark(#e9eef3,#1a2a3c);--visit:light-dark(#9fd9f2,#1f6f93);--lake:light-dark(#d4effb,#0f2c40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--red);border-color:var(--red);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#0b2233;padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.stars{display:flex;gap:4px}.stars svg{width:16px;height:16px}
+header h1{font-size:40px;color:#0b2233}
+@media(max-width:600px){header h1{font-size:30px;white-space:nowrap}.chip{padding:4px 10px;font-size:13px}.chip b{font-size:18px}header .week{gap:6px}header .pri{min-height:40px}}
+.week{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0b2233;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.chip b{font-family:"Big Shoulders Display";font-size:22px;line-height:1}
+.chip.done{background:var(--red);color:#fff}
+header .pri{box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.stripe{height:10px;background:linear-gradient(#fff 0 0) top/100% 3px no-repeat,var(--bg)}
+</style>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="stars" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path fill="#e4002b" d="M12 1l2.6 7.1L22 6.5l-5 5.5 5 5.5-7.4-1.6L12 23l-2.6-7.1L2 17.5l5-5.5-5-5.5 7.4 1.6z"/></svg>
+        <svg viewBox="0 0 24 24"><path fill="#e4002b" d="M12 1l2.6 7.1L22 6.5l-5 5.5 5 5.5-7.4-1.6L12 23l-2.6-7.1L2 17.5l5-5.5-5-5.5 7.4 1.6z"/></svg>
+        <svg viewBox="0 0 24 24"><path fill="#e4002b" d="M12 1l2.6 7.1L22 6.5l-5 5.5 5 5.5-7.4-1.6L12 23l-2.6-7.1L2 17.5l5-5.5-5-5.5 7.4 1.6z"/></svg>
+        <svg viewBox="0 0 24 24"><path fill="#e4002b" d="M12 1l2.6 7.1L22 6.5l-5 5.5 5 5.5-7.4-1.6L12 23l-2.6-7.1L2 17.5l5-5.5-5-5.5 7.4 1.6z"/></svg>
+      </div>
+      <h1>Miss-adventure</h1>
+    </div>
+    <div class="week">
+      <span class="chip" id="wkChip">This week: <b id="wkState">open</b></span>
+      <span class="chip">Streak <b id="streak">0</b> wks</span>
+      <span class="chip">Hoods <b id="hoodCt">0</b>/77</span>
+      <span class="chip">Points <b id="pts">0</b></span>
+      <button class="pri" id="logBtn">Log an adventure</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.plan{background:var(--card);border-bottom:1px solid var(--line)}
+.plan .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:10px;font-size:15px}
+.plan strong{color:var(--red)}
+.plan .grow{flex:1 1 260px}
+.plan button{min-height:38px;font-size:14px}
+#status{font-size:13px;color:var(--mute)}
+</style>
+<div class="plan">
+  <div class="wrap">
+    <div class="grow" id="planLine">Loading your notes…</div>
+    <button id="freezeBtn" class="hide">Use this month's freeze</button>
+    <span id="status"></span>
+  </div>
+</div>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:12px 14px;text-decoration:none;color:var(--mute);font-weight:700;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--red)}
+main{padding:20px 0 60px}
+section.view h2{font-size:34px;margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 16px}
+</style>
+<nav aria-label="Views"><div class="wrap">
+  <a href="#map">Map</a><a href="#events">Events</a><a href="#journal">Journal</a><a href="#saved">Saved</a><a href="#hoods">Neighborhoods</a><a href="#food">Food</a><a href="#taste">What I like</a>
+</div></nav>
+
+<main><div class="wrap">
+
+<style>
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px}
+@media(max-width:860px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:relative;background:light-dark(#f1f4f7,#0f1a26);border-radius:16px;overflow:hidden;height:min(78vh,720px);border:1px solid var(--line);touch-action:none}
+#map{width:100%;height:100%;display:block;cursor:grab}
+#map #lakeP{fill:var(--lake);stroke:none}
+#map path{fill:var(--land);stroke:light-dark(#fff,#0c1520);stroke-width:1.2;vector-effect:non-scaling-stroke}
+#map path.v{fill:var(--visit)}
+#map path.hl{fill:#ffd2da;stroke:var(--red)}
+#map path:hover{filter:brightness(.95)}
+#map text{font-weight:700;fill:var(--mute);pointer-events:none;paint-order:stroke;stroke:var(--land);stroke-width:3px;text-anchor:middle}
+#map .pin-log{fill:var(--red);stroke:#fff;vector-effect:non-scaling-stroke;stroke-width:2;cursor:pointer}
+#map .pin-food{fill:#2f9e6b;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke;cursor:pointer}
+#map path.sA{fill:light-dark(#cfeedd,#1d4a36)}#map path.sB{fill:light-dark(#e6f2c9,#3a4a20)}#map path.sC{fill:light-dark(#fbe7b5,#5a4614)}#map path.sD{fill:light-dark(#f8c9a8,#6a3416)}#map path.sF{fill:light-dark(#f2a7a7,#6e1f24)}
+#map .pin-ev{fill:#fff;stroke:var(--blued);stroke-width:3;vector-effect:non-scaling-stroke;cursor:pointer}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;padding:0;font-size:20px}
+.lake{position:absolute;right:18px;bottom:40%;font-family:"Big Shoulders Display";font-size:22px;color:var(--blued);opacity:.7;pointer-events:none;writing-mode:vertical-rl}
+.pickbar{position:absolute;left:10px;right:64px;top:10px;background:var(--red);color:#fff;padding:10px 14px;border-radius:10px;font-weight:700}
+.side{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{font-size:24px;margin-bottom:4px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.meta{font-size:14px;color:var(--mute)}
+</style>
+<section class="view" id="v-map">
+  <div class="mapgrid">
+    <div class="mapbox" id="mapbox">
+      <svg id="map" role="img" aria-label="Map of Chicago's 77 community areas"></svg>
+      <div class="lake" aria-hidden="true">Lake Michigan</div>
+      <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset map" style="font-size:14px">Fit</button><button id="zme" aria-label="Show my location" style="font-size:12px">Me</button><button id="zhome" aria-label="Set home" style="font-size:12px">Home</button><button id="zsafe" aria-pressed="false" aria-label="Color by safety" style="font-size:12px">Safety</button></div>
+      <div class="pickbar hide" id="pickbar"><span id="pickMsg">Tap where you went</span> <button id="pickGps" class="hide" style="min-height:32px;margin-left:8px;color:var(--ink)">Use my location</button> <button id="pickCancel" style="min-height:32px;margin-left:8px;color:var(--ink)">Cancel</button></div>
+    </div>
+    <div class="side">
+      <div class="card" id="mapInfo">
+        <h3>Your city so far</h3>
+        <p class="meta" style="margin:0 0 8px">Blue areas are neighborhoods you've explored. Tap any area or pin for details.</p>
+        <div class="key"><span><i style="background:var(--visit)"></i>Explored</span><span><i style="background:var(--red)"></i>Adventure</span><span><i style="border:3px solid var(--blued);width:12px;height:12px"></i>Upcoming event</span><span><i style="background:#2f9e6b"></i>Food spot</span></div><p class="meta hide" id="safeKey" style="margin:8px 0 0">Safety view: violent crimes per 1,000 residents, last 12 months (Chicago Police data, through Oct 2026). Green A is lowest, red F highest. It varies block by block, and the Loop and Near North Side look worse per resident because few people live there relative to visitors.</p>
+      </div>
+      <div class="card" id="detail"><p class="meta" style="margin:0">Nothing selected.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.evtools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.evtools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.evlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.ev{display:flex;flex-direction:column;gap:6px}
+.ev .when{font-family:"Big Shoulders Display";font-size:20px;color:var(--red)}
+.ev h3{font-size:22px}
+.ev .why{margin:0;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:light-dark(#e3f4fb,#173447);color:var(--blued)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.row button{min-height:40px;font-size:14px;padding:0 12px}
+.ev.no{opacity:.45}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:14px;color:var(--mute);text-align:center}
+</style>
+<section class="view hide" id="v-events">
+  <h2>Picked for you</h2>
+  <p class="sub">Curated weekly from event listings, based on your taste profile and what you rate highly. Pick one by Thursday.</p>
+  <div class="row" style="margin:0 0 12px"><button class="pri" id="addEvBtn">Add an event I found</button><span class="meta" id="evUpdated" style="align-self:center"></span></div>
+  <div class="evtools" role="group" aria-label="Filter events">
+    <button data-f="week" aria-pressed="true">This week</button>
+    <button data-f="all" aria-pressed="false">All upcoming</button>
+    <button data-f="yes" aria-pressed="false">Interested</button>
+  </div>
+  <div class="evlist" id="evlist"></div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-family:"Big Shoulders Display";font-size:40px;line-height:1;color:var(--red)}
+.stat span{font-size:14px;color:var(--mute)}
+.entries{display:flex;flex-direction:column;gap:12px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.entry .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.entry h3{font-size:24px}
+.entry .enj{border-left:4px solid var(--blue);padding-left:10px;margin:0;font-style:italic}
+.media{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
+.media img,.media video{height:180px;border-radius:10px;scroll-snap-align:start;flex:none;max-width:85%;object-fit:cover;background:var(--land)}
+.rate{color:var(--red);letter-spacing:2px;font-weight:700}
+</style>
+<section class="view hide" id="v-journal">
+  <h2>Journal</h2>
+  <p class="sub">Every outing, rated honestly. The one line about what you actually enjoyed is the part that teaches you what you like.</p>
+  <div class="stats" id="stats"></div>
+  <div class="entries" id="entries"></div>
+</section>
+
+<section class="view hide" id="v-saved">
+  <h2>Saved adventures</h2>
+  <p class="sub">Things to do again, events and spots you bookmarked, and ideas of your own. When a week has no plan, start here.</p>
+  <div class="row" style="margin:0 0 14px"><button class="pri" id="newIdea">New custom adventure</button></div>
+  <div class="foodgrid" id="ideas"></div>
+</section>
+
+<style>
+.hoodtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+@media(max-width:760px){.hoodtop{grid-template-columns:minmax(0,1fr)}}
+.bar{height:14px;background:var(--land);border-radius:999px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--blue)}
+.hoodgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px}
+.hood{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;font-weight:600;min-height:48px}
+.hood.v{background:var(--visit);border-color:transparent}
+.hood small{color:var(--mute);font-weight:400}
+.hood.v small{color:inherit}
+#surprise h3{font-size:30px;color:var(--red)}
+</style>
+<section class="view hide" id="v-hoods">
+  <h2>77 neighborhoods</h2>
+  <p class="sub">Chicago's official community areas. Logging an adventure with a map pin checks one off automatically; you can also tick them here.</p>
+  <div class="hoodtop">
+    <div class="card"><h3 id="hoodPct">0 of 77</h3><div class="bar"><i id="hoodBar" style="width:0%"></i></div><p class="meta" style="margin:0">Next milestone: <span id="hoodNext">5</span></p></div>
+    <div class="card" id="surprise"><p class="meta" style="margin:0 0 6px">Check out this neighborhood</p><h3 id="sName">Tap below</h3><p id="sHint" style="margin:6px 0"></p><div class="row"><button class="pri" id="sPick">Pick one for me</button><button id="sPlan" class="hide">Make it this week's plan</button><button id="sShow" class="hide">Show on map</button></div></div>
+  </div>
+  <div class="hoodgrid" id="hoodgrid"></div>
+</section>
+
+<style>
+.foodgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.fd h3{font-size:22px}.fd .lvl{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:#2f9e6b;color:#fff}
+.fd.fav{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+</style>
+<section class="view hide" id="v-food">
+  <h2>Veg-friendly spots</h2>
+  <p class="sub">Places to pop into for a quick bite or a drink with real vegetarian options. The goal: try a few, then make one your regular. The curator adds new finds each week.</p>
+  <div class="evtools" role="group" aria-label="Filter food"><button data-ff="all" aria-pressed="true">All</button><button data-ff="bar" aria-pressed="false">Bars</button><button data-ff="quick" aria-pressed="false">Quick bites</button><button data-ff="untried" aria-pressed="false">Not tried yet</button><button data-ff="fav" aria-pressed="false">My spots</button></div>
+  <div class="foodgrid" id="foodlist"></div>
+</section>
+
+<style>
+.tastegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.tastegrid{grid-template-columns:minmax(0,1fr)}}
+.trow{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px;margin:8px 0}
+.trow .bar{margin:0}
+textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-size:16px}
+.enjoys{margin:0;padding-left:18px}
+</style>
+<section class="view hide" id="v-taste">
+  <h2>What I actually like</h2>
+  <p class="sub">Built from your ratings. Give it a few months and patterns show up.</p>
+  <div class="tastegrid">
+    <div class="card"><h3>Average rating by kind</h3><div id="tbars"></div></div>
+    <div class="card"><h3>Lines worth remembering</h3><ul class="enjoys" id="enjoys"></ul></div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>Taste profile</h3>
+      <p class="meta" style="margin:0 0 8px">The weekly event curator reads this, plus your ratings and the events you mark "Not for me". Edit it whenever your taste shifts.</p>
+      <textarea id="tasteTxt" aria-label="Taste profile"></textarea>
+      <div class="row"><button class="pri" id="tasteSave">Save profile</button><button id="fbCopy">Copy feedback for the curator</button><span class="meta" id="tasteMsg"></span></div>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>Your data</h3>
+      <p class="meta" style="margin:0 0 8px">Everything you log stays on this phone. Export a backup now and then (it includes your photos), and keep it somewhere safe like iCloud Drive or Google Drive. Deleting the app or clearing the browser's site data erases it.</p>
+      <div class="row"><button class="pri" id="bkExport">Export backup</button><label class="hood" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600">Import backup<input type="file" id="bkImport" accept="application/json,.json" style="display:none"></label><button id="evRefresh">Check for new events</button></div>
+      <p class="meta" id="bkMsg" style="margin:8px 0 0"></p>
+    </div>
+  </div>
+</section>
+
+</div></main>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(5,12,20,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet form{background:var(--card);width:min(640px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px 24px}
+@media(min-width:700px){.sheet{align-items:center}.sheet form{border-radius:18px}}
+.sheet h2{font-size:32px;margin-bottom:10px}
+.f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;font-weight:600;font-size:14px}
+.f input,.f select,.f textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);font-size:16px;font-weight:400}
+.f textarea{min-height:80px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.checks label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--red)}
+.stars5{display:flex;gap:4px}
+.stars5 button{width:44px;padding:0;font-size:20px;color:var(--mute)}
+.stars5 button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.thumbs div{position:relative}
+.thumbs img,.thumbs video{width:84px;height:84px;object-fit:cover;border-radius:8px}
+.thumbs button{position:absolute;top:2px;right:2px;min-height:28px;width:28px;padding:0;font-size:14px}
+.err{color:var(--red);font-weight:600;font-size:14px}
+</style>
+<div class="sheet hide" id="sheet">
+  <form id="form" novalidate>
+    <h2 id="fTitle">Log an adventure</h2>
+    <label class="f">What did you do?<input id="fName" required maxlength="120" placeholder="Poetry night at the South Asia Institute"></label>
+    <div class="two">
+      <label class="f">Date<input id="fDate" type="date" required></label>
+      <label class="f">Kind<select id="fCat"></select></label>
+    </div>
+    <label class="f">Place<input id="fPlace" maxlength="120" placeholder="Venue or street"></label>
+    <div class="two">
+      <label class="f">Neighborhood<select id="fHood"><option value="">Not set</option></select></label>
+      <div class="f">Map pin<span class="row" style="padding:0;margin:0;flex-wrap:nowrap"><button type="button" id="fGps" style="flex:1;padding:0 8px">Use my location</button><button type="button" id="fPin" style="flex:1;padding:0 8px">Pick on map</button></span></div>
+    </div>
+    <p class="meta" id="fPinTxt" style="margin:-6px 0 12px"></p>
+    <div class="checks">
+      <label><input type="checkbox" id="fSolo">Went solo</label>
+      <label><input type="checkbox" id="fMet">Met someone new</label>
+      <label><input type="checkbox" id="fPart">Took part, not just watched</label>
+    </div>
+    <div class="f">Would I do it again?<div class="stars5" id="fRate"></div></div>
+    <label class="f">What I actually enjoyed<input id="fEnj" maxlength="200" placeholder="One honest line"></label>
+    <label class="f">Notes<textarea id="fNotes" maxlength="2000"></textarea></label>
+    <div class="f">Photos or video<input type="file" id="fFiles" accept="image/*,video/*" multiple><div class="thumbs" id="fThumbs"></div></div>
+    <p class="err" id="fErr"></p>
+    <div class="row"><button class="pri" type="submit" id="fSave">Save</button><button type="button" id="fCancel">Cancel</button><button type="button" id="fDel" class="hide" style="margin-left:auto;color:var(--red)">Delete</button></div>
+  </form>
+</div>
+
+<div class="sheet hide" id="evSheet">
+  <form id="evForm" novalidate>
+    <h2 id="eTitleH">Add an event</h2>
+    <label class="f">Event<input id="eName" maxlength="140" placeholder="Paste or type the event name"></label>
+    <div class="two"><label class="f">Date<input id="eDate" type="date"></label><label class="f">Time<input id="eTime" maxlength="40" placeholder="8:00 PM"></label></div>
+    <label class="f">Venue<input id="eVenue" maxlength="120"></label>
+    <label class="f">Link (Instagram post, ticket page…)<input id="eUrl" type="url" inputmode="url" maxlength="500" placeholder="https://www.instagram.com/p/…"></label>
+    <div class="two"><label class="f">Kind<select id="eCat"></select></label><label class="f">Neighborhood<select id="eHood"><option value="">Not set</option></select></label></div>
+    <div class="f">Location<span class="row" style="padding:0;margin:0;flex-wrap:nowrap"><button type="button" id="eGps" style="flex:1;padding:0 8px">Use my location</button><button type="button" id="ePin" style="flex:1;padding:0 8px">Pick on map</button></span></div>
+    <p class="meta" id="ePinTxt" style="margin:-6px 0 12px"></p>
+    <label class="f">Notes<textarea id="eNotes" maxlength="1000"></textarea></label>
+    <p class="err" id="eErr"></p>
+    <div class="row"><button class="pri" type="submit">Save event</button><button type="button" id="eCancel">Cancel</button><button type="button" id="eDel" class="hide" style="margin-left:auto;color:var(--red)">Delete</button></div>
+  </form>
+</div>
+
+<div class="sheet hide" id="ideaSheet">
+  <form id="ideaForm" novalidate>
+    <h2>Custom adventure</h2>
+    <label class="f">What's the idea?<input id="iName" maxlength="120" placeholder="Walk the 606 at sunset, then tacos"></label>
+    <div class="two"><label class="f">Kind<select id="iCat"></select></label><label class="f">Neighborhood<select id="iHood"><option value="">Anywhere</option></select></label></div>
+    <label class="f">Notes<textarea id="iNotes" maxlength="1000"></textarea></label>
+    <p class="err" id="iErr"></p>
+    <div class="row"><button class="pri" type="submit">Save idea</button><button type="button" id="iCancel">Cancel</button></div>
+  </form>
+</div>
+
+<script>
+const HOODS = [{"id":1,"n":"Rogers Park","r":[[[-87.65456,41.99817],[-87.67684,41.99796],[-87.68193,42.00905],[-87.68414,42.01532],[-87.68465,42.01948],[-87.67312,42.01939],[-87.67706,42.02304],[-87.66513,42.02295],[-87.66465,42.02161],[-87.66401,42.02133],[-87.66398,42.01908],[-87.66328,42.01843],[-87.66101,42.01203],[-87.65646,42.00742],[-87.65506,42.0069],[-87.65584,42.00631],[-87.65739,42.00628],[-87.65742,42.00562],[-87.65671,42.0043],[-87.65729,42.00421],[-87.6569,42.0026],[-87.65456,41.99817]]]},{"id":2,"n":"West Ridge","r":[[[-87.68465,42.01948],[-87.68414,42.01532],[-87.68176,42.00865],[-87.67684,41.99796],[-87.67501,41.99799],[-87.67485,41.99076],[-87.68967,41.9905],[-87.68945,41.98317],[-87.7069,41.98308],[-87.70985,41.99281],[-87.71067,41.99729],[-87.70945,41.99739],[-87.70901,42.01913],[-87.68465,42.01948]]]},{"id":3,"n":"Uptown","r":[[[-87.64102,41.9548],[-87.66225,41.95438],[-87.66447,41.95796],[-87.66595,41.96163],[-87.67398,41.96153],[-87.67441,41.9761],[-87.65126,41.97646],[-87.64614,41.97784],[-87.64666,41.97744],[-87.64614,41.97286],[-87.64503,41.9708],[-87.64263,41.96835],[-87.64327,41.96831],[-87.64297,41.96806],[-87.64256,41.9683],[-87.64049,41.96692],[-87.63743,41.96604],[-87.63199,41.96507],[-87.63096,41.96842],[-87.63163,41.96876],[-87.63182,41.96815],[-87.63197,41.96854],[-87.63106,41.96875],[-87.63192,41.96577],[-87.63167,41.96404],[-87.631,41.96323],[-87.63145,41.96245],[-87.63422,41.96138],[-87.63664,41.95954],[-87.6401,41.95967],[-87.6403,41.95919],[-87.64074,41.96079],[-87.63732,41.96049],[-87.63583,41.96138],[-87.63541,41.96249],[-87.63685,41.96288],[-87.64212,41.96183],[-87.64161,41.9594],[-87.64102,41.95935],[-87.64163,41.95933],[-87.64175,41.95836],[-87.64102,41.9548]]]},{"id":4,"n":"Lincoln Square","r":[[[-87.67441,41.9761],[-87.67398,41.96153],[-87.69475,41.96127],[-87.69578,41.96337],[-87.70322,41.97124],[-87.7069,41.98308],[-87.68945,41.98317],[-87.68967,41.9905],[-87.67471,41.99076],[-87.67441,41.9761]]]},{"id":5,"n":"North Center","r":[[[-87.67336,41.93234],[-87.68284,41.93223],[-87.68348,41.93342],[-87.68549,41.9338],[-87.68849,41.93643],[-87.69015,41.9367],[-87.69149,41.93879],[-87.69363,41.94026],[-87.6954,41.9431],[-87.69686,41.95001],[-87.69455,41.95392],[-87.69427,41.95703],[-87.69475,41.96127],[-87.67398,41.96153],[-87.67336,41.93234]]]},{"id":6,"n":"Lake View","r":[[[-87.64102,41.9548],[-87.63755,41.94743],[-87.633,41.9424],[-87.63371,41.94222],[-87.63449,41.94319],[-87.6359,41.94297],[-87.63736,41.94579],[-87.64002,41.9464],[-87.64111,41.9476],[-87.64213,41.94786],[-87.64005,41.94595],[-87.64046,41.94483],[-87.63872,41.94294],[-87.63835,41.94129],[-87.63712,41.93983],[-87.63695,41.94026],[-87.63682,41.93976],[-87.63547,41.93973],[-87.63445,41.94186],[-87.634,41.94162],[-87.6321,41.93584],[-87.63044,41.93367],[-87.63066,41.93253],[-87.63073,41.93306],[-87.6316,41.93258],[-87.634,41.93301],[-87.67336,41.93234],[-87.67398,41.96153],[-87.66595,41.96163],[-87.66447,41.95796],[-87.66225,41.95438],[-87.64102,41.9548]]]},{"id":7,"n":"Lincoln Park","r":[[[-87.63182,41.93258],[-87.63107,41.93259],[-87.63069,41.93187],[-87.63091,41.92932],[-87.6296,41.92658],[-87.63027,41.92575],[-87.62994,41.92355],[-87.629,41.92275],[-87.62834,41.92307],[-87.62949,41.92244],[-87.62854,41.92103],[-87.6277,41.92136],[-87.62893,41.92082],[-87.62796,41.9195],[-87.62733,41.91975],[-87.62842,41.91917],[-87.62735,41.918],[-87.6268,41.91825],[-87.62791,41.9176],[-87.62671,41.91644],[-87.62609,41.91684],[-87.62681,41.91629],[-87.6231,41.91374],[-87.62062,41.91379],[-87.62057,41.91337],[-87.62021,41.91456],[-87.62099,41.91479],[-87.62033,41.91478],[-87.6205,41.91336],[-87.62293,41.91267],[-87.62446,41.91157],[-87.62657,41.91167],[-87.62712,41.91125],[-87.65668,41.91078],[-87.65865,41.91471],[-87.66113,41.91618],[-87.66377,41.91568],[-87.66453,41.9177],[-87.6681,41.92203],[-87.67216,41.92281],[-87.67426,41.92439],[-87.67494,41.92666],[-87.67971,41.92846],[-87.6808,41.93064],[-87.68284,41.93215],[-87.634,41.93301],[-87.63182,41.93258]]]},{"id":8,"n":"Near North Side","r":[[[-87.62446,41.91157],[-87.62509,41.90911],[-87.62372,41.90405],[-87.62187,41.90205],[-87.61923,41.9011],[-87.61369,41.89313],[-87.61203,41.89333],[-87.61015,41.89623],[-87.60243,41.89637],[-87.60235,41.89326],[-87.60982,41.89315],[-87.6098,41.89222],[-87.60071,41.89244],[-87.59855,41.89227],[-87.59852,41.89145],[-87.60954,41.89101],[-87.60955,41.88931],[-87.61123,41.88931],[-87.61144,41.89063],[-87.61987,41.89047],[-87.61264,41.89021],[-87.61255,41.88963],[-87.61397,41.88841],[-87.62509,41.88891],[-87.62762,41.88751],[-87.63562,41.88745],[-87.63759,41.88623],[-87.63877,41.88716],[-87.63944,41.88923],[-87.64151,41.89197],[-87.64407,41.89414],[-87.64423,41.89664],[-87.64489,41.89769],[-87.64879,41.89809],[-87.6519,41.90001],[-87.65589,41.90117],[-87.65829,41.90504],[-87.65749,41.90909],[-87.65923,41.90907],[-87.65895,41.90985],[-87.65686,41.91078],[-87.62446,41.91157]]]},{"id":9,"n":"Edison Park","r":[[[-87.80676,42.00084],[-87.80682,41.99539],[-87.81033,41.99542],[-87.81035,41.99712],[-87.82141,41.99685],[-87.82125,42.01136],[-87.81973,42.01139],[-87.82007,42.01557],[-87.82123,42.01554],[-87.82121,42.01864],[-87.80655,42.01896],[-87.80676,42.00084]]]},{"id":10,"n":"Norwood Park","r":[[[-87.78002,41.99741],[-87.78285,41.9974],[-87.78287,41.99616],[-87.77782,41.99386],[-87.77804,41.9829],[-87.78773,41.9829],[-87.78801,41.96889],[-87.80252,41.96877],[-87.80254,41.9683],[-87.80716,41.96827],[-87.80707,41.97454],[-87.81692,41.97429],[-87.81695,41.97066],[-87.81899,41.97061],[-87.8194,41.97422],[-87.82674,41.97403],[-87.82674,41.97314],[-87.83173,41.97306],[-87.83172,41.97395],[-87.83342,41.97392],[-87.83363,41.97537],[-87.83663,41.97531],[-87.83658,41.9864],[-87.82333,41.98451],[-87.82141,41.99685],[-87.81035,41.99712],[-87.81033,41.99542],[-87.80682,41.99539],[-87.80676,42.00084],[-87.80539,42.00086],[-87.80529,42.0015],[-87.80108,42.00154],[-87.80109,42.00087],[-87.79966,42.00087],[-87.79948,41.99999],[-87.79714,42.00001],[-87.79712,42.00094],[-87.79117,42.00098],[-87.78807,41.99965],[-87.78559,41.99972],[-87.78306,42.00008],[-87.78151,42.00296],[-87.78068,42.00261],[-87.78029,42.00161],[-87.78002,41.99741]]]},{"id":11,"n":"Jefferson Park","r":[[[-87.75264,41.96797],[-87.76748,41.96778],[-87.7675,41.96869],[-87.78801,41.96841],[-87.78773,41.9829],[-87.77804,41.9829],[-87.77782,41.99386],[-87.78287,41.99616],[-87.78285,41.9974],[-87.78002,41.99741],[-87.77949,41.99671],[-87.77671,41.99725],[-87.77587,41.99666],[-87.77358,41.99706],[-87.77155,41.9965],[-87.77137,41.99491],[-87.7737,41.99312],[-87.7729,41.99179],[-87.77093,41.99143],[-87.77174,41.9901],[-87.77048,41.98906],[-87.76796,41.98877],[-87.7669,41.99001],[-87.76576,41.99014],[-87.76415,41.98936],[-87.7621,41.99014],[-87.76159,41.98879],[-87.76229,41.98795],[-87.76067,41.98797],[-87.75506,41.97729],[-87.75519,41.9725],[-87.75281,41.97249],[-87.75264,41.96797]]]},{"id":12,"n":"Forest Glen","r":[[[-87.76919,42.00489],[-87.76579,42.00333],[-87.76547,42.00374],[-87.76754,42.00471],[-87.76746,42.00832],[-87.76166,42.00827],[-87.76227,42.00169],[-87.7529,41.9973],[-87.72642,41.99725],[-87.73186,41.99009],[-87.73287,41.99008],[-87.73418,41.98829],[-87.73841,41.98632],[-87.73831,41.98271],[-87.74699,41.98263],[-87.74826,41.98368],[-87.74752,41.96848],[-87.74772,41.96803],[-87.75264,41.96797],[-87.75281,41.97249],[-87.75519,41.9725],[-87.75506,41.97729],[-87.76067,41.98797],[-87.76229,41.98795],[-87.76159,41.98879],[-87.7621,41.99014],[-87.76415,41.98936],[-87.76576,41.99014],[-87.7669,41.99001],[-87.76796,41.98877],[-87.77112,41.98931],[-87.77174,41.99018],[-87.77088,41.99136],[-87.7729,41.99179],[-87.77371,41.99327],[-87.77151,41.9947],[-87.77136,41.99631],[-87.77349,41.99706],[-87.77587,41.99666],[-87.77671,41.99725],[-87.77971,41.99678],[-87.78029,42.00161],[-87.78099,42.00287],[-87.78203,42.00259],[-87.78318,42.00002],[-87.78793,41.99963],[-87.79019,42.00061],[-87.782,42.0045],[-87.78872,42.012],[-87.77927,42.01199],[-87.7791,42.01544],[-87.77697,42.01539],[-87.77705,42.01198],[-87.77335,42.01196],[-87.76919,42.00489]]]},{"id":13,"n":"North Park","r":[[[-87.7069,41.98308],[-87.70404,41.97355],[-87.70874,41.97468],[-87.71101,41.97396],[-87.71232,41.97244],[-87.71567,41.97192],[-87.72597,41.97612],[-87.72823,41.97553],[-87.72813,41.97188],[-87.73183,41.97184],[-87.7319,41.97363],[-87.73312,41.97365],[-87.73317,41.97548],[-87.74799,41.97534],[-87.74826,41.98368],[-87.74699,41.98263],[-87.73831,41.98271],[-87.73841,41.98632],[-87.73418,41.98829],[-87.73287,41.99008],[-87.73186,41.99009],[-87.72642,41.99725],[-87.71067,41.99737],[-87.70985,41.99281],[-87.7069,41.98308]]]},{"id":14,"n":"Albany Park","r":[[[-87.70404,41.97355],[-87.70265,41.97034],[-87.69605,41.96368],[-87.69475,41.96127],[-87.72969,41.96093],[-87.73785,41.96654],[-87.7379,41.96813],[-87.74772,41.96803],[-87.74799,41.97534],[-87.73317,41.97548],[-87.73312,41.97365],[-87.7319,41.97363],[-87.73183,41.97184],[-87.72813,41.97188],[-87.72823,41.97553],[-87.72597,41.97612],[-87.71567,41.97192],[-87.71232,41.97244],[-87.71101,41.97396],[-87.70874,41.97468],[-87.70404,41.97355]]]},{"id":15,"n":"Portage Park","r":[[[-87.75264,41.96797],[-87.74772,41.96803],[-87.74718,41.96339],[-87.74791,41.96348],[-87.7471,41.96323],[-87.74651,41.96191],[-87.74444,41.96076],[-87.74648,41.96074],[-87.7425,41.95347],[-87.74225,41.94254],[-87.74296,41.94253],[-87.7429,41.94069],[-87.74216,41.9407],[-87.74211,41.93889],[-87.77621,41.93845],[-87.77677,41.95306],[-87.78656,41.95292],[-87.78677,41.96843],[-87.7675,41.96869],[-87.76748,41.96778],[-87.75264,41.96797]]]},{"id":16,"n":"Irving Park","r":[[[-87.69475,41.96127],[-87.69427,41.95703],[-87.69455,41.95392],[-87.69686,41.95001],[-87.6962,41.9467],[-87.7274,41.94637],[-87.72719,41.9391],[-87.74211,41.93889],[-87.74216,41.9407],[-87.7429,41.94069],[-87.74296,41.94253],[-87.74225,41.94254],[-87.7425,41.95347],[-87.74648,41.96074],[-87.74444,41.96076],[-87.74651,41.96191],[-87.7471,41.96323],[-87.74791,41.96348],[-87.74718,41.96339],[-87.74772,41.96803],[-87.7379,41.96813],[-87.73785,41.96654],[-87.72969,41.96093],[-87.69475,41.96127]]]},{"id":17,"n":"Dunning","r":[[[-87.77621,41.93845],[-87.80675,41.938],[-87.80662,41.93451],[-87.81639,41.93431],[-87.81652,41.93794],[-87.83481,41.93758],[-87.83512,41.94467],[-87.83643,41.94476],[-87.8367,41.95936],[-87.83268,41.95944],[-87.83182,41.9557],[-87.83179,41.95216],[-87.80727,41.95276],[-87.80729,41.95387],[-87.79433,41.96003],[-87.78681,41.96022],[-87.78656,41.95292],[-87.77677,41.95306],[-87.77621,41.93845]]]},{"id":18,"n":"Montclare","r":[[[-87.78942,41.91751],[-87.80623,41.92337],[-87.80675,41.938],[-87.79077,41.93824],[-87.79026,41.91898],[-87.78942,41.91751]]]},{"id":19,"n":"Belmont Cragin","r":[[[-87.74134,41.9139],[-87.76381,41.91663],[-87.78527,41.91645],[-87.78927,41.91743],[-87.79026,41.91898],[-87.79077,41.93824],[-87.74217,41.93889],[-87.74134,41.9139]]]},{"id":20,"n":"Hermosa","r":[[[-87.73146,41.93173],[-87.7277,41.92447],[-87.72677,41.92448],[-87.72644,41.92265],[-87.72708,41.92265],[-87.72661,41.91899],[-87.72488,41.91902],[-87.72391,41.9172],[-87.72406,41.91537],[-87.72314,41.91538],[-87.72235,41.91364],[-87.73704,41.91347],[-87.74134,41.9139],[-87.74217,41.93889],[-87.73522,41.93899],[-87.73146,41.93173]]]},{"id":21,"n":"Avondale","r":[[[-87.68799,41.9361],[-87.68788,41.93218],[-87.73146,41.93173],[-87.73522,41.93899],[-87.72719,41.9391],[-87.7274,41.94637],[-87.6962,41.9467],[-87.69528,41.94277],[-87.69363,41.94026],[-87.69149,41.93879],[-87.69015,41.9367],[-87.68799,41.9361]]]},{"id":22,"n":"Logan Square","r":[[[-87.68284,41.93223],[-87.6808,41.93064],[-87.67971,41.92846],[-87.67494,41.92666],[-87.67426,41.92439],[-87.67216,41.92281],[-87.6681,41.92203],[-87.6646,41.9178],[-87.66362,41.91562],[-87.66744,41.91428],[-87.68245,41.91462],[-87.68242,41.91358],[-87.68315,41.91406],[-87.72235,41.91364],[-87.72314,41.91538],[-87.72406,41.91537],[-87.72391,41.9172],[-87.72488,41.91902],[-87.72661,41.91899],[-87.72708,41.92265],[-87.72644,41.92265],[-87.72677,41.92448],[-87.7277,41.92447],[-87.73146,41.93173],[-87.68788,41.93218],[-87.68799,41.9361],[-87.68597,41.93403],[-87.68343,41.9334],[-87.68284,41.93223]]]},{"id":23,"n":"Humboldt Park","r":[[[-87.69157,41.8882],[-87.7406,41.88782],[-87.74134,41.89985],[-87.74134,41.9139],[-87.73672,41.91347],[-87.70198,41.91392],[-87.70187,41.91017],[-87.70699,41.91006],[-87.70667,41.8992],[-87.70195,41.89924],[-87.7022,41.89559],[-87.6967,41.89565],[-87.69667,41.89433],[-87.69167,41.89233],[-87.69157,41.8882]]]},{"id":24,"n":"West Town","r":[[[-87.65686,41.91078],[-87.65895,41.90985],[-87.65923,41.90907],[-87.65749,41.90909],[-87.65829,41.90504],[-87.65589,41.90117],[-87.6519,41.90001],[-87.64879,41.89809],[-87.64489,41.89769],[-87.64423,41.89664],[-87.64407,41.89414],[-87.64157,41.89205],[-87.63936,41.88908],[-87.64433,41.88903],[-87.64432,41.88858],[-87.64757,41.88857],[-87.64758,41.88905],[-87.69157,41.8882],[-87.69167,41.89233],[-87.69667,41.89433],[-87.6967,41.89565],[-87.7022,41.89559],[-87.70195,41.89924],[-87.70667,41.8992],[-87.70699,41.91006],[-87.70187,41.91017],[-87.70198,41.91392],[-87.68315,41.91406],[-87.68242,41.91358],[-87.68245,41.91462],[-87.66744,41.91428],[-87.66117,41.91618],[-87.65808,41.91411],[-87.65686,41.91078]]]},{"id":25,"n":"Austin","r":[[[-87.78942,41.91751],[-87.78527,41.91645],[-87.76381,41.91663],[-87.74134,41.9139],[-87.74116,41.89591],[-87.74058,41.89146],[-87.74021,41.87691],[-87.73951,41.87691],[-87.73945,41.8753],[-87.73939,41.87327],[-87.74008,41.87325],[-87.73977,41.86596],[-87.77414,41.86546],[-87.7756,41.90925],[-87.80575,41.90884],[-87.80623,41.92337],[-87.78942,41.91751]]]},{"id":26,"n":"West Garfield Park","r":[[[-87.72024,41.86987],[-87.7202,41.86859],[-87.73258,41.869],[-87.73267,41.87098],[-87.73989,41.86896],[-87.74008,41.87325],[-87.73939,41.87327],[-87.7395,41.87662],[-87.74021,41.87691],[-87.7406,41.88782],[-87.72098,41.88807],[-87.72024,41.86987]]]},{"id":27,"n":"East Garfield Park","r":[[[-87.69157,41.8882],[-87.68867,41.88817],[-87.69115,41.8871],[-87.69169,41.88609],[-87.69159,41.88443],[-87.69228,41.8844],[-87.69216,41.88111],[-87.6915,41.88111],[-87.69119,41.86929],[-87.70576,41.86913],[-87.70603,41.87006],[-87.72024,41.86987],[-87.72098,41.88807],[-87.69157,41.8882]]]},{"id":28,"n":"Near West Side","r":[[[-87.63759,41.88623],[-87.63811,41.87918],[-87.63733,41.87647],[-87.63607,41.87467],[-87.63473,41.86726],[-87.63451,41.85938],[-87.63516,41.85772],[-87.63894,41.85767],[-87.63901,41.86002],[-87.67427,41.85955],[-87.68581,41.85842],[-87.68583,41.85937],[-87.68817,41.85934],[-87.68818,41.86306],[-87.69075,41.86656],[-87.69116,41.86836],[-87.6915,41.88111],[-87.69216,41.88111],[-87.69228,41.8844],[-87.69159,41.88443],[-87.69169,41.88609],[-87.69052,41.88758],[-87.68662,41.88863],[-87.64758,41.88905],[-87.64757,41.88857],[-87.64432,41.88858],[-87.64433,41.88903],[-87.63936,41.88908],[-87.63877,41.88716],[-87.63759,41.88623]]]},{"id":29,"n":"North Lawndale","r":[[[-87.72024,41.86987],[-87.70603,41.87006],[-87.70576,41.86913],[-87.69119,41.86929],[-87.69075,41.86656],[-87.68818,41.86306],[-87.68796,41.85699],[-87.69556,41.85528],[-87.70293,41.85545],[-87.70288,41.8538],[-87.7112,41.85355],[-87.71114,41.85199],[-87.71242,41.85171],[-87.72228,41.85158],[-87.72223,41.84936],[-87.73932,41.84559],[-87.73989,41.86896],[-87.73267,41.87098],[-87.73258,41.869],[-87.7202,41.86859],[-87.72024,41.86987]]]},{"id":30,"n":"South Lawndale","r":[[[-87.6874,41.8348],[-87.70461,41.8298],[-87.70458,41.82912],[-87.73856,41.81871],[-87.73932,41.84559],[-87.72223,41.84936],[-87.72228,41.85158],[-87.71242,41.85171],[-87.71114,41.85199],[-87.7112,41.85355],[-87.70288,41.8538],[-87.70293,41.85545],[-87.69556,41.85528],[-87.68803,41.85697],[-87.6874,41.8348]]]},{"id":31,"n":"Lower West Side","r":[[[-87.63516,41.85772],[-87.63616,41.85629],[-87.63939,41.85428],[-87.64218,41.85045],[-87.64332,41.84969],[-87.6586,41.84726],[-87.66361,41.84441],[-87.66497,41.84162],[-87.66429,41.83907],[-87.66651,41.83786],[-87.66926,41.83718],[-87.67966,41.8371],[-87.68746,41.83491],[-87.68807,41.85934],[-87.68583,41.85937],[-87.68581,41.85842],[-87.67427,41.85955],[-87.63901,41.86002],[-87.63894,41.85767],[-87.63516,41.85772]]]},{"id":32,"n":"Loop","r":[[[-87.60949,41.8894],[-87.60766,41.88937],[-87.60751,41.88864],[-87.60246,41.88831],[-87.60985,41.88797],[-87.60999,41.88408],[-87.61274,41.88406],[-87.61351,41.88286],[-87.6164,41.88202],[-87.61572,41.88057],[-87.61648,41.88056],[-87.61621,41.8689],[-87.61535,41.8683],[-87.61854,41.86799],[-87.61896,41.8675],[-87.63473,41.86731],[-87.63587,41.87397],[-87.63743,41.87669],[-87.63823,41.87999],[-87.63744,41.88642],[-87.63562,41.88745],[-87.62762,41.88751],[-87.62509,41.88891],[-87.61397,41.88841],[-87.61255,41.88963],[-87.61264,41.89021],[-87.61987,41.89047],[-87.61144,41.89063],[-87.61123,41.88931],[-87.60949,41.8894]]]},{"id":33,"n":"Near South Side","r":[[[-87.60914,41.84469],[-87.60941,41.84527],[-87.61601,41.84509],[-87.61767,41.84572],[-87.62917,41.84556],[-87.62935,41.85288],[-87.63006,41.85288],[-87.63023,41.85778],[-87.63516,41.85772],[-87.63451,41.85938],[-87.63473,41.86731],[-87.61896,41.8675],[-87.61854,41.86799],[-87.61364,41.86851],[-87.61242,41.86794],[-87.61269,41.86675],[-87.60589,41.86693],[-87.60605,41.86479],[-87.60687,41.86518],[-87.60758,41.86427],[-87.60695,41.86237],[-87.60602,41.86201],[-87.60596,41.86008],[-87.60707,41.85996],[-87.60651,41.85336],[-87.609,41.85318],[-87.6099,41.85377],[-87.60934,41.85682],[-87.61067,41.86065],[-87.60961,41.86341],[-87.61048,41.86586],[-87.61267,41.86584],[-87.61344,41.86337],[-87.61215,41.86035],[-87.61219,41.85858],[-87.61304,41.85761],[-87.61285,41.85636],[-87.61116,41.85486],[-87.61072,41.85308],[-87.60922,41.85091],[-87.60949,41.84807],[-87.60841,41.84607],[-87.60914,41.84469]]]},{"id":34,"n":"Armour Square","r":[[[-87.62917,41.84556],[-87.62997,41.84554],[-87.62897,41.82368],[-87.63396,41.82361],[-87.63606,41.82521],[-87.6364,41.82723],[-87.63658,41.83415],[-87.63589,41.83453],[-87.63593,41.83636],[-87.63643,41.83635],[-87.63651,41.84364],[-87.63829,41.84362],[-87.63836,41.84618],[-87.6416,41.8463],[-87.64243,41.84811],[-87.64162,41.84819],[-87.64225,41.84893],[-87.64323,41.84852],[-87.644,41.84951],[-87.64264,41.85002],[-87.63939,41.85428],[-87.63616,41.85629],[-87.63516,41.85772],[-87.63023,41.85778],[-87.63006,41.85288],[-87.62935,41.85288],[-87.62917,41.84556]]]},{"id":35,"n":"Douglas","r":[[[-87.60914,41.84469],[-87.60785,41.84103],[-87.60668,41.84056],[-87.6075,41.8405],[-87.6071,41.83951],[-87.60616,41.83864],[-87.60471,41.83896],[-87.60419,41.83983],[-87.60467,41.83888],[-87.60613,41.83855],[-87.60607,41.83729],[-87.60456,41.83499],[-87.60487,41.8338],[-87.60301,41.83273],[-87.60271,41.83137],[-87.61063,41.83119],[-87.61262,41.82389],[-87.62897,41.82368],[-87.62997,41.84554],[-87.61767,41.84572],[-87.61601,41.84509],[-87.60941,41.84527],[-87.60914,41.84469]]]},{"id":36,"n":"Oakland","r":[[[-87.59215,41.81693],[-87.60671,41.81681],[-87.60686,41.82317],[-87.60644,41.82331],[-87.60687,41.82396],[-87.61262,41.82389],[-87.61063,41.83119],[-87.60271,41.83137],[-87.59997,41.82793],[-87.59775,41.82634],[-87.59727,41.82262],[-87.59512,41.81981],[-87.59262,41.81834],[-87.59215,41.81693]]]},{"id":37,"n":"Fuller Park","r":[[[-87.6288,41.80189],[-87.62856,41.7946],[-87.63546,41.79448],[-87.63586,41.81092],[-87.63638,41.81091],[-87.63616,41.81635],[-87.63572,41.81635],[-87.63612,41.82359],[-87.62936,41.82368],[-87.6288,41.80189]]]},{"id":38,"n":"Grand Boulevard","r":[[[-87.60671,41.81681],[-87.60641,41.80225],[-87.6288,41.80189],[-87.62936,41.82368],[-87.60687,41.82396],[-87.60644,41.82331],[-87.60686,41.82317],[-87.60671,41.81681]]]},{"id":39,"n":"Kenwood","r":[[[-87.59215,41.81693],[-87.59004,41.81352],[-87.58863,41.81219],[-87.58734,41.81184],[-87.58692,41.81011],[-87.58516,41.80722],[-87.58011,41.80393],[-87.58038,41.80253],[-87.60641,41.80225],[-87.60671,41.81681],[-87.59215,41.81693]]]},{"id":40,"n":"Washington Park","r":[[[-87.60604,41.78587],[-87.61576,41.7857],[-87.61562,41.78024],[-87.62537,41.78006],[-87.6254,41.78321],[-87.62826,41.78316],[-87.6288,41.80189],[-87.60641,41.80225],[-87.60604,41.78587]]]},{"id":41,"n":"Hyde Park","r":[[[-87.58038,41.80253],[-87.57994,41.79837],[-87.57821,41.79701],[-87.57588,41.79698],[-87.57516,41.79624],[-87.57544,41.79544],[-87.57894,41.79427],[-87.57963,41.79204],[-87.57827,41.78994],[-87.57632,41.78857],[-87.57776,41.7883],[-87.57715,41.78818],[-87.57714,41.78615],[-87.60604,41.78587],[-87.60641,41.80225],[-87.58038,41.80253]]]},{"id":42,"n":"Woodlawn","r":[[[-87.57714,41.78615],[-87.57605,41.7836],[-87.5705,41.78137],[-87.5684,41.78161],[-87.56753,41.7846],[-87.56831,41.78154],[-87.57308,41.78025],[-87.57295,41.77982],[-87.57473,41.77911],[-87.5753,41.77741],[-87.57461,41.77615],[-87.57504,41.77579],[-87.57337,41.77538],[-87.572,41.77582],[-87.57177,41.77666],[-87.57336,41.77831],[-87.57321,41.77919],[-87.57224,41.77923],[-87.56856,41.77615],[-87.56645,41.77379],[-87.56681,41.77356],[-87.60577,41.77314],[-87.60559,41.76587],[-87.61545,41.77297],[-87.61576,41.7857],[-87.58636,41.7864],[-87.58516,41.78585],[-87.57714,41.78615]]]},{"id":43,"n":"South Shore","r":[[[-87.54398,41.75515],[-87.54656,41.75387],[-87.54774,41.75453],[-87.55229,41.75192],[-87.58582,41.75151],[-87.59563,41.7587],[-87.59458,41.76235],[-87.59332,41.76235],[-87.5933,41.76601],[-87.59228,41.76601],[-87.59275,41.77015],[-87.5921,41.77328],[-87.56645,41.77379],[-87.56358,41.77203],[-87.56234,41.769],[-87.56053,41.7684],[-87.55954,41.76918],[-87.55939,41.76678],[-87.56052,41.76617],[-87.56051,41.76539],[-87.55608,41.76182],[-87.5548,41.76177],[-87.55403,41.76076],[-87.54871,41.75873],[-87.54694,41.75877],[-87.54385,41.76011],[-87.54442,41.76062],[-87.54648,41.76065],[-87.54437,41.76067],[-87.54304,41.7596],[-87.5406,41.75727],[-87.54398,41.75515]]]},{"id":44,"n":"Chatham","r":[[[-87.59535,41.73678],[-87.60039,41.73671],[-87.60116,41.73313],[-87.60202,41.73303],[-87.60327,41.72755],[-87.60359,41.72343],[-87.60451,41.72361],[-87.60449,41.72255],[-87.61427,41.72693],[-87.6143,41.72789],[-87.61735,41.72905],[-87.61919,41.72954],[-87.61918,41.72912],[-87.62567,41.72902],[-87.63272,41.73597],[-87.63251,41.73644],[-87.63401,41.73956],[-87.63411,41.7435],[-87.63595,41.74416],[-87.63648,41.74352],[-87.63919,41.74343],[-87.63945,41.75049],[-87.59721,41.75137],[-87.59785,41.74169],[-87.59535,41.73678]]]},{"id":45,"n":"Avalon Park","r":[[[-87.58566,41.7515],[-87.5657,41.7372],[-87.59535,41.73678],[-87.59749,41.74043],[-87.59788,41.74214],[-87.59721,41.75137],[-87.59549,41.75139],[-87.5956,41.75503],[-87.59622,41.75503],[-87.5958,41.75686],[-87.59306,41.75688],[-87.58566,41.7515]]]},{"id":46,"n":"South Chicago","r":[[[-87.54398,41.75515],[-87.54441,41.75413],[-87.54319,41.75199],[-87.54049,41.75186],[-87.53095,41.74803],[-87.52988,41.74148],[-87.52446,41.74147],[-87.53986,41.74101],[-87.53983,41.7405],[-87.52986,41.74061],[-87.52896,41.73375],[-87.52925,41.73301],[-87.5414,41.72759],[-87.54225,41.72658],[-87.54314,41.72286],[-87.54568,41.72282],[-87.58566,41.7515],[-87.55229,41.75192],[-87.54774,41.75453],[-87.54656,41.75387],[-87.54398,41.75515]]]},{"id":47,"n":"Burnside","r":[[[-87.58737,41.72326],[-87.5867,41.72232],[-87.60448,41.72204],[-87.60451,41.72361],[-87.60359,41.72343],[-87.60306,41.72573],[-87.60327,41.72755],[-87.60202,41.73303],[-87.60116,41.73313],[-87.60039,41.73671],[-87.59535,41.73678],[-87.58737,41.72326]]]},{"id":48,"n":"Calumet Heights","r":[[[-87.54568,41.72282],[-87.56559,41.72259],[-87.56563,41.72389],[-87.58737,41.72326],[-87.59535,41.73678],[-87.5657,41.7372],[-87.54568,41.72282]]]},{"id":49,"n":"Roseland","r":[[[-87.60449,41.72255],[-87.60448,41.72204],[-87.60318,41.72205],[-87.6114,41.68544],[-87.64215,41.68508],[-87.64283,41.70692],[-87.63313,41.70704],[-87.63396,41.73947],[-87.63251,41.73644],[-87.63272,41.73597],[-87.62567,41.72902],[-87.61918,41.72912],[-87.61919,41.72954],[-87.61735,41.72905],[-87.6143,41.72789],[-87.61427,41.72693],[-87.60449,41.72255]]]},{"id":50,"n":"Pullman","r":[[[-87.60157,41.68621],[-87.60442,41.68551],[-87.61144,41.68572],[-87.60318,41.72205],[-87.5867,41.72232],[-87.58496,41.72068],[-87.58463,41.71125],[-87.58509,41.70901],[-87.58575,41.70777],[-87.5873,41.70775],[-87.58814,41.70511],[-87.59437,41.69898],[-87.60157,41.68621]]]},{"id":51,"n":"South Deering","r":[[[-87.54568,41.72282],[-87.54314,41.72286],[-87.54269,41.72082],[-87.54315,41.71794],[-87.54218,41.71564],[-87.54273,41.71075],[-87.54586,41.70733],[-87.5459,41.70277],[-87.5438,41.70276],[-87.5452,41.70031],[-87.54492,41.67318],[-87.54645,41.66814],[-87.54471,41.65922],[-87.55202,41.66346],[-87.5566,41.66997],[-87.55926,41.66865],[-87.55929,41.65919],[-87.58159,41.65922],[-87.589,41.66039],[-87.60103,41.67434],[-87.60172,41.67673],[-87.60194,41.68474],[-87.60069,41.68796],[-87.59437,41.69898],[-87.58814,41.70511],[-87.5873,41.70775],[-87.58575,41.70777],[-87.58509,41.70901],[-87.58463,41.71125],[-87.58496,41.72068],[-87.58737,41.72326],[-87.56563,41.72389],[-87.56559,41.72259],[-87.54568,41.72282]]]},{"id":52,"n":"East Side","r":[[[-87.52462,41.6918],[-87.53036,41.69183],[-87.53041,41.68457],[-87.54013,41.68451],[-87.54012,41.68278],[-87.54508,41.68277],[-87.5452,41.70031],[-87.5438,41.70276],[-87.5459,41.70277],[-87.54586,41.70733],[-87.54267,41.71095],[-87.54218,41.71564],[-87.54315,41.71794],[-87.54269,41.72082],[-87.54318,41.72313],[-87.54225,41.72658],[-87.53941,41.72879],[-87.52925,41.73301],[-87.52914,41.73209],[-87.52469,41.73109],[-87.52447,41.7219],[-87.52541,41.72092],[-87.52561,41.71944],[-87.52447,41.7174],[-87.52661,41.71724],[-87.5287,41.71542],[-87.52771,41.71342],[-87.52649,41.71235],[-87.52517,41.71333],[-87.52841,41.7108],[-87.52665,41.70985],[-87.52575,41.71041],[-87.52414,41.70936],[-87.52553,41.70994],[-87.52622,41.70954],[-87.52577,41.70916],[-87.52526,41.70947],[-87.52568,41.70909],[-87.52486,41.70915],[-87.52454,41.70848],[-87.52462,41.6918]]]},{"id":53,"n":"West Pullman","r":[[[-87.61828,41.65911],[-87.61968,41.65906],[-87.61939,41.66006],[-87.61986,41.66114],[-87.62204,41.66241],[-87.62329,41.6624],[-87.62627,41.66166],[-87.63108,41.65783],[-87.63556,41.65735],[-87.64106,41.6581],[-87.64699,41.65763],[-87.64722,41.66316],[-87.64142,41.66325],[-87.64167,41.67054],[-87.66115,41.67034],[-87.6616,41.68482],[-87.61228,41.68543],[-87.61828,41.65911]]]},{"id":54,"n":"Riverdale","r":[[[-87.60157,41.68621],[-87.60173,41.6769],[-87.60091,41.67413],[-87.58056,41.65052],[-87.57888,41.64738],[-87.57838,41.64469],[-87.61722,41.64458],[-87.61723,41.65028],[-87.62032,41.65089],[-87.61848,41.65555],[-87.61771,41.6591],[-87.61828,41.65911],[-87.61228,41.68543],[-87.60442,41.68551],[-87.60157,41.68621]]]},{"id":55,"n":"Hegewisch","r":[[[-87.52462,41.6918],[-87.52517,41.64454],[-87.57838,41.64469],[-87.57979,41.64941],[-87.589,41.66039],[-87.58159,41.65922],[-87.55929,41.65919],[-87.55926,41.66865],[-87.5566,41.66997],[-87.55202,41.66346],[-87.54471,41.65922],[-87.54645,41.66814],[-87.54492,41.67318],[-87.54508,41.68277],[-87.54012,41.68278],[-87.54013,41.68451],[-87.53041,41.68457],[-87.53036,41.69183],[-87.52462,41.6918]]]},{"id":56,"n":"Garfield Ridge","r":[[[-87.73856,41.81871],[-87.73762,41.78578],[-87.80122,41.78469],[-87.80163,41.798],[-87.79719,41.7994],[-87.75274,41.80019],[-87.75308,41.81331],[-87.74465,41.81596],[-87.74476,41.82203],[-87.73865,41.82212],[-87.73856,41.81871]]]},{"id":57,"n":"Archer Heights","r":[[[-87.71437,41.82604],[-87.71379,41.80602],[-87.71437,41.80459],[-87.71523,41.80376],[-87.72821,41.79831],[-87.72817,41.79683],[-87.73551,41.79676],[-87.73541,41.79546],[-87.73791,41.79529],[-87.73856,41.81871],[-87.71437,41.82604]]]},{"id":58,"n":"Brighton Park","r":[[[-87.68424,41.823],[-87.68387,41.80842],[-87.68443,41.80843],[-87.68437,41.80455],[-87.71378,41.80393],[-87.71437,41.82604],[-87.70458,41.82912],[-87.70461,41.8298],[-87.6874,41.8348],[-87.68736,41.82662],[-87.68686,41.82665],[-87.68611,41.82523],[-87.68667,41.82489],[-87.68608,41.82296],[-87.68424,41.823]]]},{"id":59,"n":"Mckinley Park","r":[[[-87.65611,41.82331],[-87.68608,41.82296],[-87.68667,41.82489],[-87.68611,41.82523],[-87.68686,41.82665],[-87.68736,41.82662],[-87.68745,41.83469],[-87.67966,41.8371],[-87.66824,41.83732],[-87.66429,41.83907],[-87.66249,41.83614],[-87.65743,41.8312],[-87.65714,41.82404],[-87.65611,41.82331]]]},{"id":60,"n":"Bridgeport","r":[[[-87.63396,41.82361],[-87.65611,41.82331],[-87.65714,41.82404],[-87.65743,41.8312],[-87.66308,41.83682],[-87.66454,41.83956],[-87.66497,41.84162],[-87.66378,41.84429],[-87.6586,41.84726],[-87.64964,41.8484],[-87.64585,41.84938],[-87.644,41.84951],[-87.64323,41.84852],[-87.64225,41.84893],[-87.64162,41.84819],[-87.64243,41.84811],[-87.6416,41.8463],[-87.63836,41.84618],[-87.63829,41.84362],[-87.63651,41.84364],[-87.63643,41.83635],[-87.63593,41.83636],[-87.63589,41.83453],[-87.63658,41.83415],[-87.6364,41.82723],[-87.63606,41.82521],[-87.63396,41.82361]]]},{"id":61,"n":"New City","r":[[[-87.63546,41.79448],[-87.67882,41.79387],[-87.67941,41.79703],[-87.67941,41.80485],[-87.68437,41.80472],[-87.68443,41.80843],[-87.68387,41.80842],[-87.68424,41.823],[-87.63612,41.82359],[-87.63572,41.81635],[-87.63616,41.81635],[-87.63638,41.81091],[-87.63586,41.81092],[-87.63546,41.79448]]]},{"id":62,"n":"West Elsdon","r":[[[-87.71378,41.80393],[-87.71337,41.78609],[-87.73762,41.78578],[-87.73791,41.79529],[-87.73541,41.79546],[-87.73551,41.79676],[-87.72817,41.79683],[-87.72821,41.79831],[-87.71523,41.80376],[-87.71379,41.80602],[-87.71378,41.80393]]]},{"id":63,"n":"Gage Park","r":[[[-87.67882,41.79387],[-87.67937,41.79349],[-87.67967,41.78656],[-87.71337,41.78609],[-87.71378,41.80393],[-87.67941,41.80485],[-87.67941,41.79703],[-87.67882,41.79387]]]},{"id":64,"n":"Clearing","r":[[[-87.73762,41.78578],[-87.73718,41.7712],[-87.74205,41.77113],[-87.74217,41.77478],[-87.80081,41.7737],[-87.80122,41.78469],[-87.73762,41.78578]]]},{"id":65,"n":"West Lawn","r":[[[-87.71255,41.75734],[-87.72229,41.76147],[-87.72204,41.75337],[-87.7415,41.75329],[-87.74205,41.77113],[-87.73718,41.7712],[-87.73762,41.78578],[-87.7129,41.7861],[-87.71255,41.75734]]]},{"id":66,"n":"Chicago Lawn","r":[[[-87.67815,41.75766],[-87.71255,41.75734],[-87.7129,41.7861],[-87.67912,41.78656],[-87.67849,41.77925],[-87.67882,41.77597],[-87.67815,41.75766]]]},{"id":67,"n":"West Englewood","r":[[[-87.65487,41.79417],[-87.65393,41.75793],[-87.67815,41.75766],[-87.67882,41.77597],[-87.67849,41.77925],[-87.67912,41.78656],[-87.67967,41.78656],[-87.67937,41.79349],[-87.67882,41.79387],[-87.65487,41.79417]]]},{"id":68,"n":"Englewood","r":[[[-87.62826,41.78316],[-87.62897,41.78315],[-87.62854,41.78],[-87.63015,41.77999],[-87.62996,41.77271],[-87.63104,41.77269],[-87.63136,41.76906],[-87.63355,41.76901],[-87.63354,41.76719],[-87.63471,41.76717],[-87.63453,41.7599],[-87.63575,41.75988],[-87.6357,41.75806],[-87.63927,41.75798],[-87.63933,41.75616],[-87.64408,41.75608],[-87.64424,41.75814],[-87.65393,41.758],[-87.65487,41.79417],[-87.62856,41.7946],[-87.62826,41.78316]]]},{"id":69,"n":"Greater Grand Crossing","r":[[[-87.61562,41.78024],[-87.61545,41.77297],[-87.60559,41.76587],[-87.60577,41.77314],[-87.5921,41.77328],[-87.59275,41.77015],[-87.59228,41.76601],[-87.5933,41.76601],[-87.59332,41.76235],[-87.59458,41.76235],[-87.59563,41.7587],[-87.59306,41.75688],[-87.5958,41.75686],[-87.59622,41.75503],[-87.5956,41.75503],[-87.59549,41.75139],[-87.63976,41.7507],[-87.6399,41.75615],[-87.63933,41.75616],[-87.63927,41.75798],[-87.6357,41.75806],[-87.63575,41.75988],[-87.63453,41.7599],[-87.63471,41.76717],[-87.63354,41.76719],[-87.63355,41.76901],[-87.63136,41.76906],[-87.63104,41.77269],[-87.62996,41.77271],[-87.63015,41.77999],[-87.62854,41.78],[-87.62897,41.78315],[-87.6254,41.78321],[-87.62537,41.78006],[-87.61562,41.78024]]]},{"id":70,"n":"Ashburn","r":[[[-87.71255,41.75734],[-87.67859,41.75765],[-87.67789,41.74254],[-87.67689,41.74011],[-87.67279,41.73565],[-87.74107,41.73452],[-87.7415,41.75329],[-87.72204,41.75337],[-87.72229,41.76147],[-87.71255,41.75734]]]},{"id":71,"n":"Auburn Gresham","r":[[[-87.6399,41.75615],[-87.63976,41.7507],[-87.63937,41.75071],[-87.63949,41.74886],[-87.6391,41.74887],[-87.63919,41.74343],[-87.63648,41.74352],[-87.63595,41.74416],[-87.63411,41.7435],[-87.63373,41.72885],[-87.64462,41.7287],[-87.64468,41.72984],[-87.64518,41.72984],[-87.64795,41.7287],[-87.64651,41.73253],[-87.66539,41.73209],[-87.66533,41.73024],[-87.66812,41.7302],[-87.67689,41.74011],[-87.67757,41.74153],[-87.67809,41.74393],[-87.67859,41.75765],[-87.64424,41.75814],[-87.64418,41.75609],[-87.6399,41.75615]]]},{"id":72,"n":"Beverly","r":[[[-87.67308,41.73566],[-87.66725,41.72885],[-87.6632,41.72109],[-87.66107,41.71569],[-87.65602,41.70679],[-87.65874,41.69944],[-87.69615,41.69894],[-87.69646,41.70714],[-87.69152,41.7072],[-87.69173,41.71357],[-87.68184,41.71366],[-87.68251,41.73553],[-87.67308,41.73566]]]},{"id":73,"n":"Washington Heights","r":[[[-87.63373,41.72885],[-87.63313,41.70704],[-87.64283,41.70692],[-87.64261,41.69964],[-87.65874,41.69944],[-87.65602,41.70679],[-87.66107,41.71569],[-87.6632,41.72109],[-87.66812,41.7302],[-87.66533,41.73024],[-87.66539,41.73209],[-87.64651,41.73253],[-87.64795,41.7287],[-87.64518,41.72984],[-87.64468,41.72984],[-87.64462,41.7287],[-87.63373,41.72885]]]},{"id":74,"n":"Mount Greenwood","r":[[[-87.69646,41.70714],[-87.69577,41.68808],[-87.69947,41.68793],[-87.6994,41.68615],[-87.70062,41.68614],[-87.70055,41.68426],[-87.70542,41.68419],[-87.70528,41.68058],[-87.71136,41.68044],[-87.71151,41.68409],[-87.73945,41.68363],[-87.73974,41.69086],[-87.72032,41.69128],[-87.72113,41.71317],[-87.71258,41.7133],[-87.71252,41.71147],[-87.7113,41.71149],[-87.71112,41.70607],[-87.70132,41.70618],[-87.70137,41.70705],[-87.69646,41.70714]]]},{"id":75,"n":"Morgan Park","r":[[[-87.64215,41.68508],[-87.6616,41.68482],[-87.66137,41.67754],[-87.66677,41.67744],[-87.66732,41.67596],[-87.6684,41.67619],[-87.66795,41.67742],[-87.68621,41.67721],[-87.68558,41.67915],[-87.68572,41.68448],[-87.69563,41.68433],[-87.69592,41.69162],[-87.69209,41.69176],[-87.6921,41.6922],[-87.69101,41.69228],[-87.69124,41.69898],[-87.64261,41.69964],[-87.64215,41.68508]]]},{"id":76,"n":"O'Hare","r":[[[-87.83658,41.9864],[-87.83663,41.97477],[-87.84156,41.97439],[-87.84155,41.97379],[-87.83793,41.97384],[-87.83795,41.97135],[-87.83665,41.97137],[-87.83665,41.97023],[-87.84159,41.97014],[-87.84158,41.97198],[-87.84653,41.97189],[-87.84657,41.96641],[-87.83668,41.9666],[-87.83643,41.94476],[-87.83512,41.94467],[-87.83481,41.93758],[-87.84962,41.93729],[-87.85181,41.93917],[-87.85498,41.94803],[-87.85494,41.94948],[-87.85407,41.95145],[-87.84661,41.95164],[-87.8466,41.95569],[-87.85808,41.95544],[-87.85852,41.95601],[-87.85872,41.95754],[-87.85582,41.96241],[-87.85487,41.96636],[-87.85503,41.96871],[-87.85413,41.97117],[-87.85536,41.97252],[-87.85892,41.97142],[-87.86043,41.97193],[-87.8619,41.97332],[-87.88077,41.97285],[-87.88079,41.9572],[-87.8929,41.95805],[-87.89288,41.95079],[-87.90378,41.95062],[-87.9123,41.95237],[-87.91228,41.95143],[-87.91473,41.95203],[-87.91523,41.95684],[-87.92,41.95815],[-87.92217,41.95838],[-87.92217,41.95387],[-87.92635,41.95486],[-87.92636,41.95902],[-87.93208,41.95994],[-87.93225,41.9648],[-87.93477,41.9648],[-87.93476,41.96682],[-87.93813,41.96428],[-87.93972,41.96428],[-87.93993,41.99349],[-87.9388,41.99353],[-87.93762,41.99703],[-87.93552,42.00004],[-87.9304,42.00413],[-87.93036,42.00221],[-87.92546,42.00226],[-87.92545,42.00105],[-87.92052,42.00113],[-87.92051,42.00495],[-87.91377,42.00507],[-87.91377,42.0087],[-87.91331,42.00872],[-87.91303,42.00509],[-87.90767,42.00525],[-87.90768,42.00892],[-87.90575,42.00899],[-87.89598,42.00565],[-87.89429,42.0057],[-87.89435,42.00271],[-87.89355,42.00274],[-87.89326,42.00394],[-87.89189,42.00399],[-87.89,42.00323],[-87.89039,42.0023],[-87.89924,42.0019],[-87.9024,42.00403],[-87.90406,42.00397],[-87.90406,42.00356],[-87.89954,42.00148],[-87.89744,42.00155],[-87.89746,42.00053],[-87.88496,41.99846],[-87.88453,41.9982],[-87.88454,41.9951],[-87.88035,41.99523],[-87.87691,41.98567],[-87.87586,41.9857],[-87.87586,41.98294],[-87.87373,41.97666],[-87.87588,41.9766],[-87.87589,41.97388],[-87.86201,41.97386],[-87.86124,41.976],[-87.85588,41.9811],[-87.85665,41.98443],[-87.85554,41.98794],[-87.85584,41.98905],[-87.83658,41.9864]],[[-87.94001,41.99811],[-87.94011,42.00079],[-87.93514,42.00089],[-87.93708,41.99859],[-87.94001,41.99811]],[[-87.93348,42.00542],[-87.93361,42.00488],[-87.93437,42.00498],[-87.9343,42.00196],[-87.93389,42.00197],[-87.93509,42.00094],[-87.93529,42.00815],[-87.93358,42.00817],[-87.93348,42.00542]]]},{"id":77,"n":"Edgewater","r":[[[-87.65456,41.99817],[-87.65431,41.98841],[-87.65098,41.98572],[-87.64989,41.98542],[-87.64935,41.98639],[-87.65068,41.98319],[-87.65048,41.97946],[-87.6486,41.97784],[-87.64729,41.97775],[-87.65126,41.97646],[-87.67441,41.9761],[-87.67501,41.99799],[-87.65456,41.99817]]]}];
+const SAFE = {"Edison Park":["A",0.53,-22.0],"Forest Glen":["A",0.86,-12.2],"Mount Greenwood":["A",0.89,-6.7],"Norwood Park":["A",1.1,-10.3],"Jefferson Park":["A",2.15,0.3],"North Center":["A",1.34,1.7],"Dunning":["A",2.04,0.0],"Clearing":["A",2.39,-6.8],"West Ridge":["B+",2.99,-7.0],"North Park":["B+",2.86,-23.8],"Irving Park":["B+",2.43,-8.6],"Montclare":["B+",2.76,-12.3],"Lincoln Square":["B+",2.87,-6.8],"Portage Park":["B+",2.49,-2.1],"Albany Park":["B+",3.64,-9.7],"Ashburn":["B+",3.69,-8.5],"Garfield Ridge":["B+",2.81,-17.3],"Bridgeport":["B+",3.33,-6.9],"Beverly":["B+",3.43,0.3],"West Elsdon":["B+",4.12,-7.9],"West Lawn":["B+",3.85,-5.0],"Brighton Park":["B+",5.29,1.6],"South Lawndale":["B+",6.04,-4.0],"Edgewater":["B",4.02,-16.2],"Hermosa":["B",5.04,3.3],"Belmont Cragin":["B",4.93,3.1],"Avondale":["B",3.71,-0.2],"East Side":["B",5.54,-5.4],"Lincoln Park":["B",2.85,-2.7],"Logan Square":["B",3.15,-0.8],"Lake View":["B",3.52,-5.3],"Rogers Park":["B",5.89,-11.6],"McKinley Park":["B",5.45,8.3],"Archer Heights":["B",4.25,-16.4],"Gage Park":["B",5.57,0.5],"Uptown":["B",5.47,-2.2],"West Town":["B",4.41,-1.8],"O'Hare":["B",2.46,-17.0],"Lower West Side":["C",7.29,-0.6],"Hegewisch":["C",6.63,-4.4],"Near South Side":["C",5.59,-11.1],"Morgan Park":["C",7.09,-5.8],"Chicago Lawn":["C",9.84,-5.9],"New City":["C",11.46,-1.7],"Washington Heights":["C",9.16,-13.2],"Armour Square":["C",8.59,11.0],"Hyde Park":["C",7.39,-2.4],"Calumet Heights":["C",10.85,-10.4],"Near North Side":["C",7.43,-5.6],"South Deering":["C",11.52,-13.0],"Humboldt Park":["C",11.31,-6.5],"Avalon Park":["C",13.8,0.0],"Austin":["C",15.3,-5.2],"Burnside":["C",13.91,6.6],"Auburn Gresham":["D",13.62,-3.1],"West Pullman":["D",13.83,-2.8],"South Chicago":["D",16.17,-4.5],"Grand Boulevard":["D",12.29,2.5],"Roseland":["D",15.03,-3.2],"Kenwood":["D",11.97,0.0],"Douglas":["D",10.95,-2.8],"Near West Side":["D",11.46,-1.2],"Woodlawn":["D",16.82,1.9],"Pullman":["D",14.45,-2.3],"Riverdale":["D",22.22,2.3],"Chatham":["D",20.23,-6.9],"West Englewood":["D",20.72,0.4],"Oakland":["D",15.55,-3.3],"East Garfield Park":["D",22.41,-6.9],"South Shore":["F",23.47,0.7],"Loop":["F",14.11,-8.3],"North Lawndale":["F",24.35,-7.8],"Washington Park":["F",25.48,-1.1],"West Garfield Park":["F",27.41,-0.1],"Englewood":["F",29.43,-10.8],"Greater Grand Crossing":["F",28.95,2.0],"Fuller Park":["F",49.86,4.1]};
+const HINTS = {"Rogers Park":"Lakefront beaches at every street end, Glenwood Ave bars and the Mile of Murals on the Morse Ave L embankment.","West Ridge":"Devon Avenue: Little India and Pakistan, sari shops, chaat and kebab spots.","Uptown":"Green Mill jazz bar, the Argyle Street Vietnamese strip and the Montrose Point bird sanctuary.","Lincoln Square":"Old Town School of Folk Music, Giddings Plaza and German bakeries on Lincoln Ave.","North Center":"Riverview neighborhood bars and the river trail along the North Branch.","Lake View":"Southport corridor shops, Belmont theaters and the lakefront.","Lincoln Park":"The free zoo, the conservatory and the North Pond nature sanctuary.","Near North Side":"Riverwalk, Navy Pier, and the galleries of River North.","Jefferson Park":"Old-school Polish delis and the Copernicus Center.","Albany Park":"One of the most diverse zip codes in the country: Lawrence Ave for Korean, Middle Eastern and Guatemalan food.","Portage Park":"The Portage Theater and Six Corners.","Irving Park":"Victorian houses of Old Irving Park and Independence Park.","Avondale":"Breweries, Avondale Music Hall and the Polish Triangle.","Logan Square":"The boulevards, the Sunday farmers market, bars on Milwaukee and the Whistler.","Humboldt Park":"The park's lagoon and boathouse, and Paseo Boricua with its steel flags.","West Town":"Wicker Park and Ukrainian Village: record stores, Empty Bottle, Division St.","East Garfield Park":"The Garfield Park Conservatory, one of the largest in the country.","Near West Side":"Fulton Market, Randolph Street restaurants, Greektown and Little Italy.","Lower West Side":"Pilsen: murals on 16th and 18th St, the National Museum of Mexican Art and Thalia Hall.","South Lawndale":"Little Village: 26th Street, the busiest Mexican commercial strip in the Midwest.","Loop":"Art Institute, Chicago Cultural Center's Tiffany dome and the Pedway.","Near South Side":"Museum Campus, Chinatown's edge and the South Loop's Printers Row.","Armour Square":"Chinatown: Ping Tom Park and bakeries on Wentworth.","Bridgeport":"Ramova Theatre, Palmisano Park quarry and old corner taverns.","McKinley Park":"The park's lagoon and quiet bungalow streets.","Douglas":"Bronzeville history walk and the IIT campus by Mies van der Rohe.","Grand Boulevard":"Bronzeville: the Forum, King Drive greystones and soul food.","Kenwood":"Grand mansions, the 47th Street lakefront.","Hyde Park":"University of Chicago, Robie House, 57th Street Books and the Museum of Science and Industry.","Woodlawn":"The Obama Presidential Center area and Jackson Park.","South Shore":"South Shore Cultural Center and its beach.","Pullman":"Pullman National Historical Park, a preserved company town.","Beverly":"Hilly streets, big old houses and Irish pubs on Western Ave.","Edgewater":"Andersonville: Swedish American Museum, Clark St shops and Foster Beach.","Hegewisch":"Wolf Lake and the edge of Indiana dunes country.","Chatham":"Classic South Side restaurants on 75th and 87th.","Englewood":"Growing Home urban farms and new community spaces.","North Lawndale":"Douglass Park and the Lawndale murals.","Austin":"Columbus Park, designed by Jens Jensen.","Hermosa":"Small Puerto Rican and Mexican bakeries on Armitage.","West Garfield Park":"The Madison Street corridor and Garfield Park's west side.","Oakland":"Lakefront parks and the Oakland Museum of Contemporary Art."};
+const CATS = [["place","New place"],["skill","New skill"],["solo","Solo stretch"],["social","Social stretch"],["creative","Creative"],["taste","New taste"]];
+const CATN = Object.fromEntries(CATS);
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const ymd = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse = s => { const [y,m,d] = String(s).split("-").map(Number); return new Date(y,(m||1)-1,d||1); };
+const today = () => ymd(new Date());
+const monday = s => { const d = parse(s); const k = (d.getDay()+6)%7; d.setDate(d.getDate()-k); return ymd(d); };
+const addDays = (s,n) => { const d = parse(s); d.setDate(d.getDate()+n); return ymd(d); };
+const nice = s => parse(s).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+const miles = (a,b,c,d) => { const dy=(a-c)*69.0, dx=(b-d)*69.0*Math.cos(41.9*Math.PI/180); return Math.hypot(dx,dy); };
+const farFromHome = e => (S.home && isFinite(e.lat) && e.lat!==null && isFinite(e.lng)) ? miles(e.lat,e.lng,S.home.lat,S.home.lng) : null;
+const points = e => { const m = farFromHome(e); return 10 + (m==null?0:Math.round(m*2)) + (e.solo?5:0) + (e.met?5:0) + (e.part?5:0); };
+const httpsOnly = u => /^https:\/\//i.test(String(u||"")) ? String(u) : "";
+
+const S = { ideas:[], home:null, food:[], ff:"all", safeView:false, log:[], events:[], hoods:{}, freezes:{}, plans:{}, taste:null, db:null, assets:null, sel:null, evf:"week", hl:null };
+const fixName = n => n === "Mckinley Park" ? "McKinley Park" : n;
+HOODS.forEach(h => h.n = fixName(h.n));
+const HBYID = Object.fromEntries(HOODS.map(h => [h.id,h]));
+
+// ---------- projection ----------
+let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+HOODS.forEach(h => h.r.forEach(r => r.forEach(([x,y]) => { minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y); })));
+const KX = Math.cos(41.84*Math.PI/180), SC = 2000;
+const px = lon => (lon-minX)*KX*SC, py = lat => (maxY-lat)*SC;
+const unx = x => x/(KX*SC)+minX, uny = y => maxY-y/SC;
+const W = px(maxX)+60, H = py(minY);
+HOODS.forEach(h => {
+  h.d = h.r.map(r => "M"+r.map(([x,y]) => px(x).toFixed(1)+","+py(y).toFixed(1)).join("L")+"Z").join("");
+  let best=null, area=0;
+  h.r.forEach(r => { let a=0,cx=0,cy=0; for(let i=0;i<r.length-1;i++){const [x0,y0]=r[i],[x1,y1]=r[i+1];const c=x0*y1-x1*y0;a+=c;cx+=(x0+x1)*c;cy+=(y0+y1)*c;} a/=2; if(Math.abs(a)>area){area=Math.abs(a);best=[cx/(6*a),cy/(6*a)];} });
+  h.c = best;
+});
+const inRing = (x,y,r) => { let ins=false; for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,yi]=r[i],[xj,yj]=r[j]; if(((yi>y)!==(yj>y)) && (x < (xj-xi)*(y-yi)/(yj-yi)+xi)) ins=!ins;} return ins; };
+const hoodAt = (lon,lat) => HOODS.find(h => h.r.some(r => inRing(lon,lat,r)));
+
+// ---------- map ----------
+const svg = $("#map");
+let vb = {x:-20,y:-20,w:W+40,h:H+40};
+const setVB = () => { svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`); drawOverlay(); };
+const lakeD = (() => { const step=6, mx={}; HOODS.forEach(h=>h.r.forEach(r=>r.forEach(([x,y])=>{ const X=px(x), Y=py(y), b=Math.floor(Y/step); mx[b]=Math.max(mx[b]??-1e9,X); }))); const cut=py(41.705); const pts=[]; for(let b=0;b*step<=cut;b++){ const v=Math.max(mx[b-1]??-1e9,mx[b]??-1e9,mx[b+1]??-1e9); if(v>-1e9) pts.push([v-1,b*step]); } if(!pts.length) return ""; const far=W*3, [x0]=pts[0], [xl,yl]=pts[pts.length-1]; return `M${far},-${far}L${x0},-${far}L`+pts.map(([x,y])=>x.toFixed(1)+","+y.toFixed(1)).join("L")+`L${far},${yl.toFixed(1)}Z`; })();
+svg.innerHTML = `<path id="lakeP" d="${lakeD}"/><g id="areas">${HOODS.map(h=>`<path data-id="${h.id}" d="${h.d}"><title>${esc(h.n)}</title></path>`).join("")}</g><g id="labels"></g><g id="pins"></g>`;
+const visitedIds = () => { const s = new Set(); S.log.forEach(e => e.hood && s.add(+e.hood)); Object.entries(S.hoods).forEach(([k,v]) => v.visited && s.add(+k)); return s; };
+const grade = n => (SAFE[n]||["?"])[0];
+function paintAreas(){ const v = visitedIds(); svg.querySelectorAll("#areas path").forEach(p => { const id=+p.dataset.id; const g=grade(HBYID[id].n)[0]; ["A","B","C","D","F"].forEach(k=>p.classList.toggle("s"+k, S.safeView && g===k)); p.classList.toggle("v",!S.safeView && v.has(id)); p.classList.toggle("hl",S.hl===id); }); }
+$("#zsafe").onclick = () => { S.safeView=!S.safeView; $("#zsafe").setAttribute("aria-pressed",S.safeView); $("#zsafe").style.background=S.safeView?"var(--ink)":""; $("#zsafe").style.color=S.safeView?"var(--bg)":""; $("#safeKey").classList.toggle("hide",!S.safeView); paintAreas(); };
+function drawOverlay(){
+  const z = (W+40)/vb.w, fs = 13/ z * (vb.w/ (svg.clientWidth||800)) * z;
+  const scale = vb.w/(svg.clientWidth||800);
+  const labels = z>1.6 ? HOODS.map(h => `<text x="${px(h.c[0]).toFixed(1)}" y="${py(h.c[1]).toFixed(1)}" font-size="${(12*scale).toFixed(2)}" stroke-width="${(3*scale).toFixed(2)}">${esc(h.n)}</text>`).join("") : "";
+  $("#labels").innerHTML = labels;
+  const r = 6*scale, now = today();
+  const ev = S.events.filter(e => e.date>=now && isFinite(e.lat) && isFinite(e.lng) && e.vote!=="no").map(e => `<circle class="pin-ev" data-ev="${esc(e._id)}" cx="${px(e.lng).toFixed(1)}" cy="${py(e.lat).toFixed(1)}" r="${(r*.9).toFixed(2)}"><title>${esc(e.title)}</title></circle>`).join("");
+  const lg = S.log.filter(e => isFinite(e.lat) && isFinite(e.lng) && e.lat!==null).map(e => `<circle class="pin-log" data-log="${esc(e._id)}" cx="${px(e.lng).toFixed(1)}" cy="${py(e.lat).toFixed(1)}" r="${r.toFixed(2)}"><title>${esc(e.title)}</title></circle>`).join("");
+  const fd = S.food.filter(f => isFinite(f.lat) && isFinite(f.lng) && f.lat!==null).map(f => `<circle class="pin-food" data-food="${esc(f._id)}" cx="${px(f.lng).toFixed(1)}" cy="${py(f.lat).toFixed(1)}" r="${(r*.8).toFixed(2)}"><title>${esc(f.name)}</title></circle>`).join("");
+  const hm = S.home ? `<rect x="${(px(S.home.lng)-r).toFixed(1)}" y="${(py(S.home.lat)-r).toFixed(1)}" width="${(2*r).toFixed(2)}" height="${(2*r).toFixed(2)}" fill="var(--ink)" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"><title>Home</title></rect>` : "";
+  $("#pins").innerHTML = fd+ev+lg+hm;
+}
+const toSvg = (cx,cy) => { const b = svg.getBoundingClientRect(); const s = Math.max(vb.w/b.width, vb.h/b.height); const ox = vb.x + (vb.w - b.width*s)/2, oy = vb.y + (vb.h - b.height*s)/2; return [ox + (cx-b.left)*s, oy + (cy-b.top)*s, s]; };
+function zoomAt(f,cx,cy){ const [sx,sy] = cx==null ? [vb.x+vb.w/2, vb.y+vb.h/2] : toSvg(cx,cy); const nw = Math.min(W+40, Math.max(60, vb.w*f)); const k = nw/vb.w; vb = {x: sx-(sx-vb.x)*k, y: sy-(sy-vb.y)*k, w: nw, h: vb.h*k}; setVB(); }
+$("#zin").onclick = () => zoomAt(.6); $("#zout").onclick = () => zoomAt(1/.6); $("#zreset").onclick = () => { vb = {x:-20,y:-20,w:W+40,h:H+40}; setVB(); };
+svg.addEventListener("wheel", e => { e.preventDefault(); zoomAt(e.deltaY>0?1.15:1/1.15, e.clientX, e.clientY); }, {passive:false});
+const ptrs = new Map(); let drag=null, moved=0, pinch=null;
+svg.addEventListener("pointerdown", e => { svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=0; if(ptrs.size===1) drag={x:e.clientX,y:e.clientY,vb:{...vb}}; if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}; drag=null; } });
+svg.addEventListener("pointermove", e => { if(!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch && ptrs.size===2){ const [a,b]=[...ptrs.values()]; const d=Math.hypot(a.x-b.x,a.y-b.y); zoomAt(pinch.d/d,(a.x+b.x)/2,(a.y+b.y)/2); pinch.d=d; moved=99; return; }
+  if(drag){ const [, , s] = toSvg(e.clientX,e.clientY); const dx=e.clientX-drag.x, dy=e.clientY-drag.y; moved=Math.max(moved,Math.hypot(dx,dy)); if(moved>4){ vb={...vb,x:drag.vb.x-dx*s,y:drag.vb.y-dy*s}; setVB(); } } });
+const up = e => { ptrs.delete(e.pointerId); if(ptrs.size<2) pinch=null; if(ptrs.size===0){ if(moved<=4) mapTap(e); drag=null; } };
+svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", e => { ptrs.delete(e.pointerId); drag=null; pinch=null; });
+
+let picking = false; // false | "log" | "home"
+function mapTap(e){
+  const t = document.elementFromPoint(e.clientX,e.clientY);
+  if(picking){ const [x,y] = toSvg(e.clientX,e.clientY); const lon=unx(x), lat=uny(y);
+    if(picking==="home"){ picking=false; $("#pickbar").classList.add("hide"); if(S.db) S.db.doc("prefs/home").set({lat:+lat.toFixed(5),lng:+lon.toFixed(5)}).then(()=>status("Home saved. Distance points are on."),()=>status("Couldn't save home.")); return; }
+    if(picking==="event"){ picking=false; $("#pickbar").classList.add("hide"); E.lat=+lat.toFixed(5); E.lng=+lon.toFixed(5); const he=hoodAt(lon,lat); openEv({...E, hood: he?he.n:E.hood}); return; }
+    const h=hoodAt(lon,lat); F.lat=+lat.toFixed(5); F.lng=+lon.toFixed(5); if(h) $("#fHood").value=String(h.id); picking=false; $("#pickbar").classList.add("hide"); openSheet(true); return; }
+  if(!t) return;
+  if(t.dataset.log) return showLog(t.dataset.log);
+  if(t.dataset.ev) return showEv(t.dataset.ev);
+  if(t.dataset.food) return showFood(t.dataset.food);
+  if(t.dataset.id) return showHood(+t.dataset.id);
+}
+$("#pickCancel").onclick = e => { e.stopPropagation(); const was=picking; picking=false; $("#pickbar").classList.add("hide"); if(was==="log") openSheet(true); if(was==="event") openEv({...E}); };
+$("#zhome").onclick = () => { if(!S.db){ status("Still connecting."); return; } picking="home"; $("#pickMsg").textContent="Tap your home. It's only used to work out distance points."; $("#pickbar").classList.remove("hide"); };
+
+function showHood(id){ const h=HBYID[id]; S.hl=id; paintAreas(); const v=visitedIds().has(id); const n=S.log.filter(e=>+e.hood===id).length;
+  $("#detail").innerHTML = `<h3>${esc(h.n)}</h3><p class="meta" style="margin:0 0 6px">${v?`Explored${n?` · ${n} adventure${n>1?"s":""}`:""}`:"Not explored yet"}</p>${safeLine(h.n)}<p style="margin:0 0 8px">${esc(HINTS[h.n]||"No notes yet. Walk the main commercial street and see what's there.")}</p><div class="row">${v?"":`<button data-mark="${id}">Mark explored</button>`}<button data-plan-hood="${id}">Make it this week's plan</button></div>`; }
+function safeLine(n){ const x=SAFE[n]; if(!x) return ""; const [g,r,t]=x; return `<p style="margin:0 0 8px;font-size:14px"><strong>Safety grade ${esc(g)}</strong> · ${r} violent crimes per 1,000 residents in the last 12 months (city average about 7.6), ${t>0?"up":"down"} ${Math.abs(t)}% on the year before. Source: Chicago Police data via safeneighborhoods.app, through Oct 2026.</p>`; }
+function showFood(id){ const f=S.food.find(x=>x._id===id); if(!f) return; $("#detail").innerHTML = foodHTML(f); }
+function showLog(id){ const e=S.log.find(x=>x._id===id); if(!e) return; $("#detail").innerHTML = entryHTML(e,true); }
+function showEv(id){ const e=S.events.find(x=>x._id===id); if(!e) return; $("#detail").innerHTML = evHTML(e); }
+
+// ---------- views ----------
+const VIEWS = ["map","events","journal","saved","hoods","food","taste"];
+function route(){ let v = location.hash.slice(1); if(!VIEWS.includes(v)) v="map"; VIEWS.forEach(n => $("#v-"+n).classList.toggle("hide", n!==v)); document.querySelectorAll("nav a").forEach(a => { if(a.getAttribute("href")==="#"+v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); }); if(v==="map") setVB(); }
+document.querySelectorAll("nav a").forEach(a => a.removeAttribute("aria-current"));
+window.addEventListener("hashchange", route);
+
+// ---------- week / streak ----------
+function weekInfo(){
+  const wk = monday(today()); const done = new Set(S.log.map(e => monday(e.date)));
+  const ok = w => done.has(w) || !!S.freezes[w];
+  let streak=0, w = ok(wk) ? wk : addDays(wk,-7);
+  while(ok(w)){ streak++; w = addDays(w,-7); }
+  const month = today().slice(0,7);
+  const usedFreeze = Object.values(S.freezes).some(f => f.month===month);
+  return {wk, isDone: done.has(wk), frozen: !!S.freezes[wk], streak, usedFreeze};
+}
+function renderTop(){
+  const i = weekInfo(), v = visitedIds();
+  $("#streak").textContent = i.streak; $("#hoodCt").textContent = v.size; $("#pts").textContent = S.log.reduce((t,e)=>t+points(e),0);
+  $("#wkState").textContent = i.isDone ? "done" : i.frozen ? "frozen" : "open";
+  $("#wkChip").classList.toggle("done", i.isDone);
+  const p = S.plans[i.wk]; const dow = new Date().getDay();
+  let line;
+  if(i.isDone){ const e = S.log.filter(x=>monday(x.date)===i.wk).sort((a,b)=>b.date.localeCompare(a.date))[0]; line = `This week's adventure is logged: <strong>${esc(e.title)}</strong>. Anything extra is a bonus.`; }
+  else if(i.frozen) line = "This week is on a freeze. The streak is safe; rest up.";
+  else if(p) line = `This week's plan: <strong>${esc(p.text)}</strong>${p.day?` · ${esc(nice(p.day))}`:""}. Go, then log it.`;
+  else if(dow===4||dow===5||dow===6||dow===0) line = `<strong>It's ${["Sunday","","","","Thursday","Friday","Saturday"][dow]}, no plan yet.</strong> Pick one from Events or let the Neighborhoods tab choose for you.`;
+  else line = "No plan for this week yet. Choose one by Thursday.";
+  $("#planLine").innerHTML = line;
+  $("#freezeBtn").classList.toggle("hide", i.isDone || i.frozen || i.usedFreeze || !S.db);
+}
+$("#freezeBtn").onclick = async () => { const i=weekInfo(); try{ await S.db.doc("freezes/"+i.wk).set({month: today().slice(0,7), at: new Date().toISOString()}); }catch(e){ status("Couldn't save the freeze. Try again."); } };
+
+// ---------- events ----------
+function evHTML(e){
+  const url = httpsOnly(e.url); const h = e.hood ? esc(e.hood) : "";
+  return `<div class="card ev ${e.vote==="no"?"no":""}"><div class="when">${esc(nice(e.date))}${e.time?` · ${esc(e.time)}`:""}</div><h3>${esc(e.title)}</h3>
+  <div class="meta">${e.mine?"Added by you · ":""}${esc(e.venue||"")}${h?` · ${h}`:""}${e.price?` · ${esc(e.price)}`:""}</div>
+  ${e.notes?`<p class="why" style="margin:0;white-space:pre-wrap">${esc(e.notes)}</p>`:""}
+  ${e.why?`<p class="why">${esc(e.why)}</p>`:""}
+  <div class="tags">${(Array.isArray(e.tags)?e.tags:[]).slice(0,5).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+  <div class="row"><button class="pri" data-plan-ev="${esc(e._id)}">Make it my plan</button>${e.mine?`<button data-ev-edit="${esc(e._id)}">Edit</button>`:""}<button data-went="${esc(e._id)}">I went</button><button data-save-ev="${esc(e._id)}">Save</button><button data-vote="${esc(e._id)}" data-v="${e.vote==="yes"?"":"yes"}" aria-pressed="${e.vote==="yes"}">${e.vote==="yes"?"Interested ✓":"Interested"}</button><button data-vote="${esc(e._id)}" data-v="${e.vote==="no"?"":"no"}">${e.vote==="no"?"Undo":"Not for me"}</button>${url?`<a href="${esc(url)}" target="_blank" rel="noopener" style="align-self:center;font-weight:700;color:var(--blued)">Details</a>`:""}</div></div>`;
+}
+function renderEvents(){
+  const now=today(), wkEnd=addDays(monday(now),6);
+  let list = S.events.filter(e => e.date>=now);
+  if(S.evf==="week") list = list.filter(e => e.date<=wkEnd);
+  if(S.evf==="yes") list = list.filter(e => e.vote==="yes");
+  list.sort((a,b) => (a.vote==="no")-(b.vote==="no") || a.date.localeCompare(b.date) || String(a.time||"").localeCompare(String(b.time||"")));
+  $("#evlist").innerHTML = list.length ? list.map(evHTML).join("") : `<div class="empty">${S.events.length ? (S.evf==="week" ? "Nothing curated for the rest of this week. Try All upcoming." : "Nothing here yet.") : "No events yet. The curator adds a fresh batch every Wednesday."}</div>`;
+}
+document.querySelectorAll(".evtools button").forEach(b => b.onclick = () => { S.evf=b.dataset.f; document.querySelectorAll(".evtools button").forEach(x=>x.setAttribute("aria-pressed", x===b)); renderEvents(); });
+
+// ---------- journal ----------
+const stars = n => "★".repeat(n||0)+"☆".repeat(5-(n||0));
+const mediaHTML = m => (Array.isArray(m)?m:[]).map(x => { const src = blobSrc(x.id); return String(x.type||"").startsWith("video") ? `<video src="${src}" controls preload="metadata"></video>` : `<img src="${src}" alt="" loading="lazy">`; }).join("");
+function entryHTML(e, compact){
+  const h = e.hood && HBYID[+e.hood] ? HBYID[+e.hood].n : "";
+  const flags = [e.solo&&"Went solo", e.met&&"Met someone new", e.part&&"Took part"].filter(Boolean);
+  return `<div class="card entry"><div class="top"><h3>${esc(e.title)}</h3><span><span class="tag" style="margin-right:6px">+${points(e)} pts${farFromHome(e)!=null?` · ${farFromHome(e).toFixed(1)} mi`:""}</span><span class="rate" aria-label="${e.rating||0} of 5">${stars(e.rating)}</span></span></div>
+  <div class="meta">${esc(nice(e.date))} · ${esc(CATN[e.cat]||"Adventure")}${e.place?` · ${esc(e.place)}`:""}${h?` · ${esc(h)}`:""}</div>
+  ${flags.length?`<div class="tags">${flags.map(f=>`<span class="tag">${f}</span>`).join("")}</div>`:""}
+  ${e.enjoyed?`<p class="enj">${esc(e.enjoyed)}</p>`:""}
+  ${!compact && e.notes?`<p style="margin:0;white-space:pre-wrap">${esc(e.notes)}</p>`:""}
+  ${e.media&&e.media.length?`<div class="media">${mediaHTML(e.media)}</div>`:""}
+  <div class="row"><button data-edit="${esc(e._id)}">Edit</button><button data-save-log="${esc(e._id)}">Save to repeat</button></div></div>`;
+}
+function renderJournal(){
+  const L = [...S.log].sort((a,b)=>b.date.localeCompare(a.date) || String(b.at||"").localeCompare(String(a.at||"")));
+  const i = weekInfo();
+  const st = [[L.reduce((t,e)=>t+points(e),0),S.home?"points":"points (set Home on the map for distance points)"],[L.length,"adventures"],[i.streak,"week streak"],[visitedIds().size,"of 77 neighborhoods"],[L.filter(e=>e.solo).length,"solo stretches"],[L.filter(e=>e.met).length,"times met someone new"]];
+  $("#stats").innerHTML = st.map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+  $("#entries").innerHTML = L.length ? L.map(e=>entryHTML(e,false)).join("") : `<div class="empty">No adventures yet. The first one can be small: a walk through a neighborhood you've never been to.</div>`;
+}
+
+// ---------- hoods ----------
+function renderHoods(){
+  const v = visitedIds(), n = v.size;
+  $("#hoodPct").textContent = `${n} of 77`; $("#hoodBar").style.width = (n/77*100).toFixed(1)+"%";
+  $("#hoodNext").textContent = [5,10,20,30,40,50,60,70,77].find(m=>m>n) || "all done";
+  const sorted = [...HOODS].sort((a,b)=>a.n.localeCompare(b.n));
+  $("#hoodgrid").innerHTML = sorted.map(h => `<button class="hood ${v.has(h.id)?"v":""}" data-hood="${h.id}" aria-pressed="${v.has(h.id)}"><span>${esc(h.n)}</span><small>${v.has(h.id)?"explored · ":""}${esc(grade(h.n))}</small></button>`).join("");
+}
+let pickId = null;
+$("#sPick").onclick = () => { const v=visitedIds(); const pool = HOODS.filter(h=>!v.has(h.id)); if(!pool.length){ $("#sName").textContent="You've seen them all"; return; } const withHint = pool.filter(h=>HINTS[h.n]); const src = withHint.length && Math.random()<.75 ? withHint : pool; const h = src[Math.floor(Math.random()*src.length)]; pickId=h.id; $("#sName").textContent=h.n; $("#sHint").textContent = HINTS[h.n] || "No notes yet. Walk its main commercial street and see what you find."; $("#sPlan").classList.remove("hide"); $("#sShow").classList.remove("hide"); $("#sPick").textContent="Pick another"; };
+$("#sPlan").onclick = () => pickId && planText(`Explore ${HBYID[pickId].n}`, "");
+$("#sShow").onclick = () => { if(!pickId) return; location.hash="#map"; const h=HBYID[pickId]; const cx=px(h.c[0]), cy=py(h.c[1]); const w=(W+40)/3.5, hh=w*(vb.h/vb.w); vb={x:cx-w/2,y:cy-hh/2,w,h:hh}; showHood(pickId); setVB(); };
+
+// ---------- food ----------
+const LVL = {veg:"100% vegetarian",vegan:"Vegan",friendly:"Veg-friendly"};
+function foodHTML(f){
+  const url=httpsOnly(f.url);
+  return `<div class="card fd ${f.fav?"fav":""}"><div class="tags"><span class="lvl">${esc(LVL[f.level]||"Veg-friendly")}</span>${f.kind?`<span class="tag">${esc(f.kind)}</span>`:""}${f.quick?`<span class="tag">Quick bite</span>`:""}</div>
+  <h3>${esc(f.name)}</h3><div class="meta">${esc(f.address||"")}${f.hood?` · ${esc(f.hood)}`:""}${farFromHome(f)!=null?` · ${farFromHome(f).toFixed(1)} mi from home`:""}</div>
+  ${f.why?`<p class="why" style="margin:4px 0 0">${esc(f.why)}</p>`:""}
+  ${f.tried?`<div class="meta">Tried${f.rating?` · <span class="rate">${stars(f.rating)}</span>`:""}</div>`:""}
+  <div class="row"><button data-food-log="${esc(f._id)}" class="pri">Log a visit</button><button data-food-fav="${esc(f._id)}" aria-pressed="${!!f.fav}">${f.fav?"My spot ✓":"Make it my spot"}</button>${url?`<a href="${esc(url)}" target="_blank" rel="noopener" style="align-self:center;font-weight:700;color:var(--blued)">Website</a>`:""}</div></div>`;
+}
+function renderFood(){
+  const tried = new Set(S.log.map(e=>e.foodId).filter(Boolean));
+  let L = S.food.map(f => ({...f, tried: f.tried || tried.has(f._id), rating: f.rating || Math.max(0,...S.log.filter(e=>e.foodId===f._id).map(e=>e.rating||0))}));
+  if(S.ff==="bar") L=L.filter(f=>/bar|pub|tavern|brew/i.test(f.kind||""));
+  if(S.ff==="quick") L=L.filter(f=>f.quick);
+  if(S.ff==="untried") L=L.filter(f=>!f.tried);
+  if(S.ff==="fav") L=L.filter(f=>f.fav);
+  const dd = f => { const m=farFromHome(f); return m==null ? (f.dist||99) : m; };
+  L.sort((a,b)=>(b.fav?1:0)-(a.fav?1:0) || dd(a)-dd(b) || a.name.localeCompare(b.name));
+  $("#foodlist").innerHTML = L.length ? L.map(foodHTML).join("") : `<div class="empty">${S.food.length?"Nothing matches that filter.":"No spots yet. The curator adds a batch with each weekly run."}</div>`;
+}
+document.querySelectorAll("[data-ff]").forEach(b => b.onclick = () => { S.ff=b.dataset.ff; document.querySelectorAll("[data-ff]").forEach(x=>x.setAttribute("aria-pressed",x===b)); renderFood(); });
+
+// ---------- saved ideas ----------
+const FROM = {event:"From an event",log:"Do it again",food:"Food spot",custom:"My idea"};
+function ideaHTML(x){ const h = x.hood && HBYID[+x.hood] ? HBYID[+x.hood].n : (x.hoodName||"");
+  return `<div class="card fd"><div class="tags"><span class="tag">${esc(FROM[x.from]||"Saved")}</span><span class="tag">${esc(CATN[x.cat]||"Adventure")}</span></div><h3>${esc(x.title)}</h3>
+  <div class="meta">${esc(x.place||"")}${h?`${x.place?" · ":""}${esc(h)}`:""}${farFromHome(x)!=null?` · ${farFromHome(x).toFixed(1)} mi · about +${Math.round(farFromHome(x)*2)+10} pts`:""}</div>
+  ${x.notes?`<p class="why" style="margin:4px 0 0;white-space:pre-wrap">${esc(x.notes)}</p>`:""}
+  <div class="row"><button class="pri" data-idea-plan="${esc(x._id)}">Make it my plan</button><button data-idea-log="${esc(x._id)}">Did it</button><button data-idea-del="${esc(x._id)}">Remove</button></div></div>`; }
+function renderIdeas(){ const L=[...S.ideas].sort((a,b)=>String(b.at||"").localeCompare(String(a.at||""))); $("#ideas").innerHTML = L.length ? L.map(ideaHTML).join("") : `<div class="empty">Nothing saved yet. Tap Save on an event, Save to repeat on a journal entry, or add your own idea.</div>`; }
+async function saveIdea(d){ if(!S.db) return; try{ await S.db.collection("ideas").doc().set({...d, at:new Date().toISOString()}); status("Saved to your list."); }catch(e){ status(e&&e.code==="quota_exceeded"?"Storage is full.":"Couldn't save that."); } }
+$("#iCat").innerHTML = CATS.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
+$("#iHood").innerHTML += [...HOODS].sort((a,b)=>a.n.localeCompare(b.n)).map(h=>`<option value="${h.id}">${esc(h.n)}</option>`).join("");
+$("#newIdea").onclick = () => { $("#iName").value=""; $("#iNotes").value=""; $("#iHood").value=""; $("#iErr").textContent=""; $("#ideaSheet").classList.remove("hide"); $("#iName").focus(); };
+$("#iCancel").onclick = () => $("#ideaSheet").classList.add("hide");
+$("#ideaSheet").onclick = e => { if(e.target.id==="ideaSheet") $("#ideaSheet").classList.add("hide"); };
+$("#ideaForm").onsubmit = async e => { e.preventDefault(); const t=$("#iName").value.trim(); if(!t){ $("#iErr").textContent="Give it a name."; return; } const hid=$("#iHood").value?+$("#iHood").value:null; const h=hid?HBYID[hid]:null; await saveIdea({title:t,cat:$("#iCat").value,hood:hid,lat:h?+h.c[1].toFixed(5):null,lng:h?+h.c[0].toFixed(5):null,notes:$("#iNotes").value,from:"custom"}); $("#ideaSheet").classList.add("hide"); };
+
+// ---------- taste ----------
+const DEFAULT_TASTE = "Music: jazz (organ trios, guitar), punk, hardcore, post-punk, garage, psych, ska-punk, folk. Not big EDM or house nights.\nWords: poetry readings, open mics, slams, bookstore events.\nCommunity: South Asian community events, sing-alongs, small groups where people talk.\nComedy: stand-up, improv, sketch.\nLearning: beginner classes (salsa, bachata, pottery, improv, drumming, guitar), maker workshops, homebrewing.\nSports: amateur basketball.\nOutdoors: lakefront walks, conservatories, new neighborhoods.\nFood: vegetarian; casual neighborhood spots and bars with real veg options.\nLogistics: mostly solo; evenings and weekends; under $30; North Side is easiest.";
+function renderTaste(){
+  const by = {}; S.log.forEach(e => { if(!e.rating) return; (by[e.cat] ||= []).push(e.rating); });
+  const rows = CATS.map(([k,l]) => { const a = by[k]||[]; const avg = a.length ? a.reduce((s,x)=>s+x,0)/a.length : 0; return {l,avg,n:a.length}; }).sort((a,b)=>b.avg-a.avg);
+  $("#tbars").innerHTML = rows.map(r => `<div class="trow"><span>${esc(r.l)}</span><div class="bar"><i style="width:${(r.avg/5*100).toFixed(0)}%;background:${r.avg>=4?"var(--red)":"var(--blue)"}"></i></div><span class="meta">${r.n?r.avg.toFixed(1):"–"}</span></div>`).join("") + `<p class="meta" style="margin:8px 0 0">Bars fill in as you rate adventures.</p>`;
+  const lines = [...S.log].filter(e=>e.enjoyed && (e.rating||0)>=4).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);
+  $("#enjoys").innerHTML = lines.length ? lines.map(e=>`<li><strong>${esc(e.title)}:</strong> ${esc(e.enjoyed)}</li>`).join("") : `<li class="meta">Your 4 and 5 star lines show up here.</li>`;
+}
+$("#tasteSave").onclick = async () => { if(!S.db) return; try{ await S.db.doc("prefs/taste").set({text: $("#tasteTxt").value.slice(0,4000), updated: new Date().toISOString()}); $("#tasteMsg").textContent="Saved. The next curation uses it."; }catch(e){ $("#tasteMsg").textContent="Couldn't save. Try again."; } };
+
+function renderAll(){ renderTop(); paintAreas(); drawOverlay(); renderEvents(); renderJournal(); renderIdeas(); renderHoods(); renderFood(); renderTaste(); }
+
+// ---------- form ----------
+const F = {};
+$("#fCat").innerHTML = CATS.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
+$("#fHood").innerHTML += [...HOODS].sort((a,b)=>a.n.localeCompare(b.n)).map(h=>`<option value="${h.id}">${esc(h.n)}</option>`).join("");
+$("#fRate").innerHTML = [1,2,3,4,5].map(n=>`<button type="button" data-r="${n}" aria-label="${n} star${n>1?"s":""}">★</button>`).join("");
+$("#fRate").onclick = e => { const b=e.target.closest("button"); if(!b) return; F.rating=+b.dataset.r; paintRate(); };
+const paintRate = () => $("#fRate").querySelectorAll("button").forEach(b => { b.classList.toggle("on", +b.dataset.r <= (F.rating||0)); b.setAttribute("aria-pressed", +b.dataset.r===F.rating); });
+function newForm(pre={}){
+  Object.keys(F).forEach(k=>delete F[k]);
+  Object.assign(F,{id:null,media:[],rating:0,lat:null,lng:null}, pre);
+  $("#fTitle").textContent = F.id ? "Edit adventure" : "Log an adventure";
+  $("#fName").value = F.title||""; $("#fDate").value = F.date||today(); $("#fCat").value = F.cat||"place";
+  $("#fPlace").value = F.place||""; $("#fHood").value = F.hood?String(F.hood):"";
+  $("#fSolo").checked=!!F.solo; $("#fMet").checked=!!F.met; $("#fPart").checked=!!F.part;
+  $("#fEnj").value=F.enjoyed||""; $("#fNotes").value=F.notes||""; $("#fErr").textContent=""; $("#fFiles").value="";
+  $("#fDel").classList.toggle("hide",!F.id); paintRate(); paintThumbs(); pinTxt();
+}
+const pinTxt = () => $("#fPinTxt").textContent = F.lat!=null ? `Pinned at ${F.lat}, ${F.lng}` : "No pin yet. A pin puts it on your map and checks off the neighborhood.";
+function paintThumbs(){ $("#fThumbs").innerHTML = F.media.map((m,i)=>{ const src=blobSrc(m.id); return `<div>${String(m.type).startsWith("video")?`<video src="${src}" muted></video>`:`<img src="${src}" alt="">`}<button type="button" data-rm="${i}" aria-label="Remove">×</button></div>`; }).join(""); }
+$("#fThumbs").onclick = e => { const b=e.target.closest("[data-rm]"); if(!b) return; F.media.splice(+b.dataset.rm,1); paintThumbs(); };
+function readForm(){ F.title=$("#fName").value.trim(); F.date=$("#fDate").value; F.cat=$("#fCat").value; F.place=$("#fPlace").value.trim(); F.hood=$("#fHood").value?+$("#fHood").value:null; F.solo=$("#fSolo").checked; F.met=$("#fMet").checked; F.part=$("#fPart").checked; F.enjoyed=$("#fEnj").value.trim(); F.notes=$("#fNotes").value; }
+function openSheet(keep){ if(!keep) newForm(); else { $("#fHood").value=F.hood?String(F.hood):$("#fHood").value; pinTxt(); } $("#sheet").classList.remove("hide"); $("#fName").focus(); }
+const closeSheet = () => $("#sheet").classList.add("hide");
+$("#logBtn").onclick = () => { if(!S.db){ status("Your notes are still connecting."); return; } openSheet(false); };
+$("#fCancel").onclick = closeSheet;
+$("#sheet").onclick = e => { if(e.target.id==="sheet") closeSheet(); };
+document.addEventListener("keydown", e => { if(e.key==="Escape" && !$("#sheet").classList.contains("hide")) closeSheet(); });
+$("#fPin").onclick = () => { readForm(); closeSheet(); picking="log"; $("#pickMsg").textContent="Tap where you went"; location.hash="#map"; $("#pickbar").classList.remove("hide"); };
+$("#fFiles").onchange = async e => {
+  const files=[...e.target.files]; if(!files.length) return;
+  $("#fSave").disabled=true;
+  for(const f of files){ $("#fErr").textContent=`Uploading ${f.name}…`; try{ const r = await BLOBS.upload(f); F.media.push({id:r.id,type:r.contentType||f.type}); paintThumbs(); }catch(err){ $("#fErr").textContent = (err&&err.message) ? err.message : "Upload failed."; $("#fSave").disabled=false; return; } }
+  $("#fErr").textContent=""; $("#fSave").disabled=false; e.target.value="";
+};
+$("#form").onsubmit = async e => {
+  e.preventDefault(); readForm();
+  if(!F.title){ $("#fErr").textContent="Give it a name."; return; }
+  if(!F.date){ $("#fErr").textContent="Pick a date."; return; }
+  const body = {title:F.title,date:F.date,cat:F.cat,place:F.place,hood:F.hood,lat:F.lat,lng:F.lng,solo:F.solo,met:F.met,part:F.part,rating:F.rating||0,enjoyed:F.enjoyed,notes:F.notes,media:F.media,eventId:F.eventId||null,foodId:F.foodId||null,at:F.at||new Date().toISOString()};
+  $("#fSave").disabled=true;
+  try{ const ref = F.id ? S.db.collection("log").doc(F.id) : S.db.collection("log").doc(); await ref.set(body); closeSheet(); location.hash="#journal"; }
+  catch(err){ $("#fErr").textContent = err && err.code==="quota_exceeded" ? "Storage is full: delete some old entries." : "Couldn't save. Check your connection and try again."; }
+  $("#fSave").disabled=false;
+};
+$("#fDel").onclick = async () => { if(!F.id) return; if($("#fDel").dataset.armed!=="1"){ $("#fDel").dataset.armed="1"; $("#fDel").textContent="Tap again to delete"; return; } try{ await S.db.collection("log").doc(F.id).delete(); closeSheet(); }catch(err){ $("#fErr").textContent="Couldn't delete."; } $("#fDel").dataset.armed=""; $("#fDel").textContent="Delete"; };
+
+// ---------- shared click actions ----------
+async function planText(text, day, eventId){ if(!S.db) return; const wk=monday(today()); try{ await S.db.doc("plans/"+wk).set({text,day:day||"",eventId:eventId||"",at:new Date().toISOString()}); status("Plan set for this week."); }catch(e){ status("Couldn't save the plan."); } }
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.edit){ const x=S.log.find(l=>l._id===b.dataset.edit); if(x){ newForm({...x,id:x._id,media:[...(x.media||[])]}); $("#sheet").classList.remove("hide"); } }
+  else if(b.dataset.planEv){ const ev=S.events.find(x=>x._id===b.dataset.planEv); if(ev) planText(ev.title, ev.date, ev._id); }
+  else if(b.dataset.went){ const ev=S.events.find(x=>x._id===b.dataset.went); if(!ev) return; const h = ev.hood ? HOODS.find(x=>x.n.toLowerCase()===String(ev.hood).toLowerCase()) : (isFinite(ev.lng)?hoodAt(ev.lng,ev.lat):null); newForm({title:ev.title,date:ev.date<=today()?ev.date:today(),cat:ev.cat||"taste",place:ev.venue||"",hood:h?h.id:null,lat:isFinite(ev.lat)?ev.lat:null,lng:isFinite(ev.lng)?ev.lng:null,eventId:ev._id}); $("#sheet").classList.remove("hide"); }
+  else if(b.dataset.vote){ if(!S.db) return; try{ await S.db.collection("events").doc(b.dataset.vote).update({vote:b.dataset.v||""}); }catch(err){ status("Couldn't save that."); } }
+  else if(b.dataset.hood || b.dataset.mark){ if(!S.db) return; const id=b.dataset.hood||b.dataset.mark; const fromLog=S.log.some(x=>+x.hood===+id); const cur=S.hoods[id]&&S.hoods[id].visited; if(fromLog && b.dataset.hood){ status("That one's checked off by a journal entry."); return; } try{ await S.db.doc("hoods/"+id).set({visited:!cur,date:today()}); if(b.dataset.mark) showHood(+id); }catch(err){ status("Couldn't save that."); } }
+  else if(b.dataset.foodLog){ const f=S.food.find(x=>x._id===b.dataset.foodLog); if(!f) return; const h = f.hood ? HOODS.find(x=>x.n.toLowerCase()===String(f.hood).toLowerCase()) : (isFinite(f.lng)?hoodAt(f.lng,f.lat):null); newForm({title:`Ate at ${f.name}`,date:today(),cat:"taste",place:f.name,hood:h?h.id:null,lat:isFinite(f.lat)?f.lat:null,lng:isFinite(f.lng)?f.lng:null,foodId:f._id}); $("#sheet").classList.remove("hide"); }
+  else if(b.dataset.foodFav){ if(!S.db) return; const f=S.food.find(x=>x._id===b.dataset.foodFav); try{ await S.db.collection("food").doc(b.dataset.foodFav).update({fav:!(f&&f.fav)}); }catch(err){ status("Couldn't save that."); } }
+  else if(b.dataset.saveEv){ const ev=S.events.find(x=>x._id===b.dataset.saveEv); if(ev) saveIdea({title:ev.title,cat:ev.cat||"taste",place:ev.venue||"",hoodName:ev.hood||"",lat:isFinite(ev.lat)?ev.lat:null,lng:isFinite(ev.lng)?ev.lng:null,notes:[ev.date?`Was on ${nice(ev.date)}`:"",ev.why||""].filter(Boolean).join(". "),from:"event",srcId:ev._id}); }
+  else if(b.dataset.saveLog){ const x=S.log.find(l=>l._id===b.dataset.saveLog); if(x) saveIdea({title:x.title,cat:x.cat,place:x.place||"",hood:x.hood||null,lat:x.lat??null,lng:x.lng??null,notes:x.enjoyed?`Last time: ${x.enjoyed}`:"",from:"log",srcId:x._id}); }
+  else if(b.dataset.ideaPlan){ const x=S.ideas.find(i=>i._id===b.dataset.ideaPlan); if(x) planText(x.title,""); }
+  else if(b.dataset.ideaLog){ const x=S.ideas.find(i=>i._id===b.dataset.ideaLog); if(!x) return; const h = x.hood ? x.hood : (x.hoodName ? (HOODS.find(z=>z.n.toLowerCase()===String(x.hoodName).toLowerCase())||{}).id : null); newForm({title:x.title,date:today(),cat:x.cat||"place",place:x.place||"",hood:h||null,lat:x.lat??null,lng:x.lng??null}); $("#sheet").classList.remove("hide"); }
+  else if(b.dataset.ideaDel){ if(!S.db) return; if(b.dataset.armed!=="1"){ b.dataset.armed="1"; b.textContent="Tap to confirm"; return; } try{ await S.db.collection("ideas").doc(b.dataset.ideaDel).delete(); }catch(err){ status("Couldn't remove it."); } }
+  else if(b.dataset.planHood){ planText(`Explore ${HBYID[+b.dataset.planHood].n}`,""); }
+});
+
+let stT; function status(t){ $("#status").textContent=t; clearTimeout(stT); stT=setTimeout(()=>$("#status").textContent="",4000); }
+
+// ---------- local store (IndexedDB) ----------
+const REMOTE = ["events","food"];
+const LDB = (() => {
+  let idb=null; const docs=new Map(); const remote={events:new Map(),food:new Map()}; const cl={}, dl={};
+  const open = () => new Promise((res,rej) => { const r=indexedDB.open("miss-adventure",1); r.onupgradeneeded=()=>{ const d=r.result; if(!d.objectStoreNames.contains("docs")) d.createObjectStore("docs"); if(!d.objectStoreNames.contains("blobs")) d.createObjectStore("blobs"); }; r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); });
+  const tx = (store,mode,fn) => new Promise((res,rej) => { const t=idb.transaction(store,mode); const st=t.objectStore(store); const out=fn(st); t.oncomplete=()=>res(out&&out.result!==undefined?out.result:undefined); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); });
+  const coll = p => p.split("/").slice(0,-1).join("/");
+  const snapDoc = (p,d) => ({id:p.split("/").pop(), exists:d!=null, data:()=>d==null?undefined:d, metadata:{fromCache:false,hasPendingWrites:false}});
+  function collDocs(c){
+    let out=[];
+    if(REMOTE.includes(c)){
+      const seen=new Set();
+      remote[c].forEach((d,id)=>{ seen.add(id); out.push([id,{...d,...(docs.get(c+"/"+id)||{})}]); });
+      docs.forEach((d,p)=>{ if(coll(p)===c){ const id=p.split("/").pop(); if(!seen.has(id) && d.mine) out.push([id,d]); } });
+    } else docs.forEach((d,p)=>{ if(coll(p)===c && p.split("/").length===2) out.push([p.split("/").pop(),d]); });
+    return out.map(([id,d])=>snapDoc(c+"/"+id,d));
+  }
+  const emitC = c => (cl[c]||[]).forEach(f=>{ const d=collDocs(c); f({docs:d,size:d.length,empty:!d.length,metadata:{fromCache:false}}); });
+  const emitD = p => (dl[p]||[]).forEach(f=>f(snapDoc(p,docs.get(p))));
+  const emit = p => { emitC(coll(p)); emitD(p); };
+  async function put(p,d){ docs.set(p,d); await tx("docs","readwrite",st=>st.put(d,p)); emit(p); }
+  async function del(p){ docs.delete(p); await tx("docs","readwrite",st=>st.delete(p)); emit(p); }
+  const rid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  const docRef = p => ({ id:p.split("/").pop(), path:p,
+    get: async()=>snapDoc(p,docs.get(p)),
+    set: d => put(p,JSON.parse(JSON.stringify(d))),
+    update: d => put(p,{...(docs.get(p)||{}),...JSON.parse(JSON.stringify(d))}),
+    delete: () => del(p),
+    onSnapshot: f => { (dl[p] ||= []).push(f); setTimeout(()=>f(snapDoc(p,docs.get(p))),0); return ()=>{}; } });
+  const api = {
+    doc: docRef,
+    collection: c => ({ path:c, doc: id => docRef(c+"/"+(id||rid())), onSnapshot: f => { (cl[c] ||= []).push(f); setTimeout(()=>emitC(c),0); return ()=>{}; } }),
+    async init(){ idb = await open(); const keys = await tx("docs","readonly",st=>st.getAllKeys()); const vals = await tx("docs","readonly",st=>st.getAll()); keys.forEach((k,i)=>docs.set(k,vals[i])); },
+    setRemote(c,list){ remote[c]=new Map(list.filter(x=>x&&x.id).map(x=>[String(x.id),x])); emitC(c); },
+    all: () => Object.fromEntries(docs),
+    async replaceAll(obj){ await tx("docs","readwrite",st=>st.clear()); docs.clear(); for(const [k,v] of Object.entries(obj)){ docs.set(k,v); } await tx("docs","readwrite",st=>{ for(const [k,v] of docs) st.put(v,k); }); Object.keys(cl).forEach(emitC); Object.keys(dl).forEach(emitD); },
+    blobPut: (id,rec) => tx("blobs","readwrite",st=>st.put(rec,id)),
+    blobGet: id => tx("blobs","readonly",st=>st.get(id)),
+    blobKeys: () => tx("blobs","readonly",st=>st.getAllKeys()),
+    rid
+  };
+  return api;
+})();
+
+// photos and videos
+const BLOB_URLS = {}; const BLOB_LOADING = new Set(); let blobRerender=null;
+function blobSrc(id){ if(BLOB_URLS[id]) return BLOB_URLS[id]; if(!BLOB_LOADING.has(id)){ BLOB_LOADING.add(id); LDB.blobGet(id).then(r=>{ if(r&&r.blob){ BLOB_URLS[id]=URL.createObjectURL(r.blob); clearTimeout(blobRerender); blobRerender=setTimeout(()=>{ renderJournal(); if(!$("#sheet").classList.contains("hide")) paintThumbs(); },60); } }).catch(()=>{}); } return "data:image/gif;base64,R0lGODlhAQABAAAAACw="; }
+const BLOBS = { async upload(file){
+  let blob=file, type=file.type||"application/octet-stream";
+  if(type.startsWith("image/") && !/gif/.test(type)){ try{ blob = await shrink(file); type="image/jpeg"; }catch(e){ blob=file; } }
+  if(type.startsWith("video/") && file.size>80*1024*1024) throw new Error("That video is over 80 MB. Trim it first so your phone doesn't run out of space.");
+  const id = LDB.rid(); await LDB.blobPut(id,{blob,type}); BLOB_URLS[id]=URL.createObjectURL(blob); return {id,contentType:type}; } };
+async function shrink(file){ const bmp = await createImageBitmap(file); const k = Math.min(1, 1600/Math.max(bmp.width,bmp.height)); const c=document.createElement("canvas"); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k); c.getContext("2d").drawImage(bmp,0,0,c.width,c.height); return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("encode")),"image/jpeg",0.82)); }
+
+// GPS
+function gps(){ return new Promise((res,rej) => { if(!navigator.geolocation) return rej(new Error("Location isn't available on this device.")); navigator.geolocation.getCurrentPosition(p=>res({lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5),acc:p.coords.accuracy}), e=>rej(new Error(e.code===1?"Location permission is off. Turn it on for this app in your phone's settings.":"Couldn't get your location. Try again outside or near a window.")), {enableHighAccuracy:true,timeout:20000,maximumAge:0}); }); }
+$("#fGps").onclick = async () => { $("#fPinTxt").textContent="Finding you…"; try{ const p=await gps(); F.lat=p.lat; F.lng=p.lng; const h=hoodAt(p.lng,p.lat); if(h) $("#fHood").value=String(h.id); pinTxt(); if(!h) $("#fPinTxt").textContent += " (outside Chicago's 77 areas)"; }catch(e){ $("#fPinTxt").textContent=e.message; } };
+let meDot=null;
+$("#zme").onclick = async () => { status("Finding you…"); try{ const p=await gps(); meDot=p; const cx=px(p.lng), cy=py(p.lat); const w=(W+40)/6, hh=w*(vb.h/vb.w); vb={x:cx-w/2,y:cy-hh/2,w,h:hh}; setVB(); const h=hoodAt(p.lng,p.lat); if(h) showHood(h.id); status(h?`You're in ${h.n}.`:"You're outside the city limits."); }catch(e){ status(e.message); } };
+$("#pickGps").onclick = async e => { e.stopPropagation(); try{ const p=await gps(); picking=false; $("#pickbar").classList.add("hide"); await LDB.doc("prefs/home").set({lat:p.lat,lng:p.lng}); status("Home saved from your location."); }catch(err){ status(err.message); } };
+const _zh = $("#zhome").onclick; $("#zhome").onclick = () => { _zh(); $("#pickMsg").textContent="Tap your home on the map, or"; $("#pickGps").classList.remove("hide"); };
+const _fp = $("#fPin").onclick; $("#fPin").onclick = () => { $("#pickGps").classList.add("hide"); _fp(); };
+const _drawOverlay = drawOverlay;
+
+// add / edit my events
+const E = {};
+$("#eCat").innerHTML = CATS.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
+$("#eHood").innerHTML += [...HOODS].sort((a,b)=>a.n.localeCompare(b.n)).map(h=>`<option value="${h.id}">${esc(h.n)}</option>`).join("");
+const ePinTxt = () => $("#ePinTxt").textContent = E.lat!=null ? `Located at ${E.lat}, ${E.lng}` : "No location yet. Optional, but it puts the event on your map.";
+function openEv(x){ Object.keys(E).forEach(k=>delete E[k]); Object.assign(E,{id:null,lat:null,lng:null},x||{}); $("#eTitleH").textContent=E.id?"Edit event":"Add an event"; $("#eName").value=E.title||""; $("#eDate").value=E.date||today(); $("#eTime").value=E.time||""; $("#eVenue").value=E.venue||""; $("#eUrl").value=E.url||""; $("#eCat").value=E.cat||"taste"; const h=E.hood?HOODS.find(z=>z.n===E.hood):null; $("#eHood").value=h?String(h.id):""; $("#eNotes").value=E.notes||""; $("#eErr").textContent=""; $("#eDel").classList.toggle("hide",!E.id); ePinTxt(); $("#evSheet").classList.remove("hide"); }
+$("#addEvBtn").onclick = () => openEv();
+$("#eCancel").onclick = () => $("#evSheet").classList.add("hide");
+$("#evSheet").onclick = e => { if(e.target.id==="evSheet") $("#evSheet").classList.add("hide"); };
+$("#eGps").onclick = async () => { $("#ePinTxt").textContent="Finding you…"; try{ const p=await gps(); E.lat=p.lat; E.lng=p.lng; const h=hoodAt(p.lng,p.lat); if(h) $("#eHood").value=String(h.id); ePinTxt(); }catch(e){ $("#ePinTxt").textContent=e.message; } };
+$("#ePin").onclick = () => { readEv(); $("#evSheet").classList.add("hide"); picking="event"; $("#pickGps").classList.add("hide"); $("#pickMsg").textContent="Tap where the event is"; location.hash="#map"; $("#pickbar").classList.remove("hide"); };
+function readEv(){ E.title=$("#eName").value.trim(); E.date=$("#eDate").value; E.time=$("#eTime").value.trim(); E.venue=$("#eVenue").value.trim(); E.url=$("#eUrl").value.trim(); E.cat=$("#eCat").value; const hid=$("#eHood").value; E.hood=hid?HBYID[+hid].n:""; E.notes=$("#eNotes").value; }
+$("#evForm").onsubmit = async e => { e.preventDefault(); readEv(); if(!E.title){ $("#eErr").textContent="Give it a name."; return; } if(!E.date){ $("#eErr").textContent="Pick a date."; return; }
+  if(E.lat==null && E.hood){ const h=HOODS.find(z=>z.n===E.hood); if(h){ E.lat=+h.c[1].toFixed(5); E.lng=+h.c[0].toFixed(5); } }
+  const id = E.id || ("me-"+LDB.rid()); const body={title:E.title,date:E.date,time:E.time,venue:E.venue,url:E.url,cat:E.cat,hood:E.hood,lat:E.lat,lng:E.lng,notes:E.notes,tags:E.url&&/instagram\.com/i.test(E.url)?["from Instagram"]:[],mine:true,source:"me",addedAt:today()};
+  await LDB.doc("events/"+id).set(body); $("#evSheet").classList.add("hide"); S.evf="all"; document.querySelectorAll(".evtools button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all")); location.hash="#events"; renderEvents(); status("Event saved."); };
+$("#eDel").onclick = async () => { if(!E.id) return; if($("#eDel").dataset.armed!=="1"){ $("#eDel").dataset.armed="1"; $("#eDel").textContent="Tap again to delete"; return; } await LDB.doc("events/"+E.id).delete(); $("#eDel").dataset.armed=""; $("#eDel").textContent="Delete"; $("#evSheet").classList.add("hide"); };
+document.addEventListener("click", e => { const b=e.target.closest("[data-ev-edit]"); if(!b) return; const x=S.events.find(z=>z._id===b.dataset.evEdit); if(x) openEv({...x,id:x._id}); });
+
+// backup
+function dl(name, blob){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },2000); }
+const b64 = blob => new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result)); r.onerror=()=>rej(r.error); r.readAsDataURL(blob); });
+$("#bkExport").onclick = async () => { $("#bkMsg").textContent="Packing your backup…"; try{
+  const keys = await LDB.blobKeys(); const blobs={}; for(const k of keys){ const r=await LDB.blobGet(k); if(r&&r.blob) blobs[k]={type:r.type,data:await b64(r.blob)}; }
+  const file = new Blob([JSON.stringify({app:"miss-adventure",version:1,exported:new Date().toISOString(),docs:LDB.all(),blobs})],{type:"application/json"});
+  const name=`miss-adventure-backup-${today()}.json`;
+  const f = new File([file],name,{type:"application/json"});
+  if(navigator.canShare && navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],title:"Miss-adventure backup"}); $("#bkMsg").textContent="Backup shared. Save it to Files or Drive."; return; }catch(e){ if(e&&e.name==="AbortError"){ $("#bkMsg").textContent="Backup cancelled."; return; } } }
+  dl(name,file); $("#bkMsg").textContent=`Backup saved as ${name} (${(file.size/1048576).toFixed(1)} MB).`;
+}catch(e){ $("#bkMsg").textContent="Couldn't make the backup: "+(e&&e.message||e); } };
+$("#bkImport").onchange = async e => { const f=e.target.files[0]; if(!f) return; $("#bkMsg").textContent="Reading backup…"; try{
+  const j=JSON.parse(await f.text()); if(j.app!=="miss-adventure"||!j.docs) throw new Error("That file isn't a Miss-adventure backup.");
+  for(const [k,v] of Object.entries(j.blobs||{})){ const blob=await (await fetch(v.data)).blob(); await LDB.blobPut(k,{blob,type:v.type}); delete BLOB_URLS[k]; BLOB_LOADING.delete(k); }
+  await LDB.replaceAll(j.docs); $("#bkMsg").textContent=`Restored ${Object.keys(j.docs).length} items and ${Object.keys(j.blobs||{}).length} photos/videos.`;
+}catch(err){ $("#bkMsg").textContent="Import failed: "+(err&&err.message||err); } e.target.value=""; };
+
+// feedback for the weekly curator
+$("#fbCopy").onclick = async () => {
+  const yes=S.events.filter(e=>e.vote==="yes").map(e=>e.title), no=S.events.filter(e=>e.vote==="no").map(e=>e.title);
+  const by={}; S.log.forEach(e=>{ if(e.rating) (by[CATN[e.cat]||e.cat] ||= []).push(e.rating); });
+  const kinds=Object.entries(by).map(([k,a])=>`${k} ${(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1)}/5 (${a.length})`).join("; ");
+  const loved=S.log.filter(e=>(e.rating||0)>=4).slice(-8).map(e=>`${e.title}${e.enjoyed?` — ${e.enjoyed}`:""}`);
+  const meh=S.log.filter(e=>e.rating && e.rating<=2).slice(-5).map(e=>e.title);
+  const t=[`Miss-adventure feedback (${today()})`,`Taste profile:\n${$("#tasteTxt").value||"(not set)"}`,`Ratings by kind: ${kinds||"none yet"}`,`Loved: ${loved.join("; ")||"none yet"}`,`Didn't enjoy: ${meh.join("; ")||"none"}`,`Interested in: ${yes.join("; ")||"none"}`,`Not for me: ${no.join("; ")||"none"}`].join("\n\n");
+  try{ await navigator.clipboard.writeText(t); $("#tasteMsg").textContent="Copied. Paste it into your Claude chat to tune next week's picks."; }catch(e){ $("#tasteTxt").value += "\n\n"+t; $("#tasteMsg").textContent="Couldn't copy, so it's added at the bottom of the profile. Select and copy it from there."; }
+};
+
+// remote event + food lists (published weekly)
+async function loadRemote(manual){
+  for(const c of REMOTE){ try{ const r=await fetch(`data/${c}.json`,{cache:"no-cache"}); if(!r.ok) throw 0; const j=await r.json(); LDB.setRemote(c, Array.isArray(j[c])?j[c]:[]); if(c==="events" && j.updated) $("#evUpdated").textContent=`Picks updated ${nice(j.updated)}`; }catch(e){ if(manual) status("Offline: showing the last saved picks."); } }
+  if(manual) status("Checked for new picks.");
+}
+$("#evRefresh").onclick = () => loadRemote(true);
+
+window.__ma = {S, LDB, get F(){return F}, points, visitedIds, today}; // debug handle for tests
+// ---------- start ----------
+route(); setVB(); renderAll();
+new ResizeObserver(() => drawOverlay()).observe(svg);
+(async () => {
+  try{ await LDB.init(); }catch(e){ $("#planLine").textContent="This browser is blocking storage, so nothing can be saved. Open the app from your home screen, or turn off private browsing."; return; }
+  if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+  S.db = LDB; S.ready = true;
+  const list = snap => snap.docs.map(d => ({...d.data(), _id: d.id}));
+  const map = snap => Object.fromEntries(snap.docs.map(d => [d.id, d.data()]));
+  LDB.collection("log").onSnapshot(s => { S.log = list(s).filter(e=>e.date); renderAll(); });
+  LDB.collection("events").onSnapshot(s => { S.events = list(s).filter(e=>e.date&&e.title); renderAll(); });
+  LDB.collection("ideas").onSnapshot(s => { S.ideas = list(s).filter(x=>x.title); renderIdeas(); });
+  LDB.doc("prefs/home").onSnapshot(s => { const d = s.exists ? s.data() : null; S.home = d && isFinite(d.lat) && isFinite(d.lng) ? {lat:d.lat,lng:d.lng} : null; renderAll(); });
+  LDB.collection("food").onSnapshot(s => { S.food = list(s).filter(f=>f.name); renderAll(); });
+  LDB.collection("hoods").onSnapshot(s => { S.hoods = map(s); renderAll(); });
+  LDB.collection("freezes").onSnapshot(s => { S.freezes = map(s); renderAll(); });
+  LDB.collection("plans").onSnapshot(s => { S.plans = map(s); renderTop(); });
+  LDB.doc("prefs/taste").onSnapshot(s => { if(s.exists && document.activeElement!==$("#tasteTxt")) $("#tasteTxt").value = String((s.data()||{}).text||""); });
+  if(!(await LDB.doc("meta/seeded").get()).exists){
+    try{ const r=await fetch("data/starter-ideas.json",{cache:"no-cache"}); const j=await r.json(); for(const x of (j.ideas||[])){ const {id,...rest}=x; await LDB.doc("ideas/"+id).set({...rest,at:new Date().toISOString()}); } }catch(e){}
+    await LDB.doc("prefs/taste").set({text:DEFAULT_TASTE,updated:today()});
+    await LDB.doc("meta/seeded").set({at:new Date().toISOString()});
+  }
+  loadRemote(false);
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+}
+</script>
+</body>
+</html>

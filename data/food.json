@@ -1,0 +1,103 @@
+{
+ "updated": "2026-12-13",
+ "food": [
+  {
+   "name": "The Chicago Diner",
+   "address": "3411 N Halsted St",
+   "hood": "Lake View",
+   "lat": 41.9436,
+   "lng": -87.6496,
+   "level": "veg",
+   "kind": "Diner",
+   "quick": true,
+   "why": "Meat-free comfort food since 1983, every vegan item marked on the menu. The Radical Reuben is the classic order.",
+   "url": "https://www.timeout.com/chicago/restaurants/the-best-restaurants-in-lakeview",
+   "addedAt": "2026-12-13",
+   "id": "chicago-diner"
+  },
+  {
+   "name": "Loving Heart",
+   "address": "838 W Montrose Ave",
+   "hood": "Uptown",
+   "lat": 41.9616,
+   "lng": -87.6497,
+   "level": "vegan",
+   "kind": "Cafe",
+   "quick": true,
+   "why": "Small family-run vegan spot, mostly organic, a short walk from home. Closed Sundays. Try the Green Deva Bowl.",
+   "url": "https://whatsvegetarian.com/chicago-vegetarian-restaurants/",
+   "addedAt": "2026-12-13",
+   "id": "loving-heart"
+  },
+  {
+   "name": "Pick Me Up Cafe",
+   "address": "4882 N Clark St",
+   "hood": "Uptown",
+   "lat": 41.9719,
+   "lng": -87.668,
+   "level": "friendly",
+   "kind": "Cafe",
+   "quick": true,
+   "why": "Veggie and vegan-friendly diner food and a full coffee bar, open 10 to 10 on weekdays and from 8 on weekends. Good for a solo bite with a book.",
+   "url": "https://www.timeout.com/chicago/restaurants/pick-me-up-cafe",
+   "addedAt": "2026-12-13",
+   "id": "pick-me-up"
+  },
+  {
+   "name": "Bar on Buena",
+   "address": "910 W Buena Ave",
+   "hood": "Uptown",
+   "lat": 41.9586,
+   "lng": -87.6516,
+   "level": "friendly",
+   "kind": "Bar",
+   "quick": true,
+   "why": "Neighborhood bar right around the corner, with a veggie burger people mention. The kind of place that can become your regular.",
+   "url": "https://www.yelp.com/search?find_desc=Veggie+Burger&find_loc=Wrigleyville%2C+Chicago%2C+IL",
+   "addedAt": "2026-12-13",
+   "id": "bar-on-buena"
+  },
+  {
+   "name": "The Ivy Bar and Kitchen",
+   "address": "1625 W Irving Park Rd",
+   "hood": "Lake View",
+   "lat": 41.9544,
+   "lng": -87.6695,
+   "level": "friendly",
+   "kind": "Bar",
+   "quick": true,
+   "why": "Classic neighborhood bar with a Beyond patty swap on any burger and vegetarian items across the menu.",
+   "url": "https://theivybk.com/",
+   "addedAt": "2026-12-13",
+   "id": "ivy"
+  },
+  {
+   "name": "Toons Bar & Grill",
+   "address": "3857 N Southport Ave",
+   "hood": "Lake View",
+   "lat": 41.9522,
+   "lng": -87.6638,
+   "level": "friendly",
+   "kind": "Bar",
+   "quick": true,
+   "why": "Friendly Southport bar with a Beyond burger and lard-free bean nachos marked vegetarian.",
+   "url": "https://www.chicagotoons.com/",
+   "addedAt": "2026-12-13",
+   "id": "toons"
+  },
+  {
+   "name": "Handlebar",
+   "address": "2311 W North Ave",
+   "hood": "West Town",
+   "lat": 41.9104,
+   "lng": -87.6852,
+   "level": "friendly",
+   "kind": "Bar",
+   "quick": false,
+   "why": "Wicker Park bar known for its vegetarian-friendly menu, regularly at the top of Chicago veg-bar lists.",
+   "url": "https://www.yelp.com/search?find_desc=vegan+bar&find_loc=Chicago,+IL",
+   "addedAt": "2026-12-13",
+   "id": "handlebar"
+  }
+ ]
+}

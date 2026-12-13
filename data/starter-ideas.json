@@ -1,0 +1,81 @@
+{
+ "ideas": [
+  {
+   "id": "guitar-1-old-town",
+   "title": "Guitar 1 at Old Town School of Folk Music",
+   "cat": "skill",
+   "place": "Old Town School, 4544 N Lincoln Ave",
+   "hood": 4,
+   "lat": 41.9645,
+   "lng": -87.6853,
+   "notes": "For complete beginners: chords, strumming, tuning, in a relaxed group. 80 minutes once a week for 8 weeks, $264 ($244 members). Winter session runs Jan 4 to Feb 28, 2027, and registration is open. Also worth a look: Rhythm Guitar Essentials (Mon or Wed). oldtownschool.org/classes/adults/beginner/",
+   "from": "custom"
+  },
+  {
+   "id": "cssc-basketball",
+   "title": "Winter basketball league as a free agent (Chicago Sport & Social Club)",
+   "cat": "social",
+   "place": "Ray Meyer Fitness Center, 2235 N Sheffield Ave (Friday intermediate)",
+   "hood": 7,
+   "lat": 41.9227,
+   "lng": -87.6533,
+   "notes": "Winter leagues are open for registration. Sign up as a free agent and they place you on a team. Friday intermediate at DePaul's Ray Meyer Fitness Center, or Sunday competitive at Loyola's Halas Rec Center (6458 N Winthrop). Free agent fees run about $110-155 plus a processing fee. chicagosocial.com/sports/basketball/",
+   "from": "custom"
+  },
+  {
+   "id": "cmsa-basketball",
+   "title": "CMSA winter basketball (free agent)",
+   "cat": "social",
+   "place": "Chicago Metropolitan Sports Association",
+   "hood": null,
+   "lat": null,
+   "lng": null,
+   "notes": "Recreational, intermediate and competitive 5v5 levels, runs in winter. Free agents get assigned to a team before the season starts. chicagomsa.org/sports/basketball/",
+   "from": "custom"
+  },
+  {
+   "id": "chaos-brew-club",
+   "title": "Join CHAOS Brew Club (a makerspace for beer)",
+   "cat": "skill",
+   "place": "CHAOS Brew Club",
+   "hood": null,
+   "lat": null,
+   "lng": null,
+   "notes": "Chicago's homebrew club with its own 24/7 brewing facility: shared brew systems, fermentation rooms, beginner-to-advanced classes and casual Hoppy Hour meetups. Members-only; ask about beginner workshops. chaosbrewclub.org",
+   "from": "custom"
+  },
+  {
+   "id": "gnome-brew-class",
+   "title": "Brewing Beer in 1 Hour class at Gnome Brew",
+   "cat": "skill",
+   "place": "Gnome Brew (homebrew supply shop)",
+   "hood": null,
+   "lat": null,
+   "lng": null,
+   "notes": "A 2-hour intro class the shop runs about once a month. Good first step before buying any gear. Check gnomebrewshop.com for the next date.",
+   "from": "custom"
+  },
+  {
+   "id": "bev-art-brew-for-two",
+   "title": "Hands-on Beer Brewing class at Beverage Art",
+   "cat": "skill",
+   "place": "Beverage Art, 9030 S Hermitage Ave",
+   "hood": 72,
+   "lat": 41.7299,
+   "lng": -87.668,
+   "notes": "Beginner class where you and a partner brew a full 5-gallon batch on their equipment; they ferment it for you. Far south (Beverly), so big distance points. Bring a friend.",
+   "from": "custom"
+  },
+  {
+   "id": "chicago-beer-society",
+   "title": "Chicago Beer Society events (tastings, bottle shares)",
+   "cat": "social",
+   "place": "Chicago Beer Society",
+   "hood": null,
+   "lat": null,
+   "lng": null,
+   "notes": "Volunteer-run beer appreciation group since 1977: bottle shares, tastings, and the annual Brewpub Shootout (held late January at Half Acre in past years). chibeer.org",
+   "from": "custom"
+  }
+ ]
+}
