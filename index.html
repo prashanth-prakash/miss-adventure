@@ -221,6 +221,11 @@ section.view h2{font-size:34px;margin-bottom:6px}
 .picks .row button{min-height:36px;font-size:13px}
 .btnlike{display:inline-flex;align-items:center;min-height:40px;border-radius:10px;border:1px solid var(--line);padding:0 12px;font-weight:600;font-size:14px}
 #tlFile:focus-visible~*{outline:none}
+.tlp li{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.tlp .nm{font-weight:600;font-size:15px}
+.tlp .nm i{font-weight:400;color:var(--mute)}
+.tlp .mt{font-size:13px;color:var(--mute)}
+.tlp a.btnlike{white-space:nowrap;text-decoration:none;color:inherit;min-height:36px;font-size:13px}
 .tlrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 .tlrow input{width:20px;height:20px}
 .tlrow small{color:var(--mute);margin-left:auto}
@@ -236,12 +241,12 @@ section.view h2{font-size:34px;margin-bottom:6px}
   </div>
   <div class="card" id="tlCard" style="margin-bottom:16px">
     <h3>Already been around?</h3>
-    <p class="meta" style="margin:4px 0 8px">Import your Google Maps Timeline to see which neighborhoods you've already been to. They show as a lighter shade marked "been before". It's just for reference: they don't count toward your 77, streak or points. The file is read on your phone and never uploaded.</p>
+    <p class="meta" style="margin:4px 0 8px">Import your Google Maps Timeline to see which neighborhoods you've already been to. They show as a lighter shade marked "been before". Tap a neighborhood on the map to see the places you've been there. It's just for reference: none of it counts toward your 77, streak or points. The file is read on your phone and never uploaded. Home and Work stops are left out.</p>
     <details style="margin:0 0 10px;font-size:14px"><summary>How to export your Timeline</summary>
       <p style="margin:6px 0"><strong>iPhone:</strong> Google Maps app, tap your profile picture, Settings, Personal content, Export Timeline data. Save Timeline.json to Files.</p>
       <p style="margin:6px 0"><strong>Android:</strong> phone Settings, Location, Location services, Timeline, Export Timeline data.</p>
       <p style="margin:6px 0">Older Google Takeout files (Records.json or the monthly Semantic Location History files) work too.</p></details>
-    <div class="row"><label class="btnlike pri" for="tlFile" style="cursor:pointer">Choose Timeline file</label><input type="file" id="tlFile" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"><button id="tlClear" class="hide">Clear Timeline marks</button></div>
+    <div class="row"><label class="btnlike pri" for="tlFile" style="cursor:pointer">Choose Timeline file</label><input type="file" id="tlFile" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"><button id="tlClear" class="hide">Clear Timeline data</button></div>
     <div id="tlOut"></div>
   </div>
   <div class="hoodgrid" id="hoodgrid"></div>
@@ -464,7 +469,7 @@ $("#pickCancel").onclick = e => { e.stopPropagation(); const was=picking; pickin
 $("#zhome").onclick = () => { if(!S.db){ status("Still connecting."); return; } picking="home"; $("#pickMsg").textContent="Tap your home. It's only used to work out distance points."; $("#pickbar").classList.remove("hide"); };
 
 function showHood(id){ const h=HBYID[id]; S.hl=id; paintAreas(); const v=visitedIds().has(id); const n=S.log.filter(e=>+e.hood===id).length;
-  $("#detail").innerHTML = `<h3>${esc(h.n)}</h3><p class="meta" style="margin:0 0 6px">${v?`Explored${n?` · ${n} adventure${n>1?"s":""}`:""}`:(preOnly(id)?"Not explored yet · you've been here before (from your Timeline)":"Not explored yet")}</p>${safeLine(h.n)}<p style="margin:0 0 8px">${esc(HINTS[h.n]||"No notes yet. Walk the main commercial street and see what's there.")}</p><div class="row">${v?"":`<button data-mark="${id}">Mark explored</button>`}<button data-plan-hood="${id}">Make it this week's plan</button></div>${picksHTML(h)}`; }
+  $("#detail").innerHTML = `<h3>${esc(h.n)}</h3><p class="meta" style="margin:0 0 6px">${v?`Explored${n?` · ${n} adventure${n>1?"s":""}`:""}`:(preOnly(id)?"Not explored yet · you've been here before (from your Timeline)":"Not explored yet")}</p>${safeLine(h.n)}<p style="margin:0 0 8px">${esc(HINTS[h.n]||"No notes yet. Walk the main commercial street and see what's there.")}</p><div class="row">${v?"":`<button data-mark="${id}">Mark explored</button>`}<button data-plan-hood="${id}">Make it this week's plan</button></div>${picksHTML(h)}${tlPlacesHTML(id)}`; }
 function picksHTML(h){ const ps=picksFor(h.n); if(!ps.length) return `<p class="meta" style="margin:10px 0 0">No local picks here yet. The weekly curator adds a few neighborhoods at a time.</p>`;
   return `<h4 style="margin:14px 0 0">Locals recommend</h4><ul class="picks">${ps.map((p,i)=>`<li><b>${esc(p.t)}</b><span class="tag">${esc(p.kind||"")}</span>${p.veg?`<span class="tag veg">veg-friendly</span>`:""}<p>${esc(p.what||"")}</p><div class="via">${p.checked?`Via ${httpsOnly(p.url)?`<a href="${esc(httpsOnly(p.url))}" target="_blank" rel="noopener">${esc(p.src)}</a>`:esc(p.src)}${p.yr?` (${esc(p.yr)}, check it's still open)`:""}`:"Curator pick, not yet checked against a local source"}</div><div class="row" style="margin-top:6px"><button data-pick-plan="${h.id}:${i}">Make it my plan</button><button data-pick-save="${h.id}:${i}">Save</button><button data-pick-went="${h.id}:${i}">I went</button></div></li>`).join("")}</ul>`; }
 function safeLine(n){ const x=SAFE[n]; if(!x) return ""; const [g,r,t]=x; return `<p style="margin:0 0 8px;font-size:14px"><strong>Safety grade ${esc(g)}</strong> · ${r} violent crimes per 1,000 residents in the last 12 months (city average about 7.6), ${t>0?"up":"down"} ${Math.abs(t)}% on the year before. Source: Chicago Police data via safeneighborhoods.app, through Oct 2026.</p>`; }
@@ -824,7 +829,39 @@ function timelineTally(pts){
   const t=new Map(); const bump=(m,kind)=>{ for(const [k,c] of m){ const [la,ln]=k.split(",").map(Number); const h=hoodAtFast(ln,la); if(!h) continue; const r=t.get(h.id)||{stays:0,pass:0}; r[kind]+=c; t.set(h.id,r); } };
   bump(pts.stays,"stays"); bump(pts.pass,"pass"); return t;
 }
-let TL=null;
+const TL_SKIP = /home|work/i;
+const tlTime = v => { if(v==null) return NaN; if(typeof v==="number") return v; if(/^\d+$/.test(String(v))) return +v; return Date.parse(v); };
+const tlLL = v => { if(!v) return null; if(typeof v==="string"){ const x=COORD_RE.exec(v); return x?[+x[1],+x[2]]:null; } if(typeof v==="object"){ if(typeof v.latitudeE7==="number") return [v.latitudeE7/1e7,v.longitudeE7/1e7]; if(v.latLng) return tlLL(v.latLng); if(v.LatLng) return tlLL(v.LatLng); } return null; };
+function timelineVisits(root){
+  const out=[]; const segs = Array.isArray(root) ? root : (Array.isArray(root&&root.semanticSegments) ? root.semanticSegments : []);
+  for(const g of segs){ const v=g&&g.visit; if(!v) continue; const c=v.topCandidate||{}; const ll=tlLL(c.placeLocation); if(!ll) continue;
+    out.push({lat:ll[0],lng:ll[1],pid:c.placeID||c.placeId||"",type:c.semanticType||"",name:"",addr:"",t0:tlTime(g.startTime),t1:tlTime(g.endTime)}); }
+  const tos = root && Array.isArray(root.timelineObjects) ? root.timelineObjects : [];
+  for(const o of tos){ const pv=o&&o.placeVisit; if(!pv) continue; const L=pv.location||{}; const ll=tlLL(L); if(!ll) continue; const d=pv.duration||{};
+    out.push({lat:ll[0],lng:ll[1],pid:L.placeId||"",type:L.semanticType||"",name:L.name||"",addr:L.address||"",t0:tlTime(d.startTimestamp??d.startTimestampMs),t1:tlTime(d.endTimestamp??d.endTimestampMs)}); }
+  return out;
+}
+function groupVisits(visits, into){
+  const by = into || {};
+  for(const v of visits){ if(TL_SKIP.test(v.type)) continue; const h=hoodAtFast(v.lng,v.lat); if(!h) continue;
+    const key = v.pid || (v.lat.toFixed(4)+","+v.lng.toFixed(4)); const arr = by[h.id] ||= []; let p = arr.find(x=>x.k===key);
+    if(!p){ p={k:key,pid:v.pid,lat:+v.lat.toFixed(5),lng:+v.lng.toFixed(5),name:v.name,addr:v.addr,n:0,ms:0,last:"",seen:[]}; arr.push(p); }
+    const stamp = isFinite(v.t0) ? String(v.t0) : ""; if(stamp && p.seen.includes(stamp)) continue; if(stamp) p.seen.push(stamp);
+    p.n++; if(isFinite(v.t0)&&isFinite(v.t1)&&v.t1>v.t0) p.ms += v.t1-v.t0; if(isFinite(v.t0)){ const d=new Date(v.t0).toISOString().slice(0,10); if(d>p.last) p.last=d; }
+    if(v.name && !p.name){ p.name=v.name; p.addr=v.addr||p.addr; } }
+  return by;
+}
+const distM = (a,b,c,d) => { const R=6371000, toR=Math.PI/180, x=(d-b)*toR*Math.cos((a+c)/2*toR), y=(c-a)*toR; return Math.hypot(x,y)*R; };
+function guessName(p){ const cands=[...S.food.map(f=>({n:f.name,lat:f.lat,lng:f.lng})), ...S.events.filter(e=>e.venue).map(e=>({n:e.venue,lat:e.lat,lng:e.lng}))].filter(c=>isFinite(c.lat)&&isFinite(c.lng));
+  let best=null,bd=51; for(const c of cands){ const d=distM(p.lat,p.lng,c.lat,c.lng); if(d<bd){bd=d;best=c.n;} } return best; }
+const mapsUrl = p => `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}${p.pid?`&query_place_id=${encodeURIComponent(p.pid)}`:""}`;
+const fmtHrs = ms => { const h=ms/3.6e6; return h<1 ? `~${Math.max(5,Math.round(h*60/5)*5)} min` : `~${h<10?h.toFixed(1).replace(/\.0$/,""):Math.round(h)} hr${h>=1.05?"s":""}`; };
+const fmtMonth = d => d ? new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",year:"numeric"}) : "";
+function tlPlacesHTML(id){ const doc=S.tlp && S.tlp[id]; const ps=(doc&&doc.places)||[]; if(!ps.length) return "";
+  const sorted=[...ps].sort((a,b)=>(b.n-a.n)||String(b.last).localeCompare(String(a.last))); const show=sorted.slice(0, S.tlAll===id?sorted.length:12);
+  return `<h4 style="margin:14px 0 0">Places you've been <span class="meta" style="font-weight:400">(from your Timeline, only on this phone)</span></h4><ul class="picks tlp">${show.map(p=>{ const g=p.name?"":guessName(p); const nm=p.name?esc(p.name):(g?`<i>probably</i> ${esc(g)}`:`<i>Unnamed place</i>`);
+    return `<li><div><div class="nm">${nm}</div><div class="mt">${p.n} visit${p.n>1?"s":""}${p.last?` · last ${esc(fmtMonth(p.last))}`:""}${p.ms?` · ${fmtHrs(p.ms)}`:""}${p.addr?` · ${esc(p.addr)}`:""}</div></div><a class="btnlike" href="${esc(mapsUrl(p))}" target="_blank" rel="noopener">Open in Google Maps</a></li>`; }).join("")}</ul>${sorted.length>show.length?`<button data-tl-all="${id}" style="margin-top:8px">Show all ${sorted.length}</button>`:""}`; }
+let TL=null, TLV=null;
 function renderTlPreview(){
   const rows=[...TL.entries()].sort((a,b)=>(b[1].stays-a[1].stays)||(b[1].pass-a[1].pass));
   if(!rows.length){ $("#tlOut").innerHTML=`<p class="meta">No Chicago locations found in that file.</p>`; return; }
@@ -833,16 +870,21 @@ function renderTlPreview(){
 }
 $("#tlFile").onchange = async e => { const f=e.target.files&&e.target.files[0]; e.target.value=""; if(!f) return; $("#tlOut").innerHTML=`<p class="meta">Reading ${esc(f.name)} on your phone…</p>`;
   try{ const txt=await f.text(); await new Promise(r=>setTimeout(r,30)); let j; try{ j=JSON.parse(txt); }catch(err){ throw new Error("That file isn't valid JSON. Export Timeline.json from Google Maps and try again."); }
-    const pts=timelinePoints(j); if(!pts.total) throw new Error("No locations found. Is this the Timeline export?"); TL=timelineTally(pts); renderTlPreview();
+    const pts=timelinePoints(j); if(!pts.total) throw new Error("No locations found. Is this the Timeline export?"); TL=timelineTally(pts); TLV=groupVisits(timelineVisits(j)); renderTlPreview();
   }catch(err){ $("#tlOut").innerHTML=`<p class="meta" style="color:var(--red)">${esc(err.message||"Couldn't read that file.")}</p>`; } };
 document.addEventListener("click", async e => { const b=e.target.closest("button"); if(!b) return;
-  if(b.id==="tlCancel"){ TL=null; $("#tlOut").innerHTML=""; }
-  else if(b.id==="tlApply"){ const ids=[...document.querySelectorAll('#tlList input:checked:not(:disabled)')].map(i=>+i.value); for(const id of ids){ const r=TL.get(id)||{}; await LDB.doc("hoods/"+id).set({visited:true,src:"timeline",stays:r.stays||0,date:today()}); } TL=null; $("#tlOut").innerHTML=`<p class="meta">Marked ${ids.length} neighborhood${ids.length===1?"":"s"} as been before. They show in a lighter shade on the map and in the list below.</p>`; }
-  else if(b.id==="tlClear"){ if(b.dataset.armed!=="1"){ b.dataset.armed="1"; b.textContent="Tap again to remove"; return; } const ids=Object.entries(S.hoods).filter(([k,v])=>v&&v.src==="timeline").map(([k])=>k); for(const id of ids) await LDB.doc("hoods/"+id).delete(); b.dataset.armed=""; b.textContent="Clear Timeline marks"; status(`Cleared ${ids.length} Timeline marks.`); }
+  if(b.id==="tlCancel"){ TL=null; TLV=null; $("#tlOut").innerHTML=""; }
+  else if(b.dataset.tlAll){ S.tlAll=+b.dataset.tlAll; showHood(+b.dataset.tlAll); }
+  else if(b.id==="tlApply"){ const ids=[...document.querySelectorAll('#tlList input:checked:not(:disabled)')].map(i=>+i.value); for(const id of ids){ const r=TL.get(id)||{}; await LDB.doc("hoods/"+id).set({visited:true,src:"timeline",stays:r.stays||0,date:today()}); }
+    for(const [hid,places] of Object.entries(TLV||{})){ const cur=((S.tlp||{})[hid]||{}).places||[]; const merged=cur.map(x=>({...x,seen:[...(x.seen||[])]}));
+      for(const p of places){ const m=merged.find(x=>x.k===p.k); if(!m){ merged.push(p); continue; } const fresh=p.seen.filter(t=>!m.seen.includes(t)); const extra=Math.max(0,p.n-p.seen.length); if(fresh.length||extra){ m.n += fresh.length+extra; m.ms += p.ms*(fresh.length+extra)/Math.max(1,p.n); m.seen.push(...fresh); } if(p.last>m.last) m.last=p.last; if(p.name&&!m.name){ m.name=p.name; m.addr=p.addr; } }
+      await LDB.doc("tlplaces/"+hid).set({places:merged,updated:today()}); }
+    TL=null; TLV=null; $("#tlOut").innerHTML=`<p class="meta">Marked ${ids.length} neighborhood${ids.length===1?"":"s"} as been before. They show in a lighter shade on the map and in the list below.</p>`; }
+  else if(b.id==="tlClear"){ if(b.dataset.armed!=="1"){ b.dataset.armed="1"; b.textContent="Tap again to remove"; return; } const ids=Object.entries(S.hoods).filter(([k,v])=>v&&v.src==="timeline").map(([k])=>k); for(const id of ids) await LDB.doc("hoods/"+id).delete(); for(const k of Object.keys(S.tlp||{})) await LDB.doc("tlplaces/"+k).delete(); b.dataset.armed=""; b.textContent="Clear Timeline data"; status("Cleared your Timeline marks and places."); }
 });
-const _renderHoods = renderHoods; renderHoods = function(){ _renderHoods(); const n=Object.values(S.hoods||{}).filter(v=>v&&v.src==="timeline").length; $("#tlClear").classList.toggle("hide",!n); };
+const _renderHoods = renderHoods; renderHoods = function(){ _renderHoods(); const n=Object.values(S.hoods||{}).filter(v=>v&&v.src==="timeline").length + Object.keys(S.tlp||{}).length; $("#tlClear").classList.toggle("hide",!n); };
 
-window.__ma = {S, LDB, get F(){return F}, points, visitedIds, today, timelinePoints, timelineTally, get meDot(){return meDot}}; // debug handle for tests
+window.__ma = {timelineVisits, groupVisits, S, LDB, get F(){return F}, points, visitedIds, today, timelinePoints, timelineTally, get meDot(){return meDot}}; // debug handle for tests
 // ---------- start ----------
 route(); setVB(); renderAll();
 new ResizeObserver(() => drawOverlay()).observe(svg);
@@ -858,6 +900,7 @@ new ResizeObserver(() => drawOverlay()).observe(svg);
   LDB.doc("prefs/home").onSnapshot(s => { const d = s.exists ? s.data() : null; S.home = d && isFinite(d.lat) && isFinite(d.lng) ? {lat:d.lat,lng:d.lng} : null; renderAll(); });
   LDB.collection("food").onSnapshot(s => { S.food = list(s).filter(f=>f.name); renderAll(); });
   LDB.collection("hoods").onSnapshot(s => { S.hoods = map(s); renderAll(); });
+  LDB.collection("tlplaces").onSnapshot(s => { S.tlp = map(s); renderHoods(); if(S.hl) showHood(S.hl); });
   LDB.collection("freezes").onSnapshot(s => { S.freezes = map(s); renderAll(); });
   LDB.collection("plans").onSnapshot(s => { S.plans = map(s); renderTop(); });
   LDB.doc("prefs/taste").onSnapshot(s => { if(s.exists && document.activeElement!==$("#tasteTxt")) $("#tasteTxt").value = String((s.data()||{}).text||""); });
