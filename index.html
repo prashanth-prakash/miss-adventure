@@ -105,6 +105,9 @@ section.view h2{font-size:34px;margin-bottom:6px}
 #map #lakeP{fill:var(--lake);stroke:none}
 #map path{fill:var(--land);stroke:light-dark(#fff,#0c1520);stroke-width:1.2;vector-effect:non-scaling-stroke}
 #map path.v{fill:var(--visit)}
+#map path.pre{fill:var(--visit);fill-opacity:.45}
+#map .me-dot{cursor:default}
+#map .me-pulse{fill:#7b3fe4;fill-opacity:.18;stroke:none}
 #map path.hl{fill:#ffd2da;stroke:var(--red)}
 #map path:hover{filter:brightness(.95)}
 #map text{font-weight:700;fill:var(--mute);pointer-events:none;paint-order:stroke;stroke:var(--land);stroke-width:3px;text-anchor:middle}
@@ -135,7 +138,7 @@ section.view h2{font-size:34px;margin-bottom:6px}
       <div class="card" id="mapInfo">
         <h3>Your city so far</h3>
         <p class="meta" style="margin:0 0 8px">Blue areas are neighborhoods you've explored. Tap any area or pin for details.</p>
-        <div class="key"><span><i style="background:var(--visit)"></i>Explored</span><span><i style="background:var(--red)"></i>Adventure</span><span><i style="border:3px solid var(--blued);width:12px;height:12px"></i>Upcoming event</span><span><i style="background:#2f9e6b"></i>Food spot</span></div><p class="meta hide" id="safeKey" style="margin:8px 0 0">Safety view: violent crimes per 1,000 residents, last 12 months (Chicago Police data, through Oct 2026). Green A is lowest, red F highest. It varies block by block, and the Loop and Near North Side look worse per resident because few people live there relative to visitors.</p>
+        <div class="key"><span><i style="background:var(--visit)"></i>Explored</span><span><i style="background:var(--red)"></i>Adventure</span><span><i style="border:3px solid var(--blued);width:12px;height:12px"></i>Upcoming event</span><span><i style="background:#2f9e6b"></i>Food spot</span><span><i style="background:var(--visit);opacity:.45"></i>Been before (Timeline)</span><span><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true" style="margin-right:6px;vertical-align:-2px"><circle r="7" fill="#7b3fe4"/><circle cy="-3.4" r="1.5" fill="#fff"/><path d="M0-1.8V1.6M-2.6-0.6H2.6M0 1.6L-2 4.4M0 1.6L2 4.4" style="stroke:#fff;fill:none" stroke-width="1.4" stroke-linecap="round"/></svg>You</span><span><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true" style="margin-right:6px;vertical-align:-2px"><path d="M-6 0L0-6L6 0V6H-6Z" style="fill:var(--ink);stroke:var(--bg)" stroke-width="1.2"/></svg>Home</span></div><p class="meta hide" id="safeKey" style="margin:8px 0 0">Safety view: violent crimes per 1,000 residents, last 12 months (Chicago Police data, through Oct 2026). Green A is lowest, red F highest. It varies block by block, and the Loop and Near North Side look worse per resident because few people live there relative to visitors.</p>
       </div>
       <div class="card" id="detail"><p class="meta" style="margin:0">Nothing selected.</p></div>
     </div>
@@ -207,6 +210,21 @@ section.view h2{font-size:34px;margin-bottom:6px}
 .hood.v{background:var(--visit);border-color:transparent}
 .hood small{color:var(--mute);font-weight:400}
 .hood.v small{color:inherit}
+.hood.pre{background:color-mix(in srgb,var(--visit) 45%,transparent);border-color:transparent}
+.picks{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.picks li{border:1px solid var(--line);border-radius:12px;padding:10px}
+.picks b{font-size:15px}
+.picks .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;background:var(--land);color:var(--mute);vertical-align:2px}
+.picks .tag.veg{background:#2f9e6b;color:#fff}
+.picks p{margin:4px 0 6px;font-size:14px}
+.picks .via{font-size:12px;color:var(--mute)}
+.picks .row button{min-height:36px;font-size:13px}
+.btnlike{display:inline-flex;align-items:center;min-height:40px;border-radius:10px;border:1px solid var(--line);padding:0 12px;font-weight:600;font-size:14px}
+#tlFile:focus-visible~*{outline:none}
+.tlrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tlrow input{width:20px;height:20px}
+.tlrow small{color:var(--mute);margin-left:auto}
+#tlList{max-height:320px;overflow:auto;margin:8px 0}
 #surprise h3{font-size:30px;color:var(--red)}
 </style>
 <section class="view hide" id="v-hoods">
@@ -215,6 +233,16 @@ section.view h2{font-size:34px;margin-bottom:6px}
   <div class="hoodtop">
     <div class="card"><h3 id="hoodPct">0 of 77</h3><div class="bar"><i id="hoodBar" style="width:0%"></i></div><p class="meta" style="margin:0">Next milestone: <span id="hoodNext">5</span></p></div>
     <div class="card" id="surprise"><p class="meta" style="margin:0 0 6px">Check out this neighborhood</p><h3 id="sName">Tap below</h3><p id="sHint" style="margin:6px 0"></p><div class="row"><button class="pri" id="sPick">Pick one for me</button><button id="sPlan" class="hide">Make it this week's plan</button><button id="sShow" class="hide">Show on map</button></div></div>
+  </div>
+  <div class="card" id="tlCard" style="margin-bottom:16px">
+    <h3>Already been around?</h3>
+    <p class="meta" style="margin:4px 0 8px">Import your Google Maps Timeline to pre-check neighborhoods you've visited before. The file is read on your phone and never uploaded. Pre-checked areas count toward your 77 but earn no points.</p>
+    <details style="margin:0 0 10px;font-size:14px"><summary>How to export your Timeline</summary>
+      <p style="margin:6px 0"><strong>iPhone:</strong> Google Maps app, tap your profile picture, Settings, Personal content, Export Timeline data. Save Timeline.json to Files.</p>
+      <p style="margin:6px 0"><strong>Android:</strong> phone Settings, Location, Location services, Timeline, Export Timeline data.</p>
+      <p style="margin:6px 0">Older Google Takeout files (Records.json or the monthly Semantic Location History files) work too.</p></details>
+    <div class="row"><label class="btnlike pri" for="tlFile" style="cursor:pointer">Choose Timeline file</label><input type="file" id="tlFile" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"><button id="tlClear" class="hide">Remove Timeline check-offs</button></div>
+    <div id="tlOut"></div>
   </div>
   <div class="hoodgrid" id="hoodgrid"></div>
 </section>
@@ -388,7 +416,10 @@ const lakeD = (() => { const step=6, mx={}; HOODS.forEach(h=>h.r.forEach(r=>r.fo
 svg.innerHTML = `<path id="lakeP" d="${lakeD}"/><g id="areas">${HOODS.map(h=>`<path data-id="${h.id}" d="${h.d}"><title>${esc(h.n)}</title></path>`).join("")}</g><g id="labels"></g><g id="pins"></g>`;
 const visitedIds = () => { const s = new Set(); S.log.forEach(e => e.hood && s.add(+e.hood)); Object.entries(S.hoods).forEach(([k,v]) => v.visited && s.add(+k)); return s; };
 const grade = n => (SAFE[n]||["?"])[0];
-function paintAreas(){ const v = visitedIds(); svg.querySelectorAll("#areas path").forEach(p => { const id=+p.dataset.id; const g=grade(HBYID[id].n)[0]; ["A","B","C","D","F"].forEach(k=>p.classList.toggle("s"+k, S.safeView && g===k)); p.classList.toggle("v",!S.safeView && v.has(id)); p.classList.toggle("hl",S.hl===id); }); }
+const preOnly = id => { const h=S.hoods[id]; return !!(h && h.visited && h.src==="timeline" && !S.log.some(e=>+e.hood===id)); };
+const pickKey = n => String(n).toLowerCase();
+const picksFor = n => (S.picks && S.picks[pickKey(n)]) || [];
+function paintAreas(){ const v = visitedIds(); svg.querySelectorAll("#areas path").forEach(p => { const id=+p.dataset.id; const g=grade(HBYID[id].n)[0]; ["A","B","C","D","F"].forEach(k=>p.classList.toggle("s"+k, S.safeView && g===k)); const pre=!S.safeView && v.has(id) && preOnly(id); p.classList.toggle("v",!S.safeView && v.has(id) && !pre); p.classList.toggle("pre",pre); p.classList.toggle("hl",S.hl===id); }); }
 $("#zsafe").onclick = () => { S.safeView=!S.safeView; $("#zsafe").setAttribute("aria-pressed",S.safeView); $("#zsafe").style.background=S.safeView?"var(--ink)":""; $("#zsafe").style.color=S.safeView?"var(--bg)":""; $("#safeKey").classList.toggle("hide",!S.safeView); paintAreas(); };
 function drawOverlay(){
   const z = (W+40)/vb.w, fs = 13/ z * (vb.w/ (svg.clientWidth||800)) * z;
@@ -399,8 +430,9 @@ function drawOverlay(){
   const ev = S.events.filter(e => e.date>=now && isFinite(e.lat) && isFinite(e.lng) && e.vote!=="no").map(e => `<circle class="pin-ev" data-ev="${esc(e._id)}" cx="${px(e.lng).toFixed(1)}" cy="${py(e.lat).toFixed(1)}" r="${(r*.9).toFixed(2)}"><title>${esc(e.title)}</title></circle>`).join("");
   const lg = S.log.filter(e => isFinite(e.lat) && isFinite(e.lng) && e.lat!==null).map(e => `<circle class="pin-log" data-log="${esc(e._id)}" cx="${px(e.lng).toFixed(1)}" cy="${py(e.lat).toFixed(1)}" r="${r.toFixed(2)}"><title>${esc(e.title)}</title></circle>`).join("");
   const fd = S.food.filter(f => isFinite(f.lat) && isFinite(f.lng) && f.lat!==null).map(f => `<circle class="pin-food" data-food="${esc(f._id)}" cx="${px(f.lng).toFixed(1)}" cy="${py(f.lat).toFixed(1)}" r="${(r*.8).toFixed(2)}"><title>${esc(f.name)}</title></circle>`).join("");
-  const hm = S.home ? `<rect x="${(px(S.home.lng)-r).toFixed(1)}" y="${(py(S.home.lat)-r).toFixed(1)}" width="${(2*r).toFixed(2)}" height="${(2*r).toFixed(2)}" fill="var(--ink)" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"><title>Home</title></rect>` : "";
-  $("#pins").innerHTML = fd+ev+lg+hm;
+  const hm = S.home ? (()=>{ const x=px(S.home.lng), y=py(S.home.lat), k=r*1.5; return `<path d="M${(x-k).toFixed(1)},${y.toFixed(1)}L${x.toFixed(1)},${(y-k).toFixed(1)}L${(x+k).toFixed(1)},${y.toFixed(1)}V${(y+k).toFixed(1)}H${(x-k).toFixed(1)}Z" style="fill:var(--ink);stroke:var(--bg)" stroke-width="2" vector-effect="non-scaling-stroke" class="home-mark"><title>Home</title></path>`; })() : "";
+  const me = meDot ? (()=>{ const x=px(meDot.lng), y=py(meDot.lat), k=r*1.3, sw=(k*.2).toFixed(2); return `<g class="me-dot" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle class="me-pulse" r="${(k*2.2).toFixed(2)}"/><circle r="${k.toFixed(2)}" fill="#7b3fe4" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cy="${(-k*.48).toFixed(2)}" r="${(k*.2).toFixed(2)}" fill="#fff"/><path d="M0 ${(-k*.26).toFixed(2)}V${(k*.22).toFixed(2)}M${(-k*.38).toFixed(2)} ${(-k*.08).toFixed(2)}H${(k*.38).toFixed(2)}M0 ${(k*.22).toFixed(2)}L${(-k*.3).toFixed(2)} ${(k*.62).toFixed(2)}M0 ${(k*.22).toFixed(2)}L${(k*.3).toFixed(2)} ${(k*.62).toFixed(2)}" style="stroke:#fff;fill:none" stroke-width="${sw}" stroke-linecap="round"/><title>You are here</title></g>`; })() : "";
+  $("#pins").innerHTML = fd+ev+lg+hm+me;
 }
 const toSvg = (cx,cy) => { const b = svg.getBoundingClientRect(); const s = Math.max(vb.w/b.width, vb.h/b.height); const ox = vb.x + (vb.w - b.width*s)/2, oy = vb.y + (vb.h - b.height*s)/2; return [ox + (cx-b.left)*s, oy + (cy-b.top)*s, s]; };
 function zoomAt(f,cx,cy){ const [sx,sy] = cx==null ? [vb.x+vb.w/2, vb.y+vb.h/2] : toSvg(cx,cy); const nw = Math.min(W+40, Math.max(60, vb.w*f)); const k = nw/vb.w; vb = {x: sx-(sx-vb.x)*k, y: sy-(sy-vb.y)*k, w: nw, h: vb.h*k}; setVB(); }
@@ -414,6 +446,7 @@ svg.addEventListener("pointermove", e => { if(!ptrs.has(e.pointerId)) return; pt
 const up = e => { ptrs.delete(e.pointerId); if(ptrs.size<2) pinch=null; if(ptrs.size===0){ if(moved<=4) mapTap(e); drag=null; } };
 svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", e => { ptrs.delete(e.pointerId); drag=null; pinch=null; });
 
+let meDot = null;
 let picking = false; // false | "log" | "home"
 function mapTap(e){
   const t = document.elementFromPoint(e.clientX,e.clientY);
@@ -431,7 +464,9 @@ $("#pickCancel").onclick = e => { e.stopPropagation(); const was=picking; pickin
 $("#zhome").onclick = () => { if(!S.db){ status("Still connecting."); return; } picking="home"; $("#pickMsg").textContent="Tap your home. It's only used to work out distance points."; $("#pickbar").classList.remove("hide"); };
 
 function showHood(id){ const h=HBYID[id]; S.hl=id; paintAreas(); const v=visitedIds().has(id); const n=S.log.filter(e=>+e.hood===id).length;
-  $("#detail").innerHTML = `<h3>${esc(h.n)}</h3><p class="meta" style="margin:0 0 6px">${v?`Explored${n?` · ${n} adventure${n>1?"s":""}`:""}`:"Not explored yet"}</p>${safeLine(h.n)}<p style="margin:0 0 8px">${esc(HINTS[h.n]||"No notes yet. Walk the main commercial street and see what's there.")}</p><div class="row">${v?"":`<button data-mark="${id}">Mark explored</button>`}<button data-plan-hood="${id}">Make it this week's plan</button></div>`; }
+  $("#detail").innerHTML = `<h3>${esc(h.n)}</h3><p class="meta" style="margin:0 0 6px">${v?`Explored${n?` · ${n} adventure${n>1?"s":""}`:""}`:"Not explored yet"}</p>${safeLine(h.n)}<p style="margin:0 0 8px">${esc(HINTS[h.n]||"No notes yet. Walk the main commercial street and see what's there.")}</p><div class="row">${v?"":`<button data-mark="${id}">Mark explored</button>`}<button data-plan-hood="${id}">Make it this week's plan</button></div>${picksHTML(h)}`; }
+function picksHTML(h){ const ps=picksFor(h.n); if(!ps.length) return `<p class="meta" style="margin:10px 0 0">No local picks here yet. The weekly curator adds a few neighborhoods at a time.</p>`;
+  return `<h4 style="margin:14px 0 0">Locals recommend</h4><ul class="picks">${ps.map((p,i)=>`<li><b>${esc(p.t)}</b><span class="tag">${esc(p.kind||"")}</span>${p.veg?`<span class="tag veg">veg-friendly</span>`:""}<p>${esc(p.what||"")}</p><div class="via">${p.checked?`Via ${httpsOnly(p.url)?`<a href="${esc(httpsOnly(p.url))}" target="_blank" rel="noopener">${esc(p.src)}</a>`:esc(p.src)}${p.yr?` (${esc(p.yr)}, check it's still open)`:""}`:"Curator pick, not yet checked against a local source"}</div><div class="row" style="margin-top:6px"><button data-pick-plan="${h.id}:${i}">Make it my plan</button><button data-pick-save="${h.id}:${i}">Save</button><button data-pick-went="${h.id}:${i}">I went</button></div></li>`).join("")}</ul>`; }
 function safeLine(n){ const x=SAFE[n]; if(!x) return ""; const [g,r,t]=x; return `<p style="margin:0 0 8px;font-size:14px"><strong>Safety grade ${esc(g)}</strong> · ${r} violent crimes per 1,000 residents in the last 12 months (city average about 7.6), ${t>0?"up":"down"} ${Math.abs(t)}% on the year before. Source: Chicago Police data via safeneighborhoods.app, through Oct 2026.</p>`; }
 function showFood(id){ const f=S.food.find(x=>x._id===id); if(!f) return; $("#detail").innerHTML = foodHTML(f); }
 function showLog(id){ const e=S.log.find(x=>x._id===id); if(!e) return; $("#detail").innerHTML = entryHTML(e,true); }
@@ -518,10 +553,10 @@ function renderHoods(){
   $("#hoodPct").textContent = `${n} of 77`; $("#hoodBar").style.width = (n/77*100).toFixed(1)+"%";
   $("#hoodNext").textContent = [5,10,20,30,40,50,60,70,77].find(m=>m>n) || "all done";
   const sorted = [...HOODS].sort((a,b)=>a.n.localeCompare(b.n));
-  $("#hoodgrid").innerHTML = sorted.map(h => `<button class="hood ${v.has(h.id)?"v":""}" data-hood="${h.id}" aria-pressed="${v.has(h.id)}"><span>${esc(h.n)}</span><small>${v.has(h.id)?"explored · ":""}${esc(grade(h.n))}</small></button>`).join("");
+  $("#hoodgrid").innerHTML = sorted.map(h => `<button class="hood ${v.has(h.id)?"v":""}" data-hood="${h.id}" aria-pressed="${v.has(h.id)}"><span>${esc(h.n)}</span><small>${v.has(h.id)?(preOnly(h.id)?"been before · ":"explored · "):""}${picksFor(h.n).length?`${picksFor(h.n).length} local pick${picksFor(h.n).length>1?"s":""} · `:""}${esc(grade(h.n))}</small></button>`).join("");
 }
 let pickId = null;
-$("#sPick").onclick = () => { const v=visitedIds(); const pool = HOODS.filter(h=>!v.has(h.id)); if(!pool.length){ $("#sName").textContent="You've seen them all"; return; } const withHint = pool.filter(h=>HINTS[h.n]); const src = withHint.length && Math.random()<.75 ? withHint : pool; const h = src[Math.floor(Math.random()*src.length)]; pickId=h.id; $("#sName").textContent=h.n; $("#sHint").textContent = HINTS[h.n] || "No notes yet. Walk its main commercial street and see what you find."; $("#sPlan").classList.remove("hide"); $("#sShow").classList.remove("hide"); $("#sPick").textContent="Pick another"; };
+$("#sPick").onclick = () => { const v=visitedIds(); const pool = HOODS.filter(h=>!v.has(h.id) || preOnly(h.id)); if(!pool.length){ $("#sName").textContent="You've seen them all"; return; } const withHint = pool.filter(h=>HINTS[h.n]); const src = withHint.length && Math.random()<.75 ? withHint : pool; const h = src[Math.floor(Math.random()*src.length)]; pickId=h.id; $("#sName").textContent=h.n; { const lp=picksFor(h.n); $("#sHint").textContent = (HINTS[h.n] || "No notes yet. Walk its main commercial street and see what you find.") + (lp.length?` Locals recommend: ${lp.slice(0,2).map(p=>p.t).join(", ")}.`:""); } $("#sPlan").classList.remove("hide"); $("#sShow").classList.remove("hide"); $("#sPick").textContent="Pick another"; };
 $("#sPlan").onclick = () => pickId && planText(`Explore ${HBYID[pickId].n}`, "");
 $("#sShow").onclick = () => { if(!pickId) return; location.hash="#map"; const h=HBYID[pickId]; const cx=px(h.c[0]), cy=py(h.c[1]); const w=(W+40)/3.5, hh=w*(vb.h/vb.w); vb={x:cx-w/2,y:cy-hh/2,w,h:hh}; showHood(pickId); setVB(); };
 
@@ -639,6 +674,10 @@ document.addEventListener("click", async e => {
   else if(b.dataset.ideaPlan){ const x=S.ideas.find(i=>i._id===b.dataset.ideaPlan); if(x) planText(x.title,""); }
   else if(b.dataset.ideaLog){ const x=S.ideas.find(i=>i._id===b.dataset.ideaLog); if(!x) return; const h = x.hood ? x.hood : (x.hoodName ? (HOODS.find(z=>z.n.toLowerCase()===String(x.hoodName).toLowerCase())||{}).id : null); newForm({title:x.title,date:today(),cat:x.cat||"place",place:x.place||"",hood:h||null,lat:x.lat??null,lng:x.lng??null}); $("#sheet").classList.remove("hide"); }
   else if(b.dataset.ideaDel){ if(!S.db) return; if(b.dataset.armed!=="1"){ b.dataset.armed="1"; b.textContent="Tap to confirm"; return; } try{ await S.db.collection("ideas").doc(b.dataset.ideaDel).delete(); }catch(err){ status("Couldn't remove it."); } }
+  else if(b.dataset.pickPlan||b.dataset.pickSave||b.dataset.pickWent){ const [hid,ix]=(b.dataset.pickPlan||b.dataset.pickSave||b.dataset.pickWent).split(":"); const h=HBYID[+hid]; const p=h&&picksFor(h.n)[+ix]; if(!p) return; const cat={bar:"social",music:"social",food:"taste",outdoors:"place",culture:"place",shop:"place",activity:"social"}[p.kind]||"place";
+    if(b.dataset.pickPlan) planText(`${p.t} (${h.n})`,"");
+    else if(b.dataset.pickSave) saveIdea({title:p.t,cat,place:p.t,hood:h.id,notes:[p.what,p.checked?`Recommended via ${p.src}`:""].filter(Boolean).join(" "),from:"local-pick"});
+    else { newForm({title:p.t,date:today(),cat,place:p.t,hood:h.id}); $("#sheet").classList.remove("hide"); } }
   else if(b.dataset.planHood){ planText(`Explore ${HBYID[+b.dataset.planHood].n}`,""); }
 });
 
@@ -701,8 +740,7 @@ async function shrink(file){ const bmp = await createImageBitmap(file); const k 
 // GPS
 function gps(){ return new Promise((res,rej) => { if(!navigator.geolocation) return rej(new Error("Location isn't available on this device.")); navigator.geolocation.getCurrentPosition(p=>res({lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5),acc:p.coords.accuracy}), e=>rej(new Error(e.code===1?"Location permission is off. Turn it on for this app in your phone's settings.":"Couldn't get your location. Try again outside or near a window.")), {enableHighAccuracy:true,timeout:20000,maximumAge:0}); }); }
 $("#fGps").onclick = async () => { $("#fPinTxt").textContent="Finding you…"; try{ const p=await gps(); F.lat=p.lat; F.lng=p.lng; const h=hoodAt(p.lng,p.lat); if(h) $("#fHood").value=String(h.id); pinTxt(); if(!h) $("#fPinTxt").textContent += " (outside Chicago's 77 areas)"; }catch(e){ $("#fPinTxt").textContent=e.message; } };
-let meDot=null;
-$("#zme").onclick = async () => { status("Finding you…"); try{ const p=await gps(); meDot=p; const cx=px(p.lng), cy=py(p.lat); const w=(W+40)/6, hh=w*(vb.h/vb.w); vb={x:cx-w/2,y:cy-hh/2,w,h:hh}; setVB(); const h=hoodAt(p.lng,p.lat); if(h) showHood(h.id); status(h?`You're in ${h.n}.`:"You're outside the city limits."); }catch(e){ status(e.message); } };
+$("#zme").onclick = async () => { status("Finding you…"); try{ const p=await gps(); meDot=p; drawOverlay(); const cx=px(p.lng), cy=py(p.lat); const w=(W+40)/6, hh=w*(vb.h/vb.w); vb={x:cx-w/2,y:cy-hh/2,w,h:hh}; setVB(); const h=hoodAt(p.lng,p.lat); if(h) showHood(h.id); status(h?`You're in ${h.n}.`:"You're outside the city limits."); }catch(e){ status(e.message); } };
 $("#pickGps").onclick = async e => { e.stopPropagation(); try{ const p=await gps(); picking=false; $("#pickbar").classList.add("hide"); await LDB.doc("prefs/home").set({lat:p.lat,lng:p.lng}); status("Home saved from your location."); }catch(err){ status(err.message); } };
 const _zh = $("#zhome").onclick; $("#zhome").onclick = () => { _zh(); $("#pickMsg").textContent="Tap your home on the map, or"; $("#pickGps").classList.remove("hide"); };
 const _fp = $("#fPin").onclick; $("#fPin").onclick = () => { $("#pickGps").classList.add("hide"); _fp(); };
@@ -758,11 +796,53 @@ $("#fbCopy").onclick = async () => {
 // remote event + food lists (published weekly)
 async function loadRemote(manual){
   for(const c of REMOTE){ try{ const r=await fetch(`data/${c}.json`,{cache:"no-cache"}); if(!r.ok) throw 0; const j=await r.json(); LDB.setRemote(c, Array.isArray(j[c])?j[c]:[]); if(c==="events" && j.updated) $("#evUpdated").textContent=`Picks updated ${nice(j.updated)}`; }catch(e){ if(manual) status("Offline: showing the last saved picks."); } }
+  try{ const r=await fetch("data/hood-picks.json",{cache:"no-cache"}); if(r.ok){ const j=await r.json(); S.picks=Object.fromEntries(Object.entries(j.picks||{}).map(([k,v])=>[pickKey(k),Array.isArray(v)?v:[]])); renderHoods(); if(S.hl) showHood(S.hl); } }catch(e){}
   if(manual) status("Checked for new picks.");
 }
 $("#evRefresh").onclick = () => loadRemote(true);
 
-window.__ma = {S, LDB, get F(){return F}, points, visitedIds, today}; // debug handle for tests
+// ---------- Google Timeline import (parsed on-device, never uploaded) ----------
+const CHI_BB = {s:41.64,n:42.03,w:-87.95,e:-87.52};
+HOODS.forEach(h => { let s=90,n=-90,w=180,e=-180; h.r.forEach(r=>r.forEach(([x,y])=>{ s=Math.min(s,y);n=Math.max(n,y);w=Math.min(w,x);e=Math.max(e,x); })); h.bb={s,n,w,e}; });
+const hoodAtFast = (lon,lat) => { if(lat<CHI_BB.s||lat>CHI_BB.n||lon<CHI_BB.w||lon>CHI_BB.e) return null; for(const h of HOODS){ const b=h.bb; if(lat<b.s||lat>b.n||lon<b.w||lon>b.e) continue; if(h.r.some(r=>inRing(lon,lat,r))) return h; } return null; };
+const COORD_RE = /^\s*(?:geo:)?\s*(-?\d{1,3}\.\d+)\s*°?\s*,\s*(-?\d{1,3}\.\d+)\s*°?\s*$/;
+function timelinePoints(root){
+  const stays=new Map(), pass=new Map(); let total=0;
+  const add=(m,lat,lng)=>{ if(!isFinite(lat)||!isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180) return; total++; const k=lat.toFixed(3)+","+lng.toFixed(3); m.set(k,(m.get(k)||0)+1); };
+  const stack=[[root,false]];
+  while(stack.length){ const [o,stay]=stack.pop(); if(o==null) continue; const m=stay?stays:pass;
+    if(typeof o==="string"){ const x=COORD_RE.exec(o); if(x) add(m,+x[1],+x[2]); continue; }
+    if(typeof o!=="object") continue;
+    if(Array.isArray(o)){ for(let i=0;i<o.length;i++) stack.push([o[i],stay]); continue; }
+    if(typeof o.latitudeE7==="number" && typeof o.longitudeE7==="number"){ add(m,o.latitudeE7/1e7,o.longitudeE7/1e7); }
+    else if(typeof o.latE7==="number" && typeof o.lngE7==="number"){ add(m,o.latE7/1e7,o.lngE7/1e7); }
+    for(const k in o){ const v=o[k]; if(v && (typeof v==="object" || typeof v==="string")) stack.push([v, stay || k==="visit" || k==="placeVisit"]); }
+  }
+  return {stays,pass,total};
+}
+function timelineTally(pts){
+  const t=new Map(); const bump=(m,kind)=>{ for(const [k,c] of m){ const [la,ln]=k.split(",").map(Number); const h=hoodAtFast(ln,la); if(!h) continue; const r=t.get(h.id)||{stays:0,pass:0}; r[kind]+=c; t.set(h.id,r); } };
+  bump(pts.stays,"stays"); bump(pts.pass,"pass"); return t;
+}
+let TL=null;
+function renderTlPreview(){
+  const rows=[...TL.entries()].sort((a,b)=>(b[1].stays-a[1].stays)||(b[1].pass-a[1].pass));
+  if(!rows.length){ $("#tlOut").innerHTML=`<p class="meta">No Chicago locations found in that file.</p>`; return; }
+  const v=visitedIds();
+  $("#tlOut").innerHTML = `<p style="margin:10px 0 4px"><strong>${rows.length} neighborhoods</strong> found. Places you stopped at are pre-ticked; ones you only passed through are left for you to decide.</p><div id="tlList">${rows.map(([id,r])=>`<label class="tlrow"><input type="checkbox" value="${id}" ${r.stays>0&&!v.has(id)?"checked":""} ${v.has(id)?"disabled":""}> ${esc(HBYID[id].n)}<small>${v.has(id)?"already checked":r.stays?`${r.stays} stop${r.stays>1?"s":""}`:"passed through"}</small></label>`).join("")}</div><div class="row"><button class="pri" id="tlApply">Check these off</button><button id="tlCancel">Cancel</button></div>`;
+}
+$("#tlFile").onchange = async e => { const f=e.target.files&&e.target.files[0]; e.target.value=""; if(!f) return; $("#tlOut").innerHTML=`<p class="meta">Reading ${esc(f.name)} on your phone…</p>`;
+  try{ const txt=await f.text(); await new Promise(r=>setTimeout(r,30)); let j; try{ j=JSON.parse(txt); }catch(err){ throw new Error("That file isn't valid JSON. Export Timeline.json from Google Maps and try again."); }
+    const pts=timelinePoints(j); if(!pts.total) throw new Error("No locations found. Is this the Timeline export?"); TL=timelineTally(pts); renderTlPreview();
+  }catch(err){ $("#tlOut").innerHTML=`<p class="meta" style="color:var(--red)">${esc(err.message||"Couldn't read that file.")}</p>`; } };
+document.addEventListener("click", async e => { const b=e.target.closest("button"); if(!b) return;
+  if(b.id==="tlCancel"){ TL=null; $("#tlOut").innerHTML=""; }
+  else if(b.id==="tlApply"){ const ids=[...document.querySelectorAll('#tlList input:checked:not(:disabled)')].map(i=>+i.value); for(const id of ids){ const r=TL.get(id)||{}; await LDB.doc("hoods/"+id).set({visited:true,src:"timeline",stays:r.stays||0,date:today()}); } TL=null; $("#tlOut").innerHTML=`<p class="meta">Checked off ${ids.length} neighborhood${ids.length===1?"":"s"} from your Timeline. They show lighter on the map.</p>`; }
+  else if(b.id==="tlClear"){ if(b.dataset.armed!=="1"){ b.dataset.armed="1"; b.textContent="Tap again to remove"; return; } const ids=Object.entries(S.hoods).filter(([k,v])=>v&&v.src==="timeline").map(([k])=>k); for(const id of ids) await LDB.doc("hoods/"+id).delete(); b.dataset.armed=""; b.textContent="Remove Timeline check-offs"; status(`Removed ${ids.length} Timeline check-offs.`); }
+});
+const _renderHoods = renderHoods; renderHoods = function(){ _renderHoods(); const n=Object.values(S.hoods||{}).filter(v=>v&&v.src==="timeline").length; $("#tlClear").classList.toggle("hide",!n); };
+
+window.__ma = {S, LDB, get F(){return F}, points, visitedIds, today, timelinePoints, timelineTally, get meDot(){return meDot}}; // debug handle for tests
 // ---------- start ----------
 route(); setVB(); renderAll();
 new ResizeObserver(() => drawOverlay()).observe(svg);

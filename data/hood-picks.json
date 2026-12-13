@@ -1,0 +1,1003 @@
+{
+ "updated": "2026-12-13",
+ "note": "Local picks by community area. 'checked': true means it came from a named local source; the weekly curator re-checks and fills gaps.",
+ "picks": {
+  "Rogers Park": [
+   {
+    "t": "Lighthouse Tavern",
+    "kind": "bar",
+    "what": "Nautical-themed dive a block from the lake: cheap drafts, weekend bands.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 1",
+    "url": "https://www.chicagomag.com/?p=54766",
+    "yr": "2022",
+    "checked": true
+   },
+   {
+    "t": "Emil Bach House",
+    "kind": "culture",
+    "what": "One of Frank Lloyd Wright's last Chicago commissions (1915).",
+    "src": "UChicago Chicago Studies",
+    "url": "https://chicagostudies.uchicago.edu/neighborhoods",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "West Ridge": [
+   {
+    "t": "Ghareeb Nawaz",
+    "kind": "food",
+    "what": "Cheap Pakistani takeout on Devon with strong vegetarian dishes and cricket on TV.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 1",
+    "url": "https://www.chicagomag.com/?p=54766",
+    "yr": "2022",
+    "checked": true,
+    "veg": true
+   }
+  ],
+  "Uptown": [
+   {
+    "t": "Demera",
+    "kind": "food",
+    "what": "Ethiopian communal dining right across from the Green Mill.",
+    "src": "Sun-Times, The Grid: Uptown",
+    "url": "https://chicago.suntimes.com/instagram/uptown-neighborhood-things-to-do-restaurants/",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "Ka'Lish",
+    "kind": "food",
+    "what": "Plant-based eatery.",
+    "src": "Sun-Times, The Grid: Uptown",
+    "url": "https://chicago.suntimes.com/instagram/uptown-neighborhood-things-to-do-restaurants/",
+    "yr": "",
+    "checked": true,
+    "veg": true
+   },
+   {
+    "t": "Big Chicks",
+    "kind": "bar",
+    "what": "Neighborhood bar; locals grab a drink here while waiting for a table at Tweet.",
+    "src": "Sun-Times, The Grid: Uptown",
+    "url": "https://chicago.suntimes.com/instagram/uptown-neighborhood-things-to-do-restaurants/",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "Ba Le Sandwiches",
+    "kind": "food",
+    "what": "Banh mi on the Argyle strip; locals pair it with Maggie Speaks for dancing.",
+    "src": "Redfin: hidden gems, from locals",
+    "url": "https://www.redfin.com/blog/?p=77162",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "Lincoln Square": [
+   {
+    "t": "The Warbler",
+    "kind": "food",
+    "what": "Vegetable-focused small plates and cocktails.",
+    "src": "Sun-Times, The Grid: Lincoln Square",
+    "url": "https://chicago.suntimes.com/2018/12/5/18315057/the-grid-exploring-the-lincoln-square-neighborhood",
+    "yr": "2018",
+    "checked": true,
+    "veg": true
+   },
+   {
+    "t": "Huttenbar",
+    "kind": "bar",
+    "what": "German and craft beer in an alpine-lodge room.",
+    "src": "Sun-Times, The Grid: Lincoln Square",
+    "url": "https://chicago.suntimes.com/2018/12/5/18315057/the-grid-exploring-the-lincoln-square-neighborhood",
+    "yr": "2018",
+    "checked": true
+   },
+   {
+    "t": "The Book Cellar",
+    "kind": "activity",
+    "what": "Indie bookstore with a cafe, wine, book clubs and author nights.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 1",
+    "url": "https://www.chicagomag.com/?p=54766",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "North Center": [
+   {
+    "t": "Beat Kitchen",
+    "kind": "music",
+    "what": "Venue for local and touring bands plus stand-up, with food.",
+    "src": "Sun-Times, The Grid: Roscoe Village",
+    "url": "https://chicago.suntimes.com/entertainment/grid-exploring-roscoe-village-chicago-neighborhood-things-to-do-eat-drink-shop-restaurants-riverview-park/",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "Victory's Banner",
+    "kind": "food",
+    "what": "Breakfast spot locals call ideal for vegetarians.",
+    "src": "Sun-Times, The Grid: Roscoe Village",
+    "url": "https://chicago.suntimes.com/entertainment/grid-exploring-roscoe-village-chicago-neighborhood-things-to-do-eat-drink-shop-restaurants-riverview-park/",
+    "yr": "",
+    "checked": true,
+    "veg": true
+   },
+   {
+    "t": "Timber Lanes",
+    "kind": "activity",
+    "what": "Cheap, no-pressure eight-lane bowling alley.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 1",
+    "url": "https://www.chicagomag.com/?p=54766",
+    "yr": "2022",
+    "checked": true
+   },
+   {
+    "t": "Chicago Rowing Foundation",
+    "kind": "activity",
+    "what": "Low-cost rowing programs out of the WMS Boathouse.",
+    "src": "Sun-Times, The Grid: Roscoe Village",
+    "url": "https://chicago.suntimes.com/entertainment/grid-exploring-roscoe-village-chicago-neighborhood-things-to-do-eat-drink-shop-restaurants-riverview-park/",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "Lake View": [
+   {
+    "t": "Unabridged Books",
+    "kind": "shop",
+    "what": "Locals' favorite indie bookstore on Broadway.",
+    "src": "Foursquare locals' list: Hidden gems of Chicago",
+    "url": "https://redirect.foursquare.com/rachels4289938/list/hidden-gems-of-chicago",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "Belmont Harbor",
+    "kind": "outdoors",
+    "what": "Sit by the water and read or listen to music.",
+    "src": "Foursquare locals' list: Hidden gems of Chicago",
+    "url": "https://redirect.foursquare.com/rachels4289938/list/hidden-gems-of-chicago",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "Steve Goodman Post Office lobby",
+    "kind": "culture",
+    "what": "Tribute to the folk singer, with his album covers.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 1",
+    "url": "https://www.chicagomag.com/?p=54766",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Lincoln Park": [
+   {
+    "t": "Delilah's",
+    "kind": "bar",
+    "what": "Mike Miller's no-nonsense whiskey and beer bar; DJs from metal to ska.",
+    "src": "Time Out Chicago",
+    "url": "https://www.timeout.com/chicago/things-to-do/where-to-stay-in-chicago?deliveryName=DM39607",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "Near North Side": [
+   {
+    "t": "Fourth Presbyterian Church late jazz service",
+    "kind": "music",
+    "what": "An ornate church that runs a late-night jazz service.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 1",
+    "url": "https://www.chicagomag.com/?p=54766",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Edison Park": [
+   {
+    "t": "Retro Dairy Queen on Devon",
+    "kind": "food",
+    "what": "Old-school DQ just over the city line.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 1",
+    "url": "https://www.chicagomag.com/?p=54766",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Norwood Park": [
+   {
+    "t": "Circle Drive walk",
+    "kind": "outdoors",
+    "what": "An exactly one-mile loop of pre-war homes laid out in the 1800s.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 1",
+    "url": "https://www.chicagomag.com/?p=54766",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Jefferson Park": [
+   {
+    "t": "Jefferson Masonic Temple",
+    "kind": "culture",
+    "what": "Still-active Masonic temple with sturdy brick architecture.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 1",
+    "url": "https://www.chicagomag.com/?p=54766",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Forest Glen": [
+   {
+    "t": "Caldwell Woods",
+    "kind": "outdoors",
+    "what": "Forest preserve trails, cross-country skiing in winter, Superdawg nearby.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 1",
+    "url": "https://www.chicagomag.com/?p=54766",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "North Park": [
+   {
+    "t": "NEIU campus walk",
+    "kind": "culture",
+    "what": "Mid-century institutional architecture; its radio station plays the deep cuts.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 1",
+    "url": "https://www.chicagomag.com/?p=54766",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Albany Park": [
+   {
+    "t": "Albany Park Theater Project",
+    "kind": "activity",
+    "what": "Eye-opening youth theater locals rave about.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "Chicago Kalbi Korean BBQ",
+    "kind": "food",
+    "what": "The tour's choice eatery among many on 'Seoul Drive'.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "River Park",
+    "kind": "outdoors",
+    "what": "The neighborhood's big riverside park.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "Portage Park": [
+   {
+    "t": "City News Cafe",
+    "kind": "shop",
+    "what": "Old-school newsstand where hard-to-find magazines are still sold.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 1",
+    "url": "https://www.chicagomag.com/?p=54766",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Irving Park": [
+   {
+    "t": "Schurz High School",
+    "kind": "culture",
+    "what": "Striking Prairie School / Chicago School building to walk past.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 1",
+    "url": "https://www.chicagomag.com/?p=54766",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Dunning": [
+   {
+    "t": "Rolling Stones Records",
+    "kind": "shop",
+    "what": "Long-running indie record store (just over the line in Norridge).",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 1",
+    "url": "https://www.chicagomag.com/?p=54766",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Montclare": [
+   {
+    "t": "Rutherford Sayre Park Fieldhouse",
+    "kind": "culture",
+    "what": "1916 Prairie-style fieldhouse.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 1",
+    "url": "https://www.chicagomag.com/?p=54766",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Belmont Cragin": [
+   {
+    "t": "Polish Food (3104 N Central)",
+    "kind": "food",
+    "what": "Take-out diner: kielbasa, burgers and knysza pocket bread.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 1",
+    "url": "https://www.chicagomag.com/?p=54766",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Hermosa": [
+   {
+    "t": "Hermosa Second Hand",
+    "kind": "shop",
+    "what": "Quirky secondhand shop on Fullerton.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 2",
+    "url": "https://chicagomag.com/author/ssteimer/page/43",
+    "yr": "2022",
+    "checked": true
+   },
+   {
+    "t": "Factotum Coffee",
+    "kind": "food",
+    "what": "Puerto Rican-owned specialty roaster.",
+    "src": "Globalphile: Chicago's Hermosa",
+    "url": "https://globalphile.com/chicagos-hermosa-neighborhood/",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "La Michoacana Frutileta",
+    "kind": "food",
+    "what": "Paletas and ice cream with a patio.",
+    "src": "Globalphile: Chicago's Hermosa",
+    "url": "https://globalphile.com/chicagos-hermosa-neighborhood/",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "Avondale": [
+   {
+    "t": "Revolution Tap Room and the tiki bar scene",
+    "kind": "bar",
+    "what": "Under-the-radar eateries, a cool tiki bar and storefront theatre.",
+    "src": "Choose Chicago neighborhood guide",
+    "url": "https://www.choosechicago.com/things-to-do/neighborhoods/",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "Logan Square": [
+   {
+    "t": "The Whistler",
+    "kind": "music",
+    "what": "Bar that often has free live music.",
+    "src": "Sun-Times, The Grid: Logan Square",
+    "url": "https://chicago.suntimes.com/instagram/the-grid-exploring-the-logan-square-neighborhood-things-to-do/",
+    "yr": "2018",
+    "checked": true
+   },
+   {
+    "t": "Cafe Mustache",
+    "kind": "music",
+    "what": "Coffee shop with evening events and live music.",
+    "src": "Sun-Times, The Grid: Logan Square",
+    "url": "https://chicago.suntimes.com/instagram/the-grid-exploring-the-logan-square-neighborhood-things-to-do/",
+    "yr": "2018",
+    "checked": true
+   },
+   {
+    "t": "Whirlaway Lounge",
+    "kind": "bar",
+    "what": "Nostalgic dive where locals hang out.",
+    "src": "Sun-Times, The Grid: Logan Square",
+    "url": "https://chicago.suntimes.com/instagram/the-grid-exploring-the-logan-square-neighborhood-things-to-do/",
+    "yr": "2018",
+    "checked": true
+   },
+   {
+    "t": "Logan Theatre",
+    "kind": "activity",
+    "what": "Vintage movie house.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "Dill Pickle Food Co-op",
+    "kind": "shop",
+    "what": "Member-owned grocery, a local hub.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "Humboldt Park": [
+   {
+    "t": "Nellie's Restaurant",
+    "kind": "food",
+    "what": "The tour's quintessential Puerto Rican eatery.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "Urban Theater Company",
+    "kind": "activity",
+    "what": "Culturally rooted local theater.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "Humboldt Park boathouse and lagoon",
+    "kind": "outdoors",
+    "what": "The neighborhood's crowned outdoor space.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "West Town": [
+   {
+    "t": "Ukrainian Institute of Modern Art",
+    "kind": "culture",
+    "what": "Small modern art museum in Ukrainian Village.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "Shokolad",
+    "kind": "food",
+    "what": "Ukrainian cafe the tour calls out.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "Austin": [
+   {
+    "t": "Malt Row breweries",
+    "kind": "bar",
+    "what": "A cluster of craft breweries and taprooms.",
+    "src": "Choose Chicago neighborhood guide",
+    "url": "https://www.choosechicago.com/neighborhoods/about-chicago/",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "East Garfield Park": [
+   {
+    "t": "Garfield Park Conservatory",
+    "kind": "outdoors",
+    "what": "Huge glass conservatory, free, warm even in January.",
+    "src": "Curator pick, not yet checked against a local source",
+    "url": "",
+    "yr": "",
+    "checked": false
+   }
+  ],
+  "Near West Side": [
+   {
+    "t": "Greektown on Halsted",
+    "kind": "food",
+    "what": "Greek tavernas; plenty of vegetarian mezze.",
+    "src": "Curator pick, not yet checked against a local source",
+    "url": "",
+    "yr": "",
+    "checked": false,
+    "veg": true
+   }
+  ],
+  "North Lawndale": [
+   {
+    "t": "Douglass Park",
+    "kind": "outdoors",
+    "what": "Big Olmsted-era park on the West Side.",
+    "src": "Curator pick, not yet checked against a local source",
+    "url": "",
+    "yr": "",
+    "checked": false
+   }
+  ],
+  "South Lawndale": [
+   {
+    "t": "26th Street in Little Village",
+    "kind": "food",
+    "what": "Walk under the arch for taquerias and paleterias.",
+    "src": "Curator pick, not yet checked against a local source",
+    "url": "",
+    "yr": "",
+    "checked": false
+   }
+  ],
+  "Lower West Side": [
+   {
+    "t": "National Museum of Mexican Art",
+    "kind": "culture",
+    "what": "Free museum in Pilsen.",
+    "src": "Time Out Chicago",
+    "url": "https://www.timeout.com/chicago/things-to-do/where-to-stay-in-chicago?deliveryName=DM39607",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "Loop": [
+   {
+    "t": "Wait Wait... Don't Tell Me! taping",
+    "kind": "activity",
+    "what": "Locals call it an under-the-radar laugh.",
+    "src": "r/chicago thread: hidden gems",
+    "url": "https://reddit.sudovanilla.org/61kvo5",
+    "yr": "2017",
+    "checked": true
+   },
+   {
+    "t": "Art Institute South Garden",
+    "kind": "outdoors",
+    "what": "Quiet garden on Michigan Ave that few people know about.",
+    "src": "Redfin: hidden gems, from locals",
+    "url": "https://www.redfin.com/blog/hidden-gems-in-chicago/",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "Hero Coffee Bar (Jackson and State)",
+    "kind": "food",
+    "what": "Locals' coffee hidden gem.",
+    "src": "Redfin: hidden gems, from locals",
+    "url": "https://www.redfin.com/blog/hidden-gems-in-chicago/",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "Near South Side": [
+   {
+    "t": "The gem collection at the Field Museum",
+    "kind": "culture",
+    "what": "Locals say it's the real hidden gem of the museum.",
+    "src": "r/chicago thread: hidden gems",
+    "url": "https://reddit.sudovanilla.org/61kvo5",
+    "yr": "2017",
+    "checked": true
+   }
+  ],
+  "Armour Square": [
+   {
+    "t": "Nine Dragon Wall in Chinatown",
+    "kind": "culture",
+    "what": "Detailed replica of the Beijing dragon wall.",
+    "src": "Enjoy Illinois neighborhood itinerary",
+    "url": "https://www.enjoyillinois.com:443/plan-your-trip/road-trip-itineraries/chicago-neighborhoods",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "Douglas": [
+   {
+    "t": "S.R. Crown Hall at IIT",
+    "kind": "culture",
+    "what": "Mies van der Rohe landmark you can walk around.",
+    "src": "Curator pick, not yet checked against a local source",
+    "url": "",
+    "yr": "",
+    "checked": false
+   }
+  ],
+  "Grand Boulevard": [
+   {
+    "t": "Bronzeville Winery",
+    "kind": "bar",
+    "what": "Local wine bar the tour features.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "South Side Community Art Center",
+    "kind": "culture",
+    "what": "Historic art center for Chicago artists.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "Yassa African Restaurant",
+    "kind": "food",
+    "what": "Senegalese restaurant locals send you to.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "Kenwood": [
+   {
+    "t": "Blackstone Branch Library",
+    "kind": "culture",
+    "what": "The city's oldest library branch, built 1902.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 3",
+    "url": "https://www.chicagomag.com/?p=54922",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Washington Park": [
+   {
+    "t": "DuSable Black History Museum",
+    "kind": "culture",
+    "what": "Major museum of African American history.",
+    "src": "Choose Chicago neighborhood guide",
+    "url": "https://www.choosechicago.com/neighborhoods/about-chicago/",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "Hyde Park": [
+   {
+    "t": "57th Street Books",
+    "kind": "shop",
+    "what": "Big, worth-repeat-visits bookstore in an old brick building.",
+    "src": "Only In Your State: Chicago hidden gems",
+    "url": "https://onlyinyourstate.com/illinois/chicago/hidden-gems-chicago",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "Woodlawn": [
+   {
+    "t": "Robust Coffee Lounge",
+    "kind": "food",
+    "what": "The tour's local business pick.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "62nd Street Community Garden",
+    "kind": "outdoors",
+    "what": "Community-run garden plot.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "Jackson Park",
+    "kind": "outdoors",
+    "what": "Lakefront park, Japanese garden.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "South Shore": [
+   {
+    "t": "South Shore Cultural Center",
+    "kind": "culture",
+    "what": "Grand lakefront former country club, now a park district center.",
+    "src": "Choose Chicago neighborhood guide",
+    "url": "https://www.choosechicago.com:443/neighborhoods",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "South Deering": [
+   {
+    "t": "Big Marsh Park",
+    "kind": "outdoors",
+    "what": "Bike park and wetlands on the far South Side.",
+    "src": "Curator pick, not yet checked against a local source",
+    "url": "",
+    "yr": "",
+    "checked": false
+   }
+  ],
+  "East Side": [
+   {
+    "t": "Calumet Fisheries",
+    "kind": "food",
+    "what": "Old smokehouse by the 95th St bridge (not veg).",
+    "src": "Curator pick, not yet checked against a local source",
+    "url": "",
+    "yr": "",
+    "checked": false
+   }
+  ],
+  "Hegewisch": [
+   {
+    "t": "Wolf Lake",
+    "kind": "outdoors",
+    "what": "Trails and birding on the Indiana line.",
+    "src": "Curator pick, not yet checked against a local source",
+    "url": "",
+    "yr": "",
+    "checked": false
+   }
+  ],
+  "Pullman": [
+   {
+    "t": "Pullman National Historical Park",
+    "kind": "culture",
+    "what": "Chicago's first National Monument: historic company town.",
+    "src": "Choose Chicago neighborhood guide",
+    "url": "https://www.choosechicago.com/things-to-do/neighborhoods/",
+    "yr": "",
+    "checked": true
+   }
+  ],
+  "Brighton Park": [
+   {
+    "t": "Zemsky's Family Fashions",
+    "kind": "shop",
+    "what": "Clothing the Southwest Side since 1958.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Mckinley Park": [
+   {
+    "t": "Huck Finn Restaurant",
+    "kind": "food",
+    "what": "24-hour diner famous for its donuts.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Bridgeport": [
+   {
+    "t": "Maria's Packaged Goods and Community Bar",
+    "kind": "bar",
+    "what": "Liquor store plus bar with great craft beer.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "New City": [
+   {
+    "t": "Back of the Yards Coffeehouse",
+    "kind": "food",
+    "what": "Neighborhood coffee shop the tour features.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "The Chunky Scone",
+    "kind": "food",
+    "what": "Vegan bakery.",
+    "src": "UChicago Chicago Studies neighborhood tours",
+    "url": "https://chicagostudies.uchicago.edu/neighborhood-tours",
+    "yr": "",
+    "checked": true,
+    "veg": true
+   },
+   {
+    "t": "Union Stock Yard Gate",
+    "kind": "culture",
+    "what": "Historic stone arch with a steer carving.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Gage Park": [
+   {
+    "t": "Gage Park Fieldhouse",
+    "kind": "culture",
+    "what": "Neoclassical fieldhouse with two historic murals.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Clearing": [
+   {
+    "t": "Marianna's Place",
+    "kind": "bar",
+    "what": "Cheap-beer tavern under the Midway flight path.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "West Lawn": [
+   {
+    "t": "Midwest Eye Clinic statue",
+    "kind": "culture",
+    "what": "A cigar-store statue wearing glasses. Quirky photo stop.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Chicago Lawn": [
+   {
+    "t": "MLK Living Memorial",
+    "kind": "culture",
+    "what": "Pillars marking King's 1966 Marquette Park march.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "West Englewood": [
+   {
+    "t": "Englewood Branded",
+    "kind": "shop",
+    "what": "Local boutique selling neighborhood shirts.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Englewood": [
+   {
+    "t": "Kusanya Cafe",
+    "kind": "food",
+    "what": "Community cafe with local art, yoga and open mic nights.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Greater Grand Crossing": [
+   {
+    "t": "Soul Veg City",
+    "kind": "food",
+    "what": "Vegan restaurant since 1981, plant-based Chicago staples.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true,
+    "veg": true
+   }
+  ],
+  "Ashburn": [
+   {
+    "t": "Vito & Nick's Pizzeria",
+    "kind": "food",
+    "what": "Legendary thin-crust and a bar full of locals.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Auburn Gresham": [
+   {
+    "t": "St. Sabina Church",
+    "kind": "culture",
+    "what": "Activist parish with a long history.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Beverly": [
+   {
+    "t": "Wrong's Tap",
+    "kind": "bar",
+    "what": "Bare-bones sports bar, the classic Chicago accent lives here.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Washington Heights": [
+   {
+    "t": "Trinity United Church of Christ",
+    "kind": "culture",
+    "what": "Historic South Side church.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Mount Greenwood": [
+   {
+    "t": "Blackthorn Pub",
+    "kind": "bar",
+    "what": "Neighborhood bar where politics gets debated without rancor.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Morgan Park": [
+   {
+    "t": "I-57 Rib House",
+    "kind": "food",
+    "what": "Classic Chicago-style rib tips (not veg).",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "O'Hare": [
+   {
+    "t": "Indian Boundary Golf Course",
+    "kind": "activity",
+    "what": "18 holes in a forest preserve.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Edgewater": [
+   {
+    "t": "Marty's Martini",
+    "kind": "bar",
+    "what": "Friendly, LGBTQ-owned, old-school bar off the main strip.",
+    "src": "Sun-Times, The Grid: Andersonville",
+    "url": "https://chicago.suntimes.com/news/things-to-do-andersonville-lgbtq-shopping-food/",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "Magic Lounge",
+    "kind": "bar",
+    "what": "Speakeasy cocktail bar with magic tricks behind a secret door.",
+    "src": "Sun-Times, The Grid: Andersonville",
+    "url": "https://chicago.suntimes.com/news/things-to-do-andersonville-lgbtq-shopping-food/",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "Woolly Mammoth",
+    "kind": "shop",
+    "what": "Oddities shop locals bring visitors to.",
+    "src": "Sun-Times, The Grid: Andersonville",
+    "url": "https://chicago.suntimes.com/news/things-to-do-andersonville-lgbtq-shopping-food/",
+    "yr": "",
+    "checked": true
+   },
+   {
+    "t": "Heart O' Chicago Motel sign",
+    "kind": "culture",
+    "what": "Preserved 1957 neon heart sign.",
+    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
+    "url": "https://chicagomag.com/?p=55000",
+    "yr": "2022",
+    "checked": true
+   }
+  ]
+ }
+}
