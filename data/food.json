@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-30",
  "food": [
   {
    "name": "The Chicago Diner",
@@ -98,6 +98,34 @@
    "url": "https://www.yelp.com/search?find_desc=vegan+bar&find_loc=Chicago,+IL",
    "addedAt": "2026-12-13",
    "id": "handlebar"
+  },
+  {
+   "name": "Alice & Friends' Vegan Kitchen",
+   "address": "5812 N Broadway",
+   "hood": "Edgewater",
+   "lat": 41.9878,
+   "lng": -87.6602,
+   "level": "vegan",
+   "kind": "Restaurant",
+   "quick": true,
+   "why": "All-vegan kitchen with a pan-Asian lean, open since 2001; a cheap, filling stop near the Thorndale Red Line.",
+   "url": "https://www.timeout.com/chicago/restaurants/best-vegan-and-vegetarian-restaurants-in-chicago",
+   "addedAt": "2026-12-23",
+   "id": "alice-friends"
+  },
+  {
+   "name": "Soul Veg City",
+   "address": "203 E 75th St",
+   "hood": "Greater Grand Crossing",
+   "lat": 41.7587,
+   "lng": -87.6195,
+   "level": "vegan",
+   "kind": "Restaurant",
+   "quick": true,
+   "why": "Plant-based soul food on 75th Street for over 40 years, with house-made seitan; worth the Red Line trip south.",
+   "url": "https://www.timeout.com/chicago/restaurants/best-vegan-and-vegetarian-restaurants-in-chicago",
+   "addedAt": "2026-12-23",
+   "id": "soul-veg-city"
   }
  ]
 }

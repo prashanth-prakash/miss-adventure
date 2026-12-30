@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-30",
  "note": "Local picks by community area. 'checked': true means it came from a named local source; the weekly curator re-checks and fills gaps.",
  "picks": {
   "Rogers Park": [
@@ -492,13 +492,33 @@
   ],
   "Near West Side": [
    {
-    "t": "Greektown on Halsted",
+    "t": "Meli's",
     "kind": "food",
-    "what": "Greek tavernas; plenty of vegetarian mezze.",
-    "src": "Curator pick, not yet checked against a local source",
-    "url": "",
-    "yr": "",
-    "checked": false,
+    "what": "Greektown brunch spot with shakshuka, frittatas and plenty of vegan options.",
+    "src": "InsideHook: Where to eat in Greektown",
+    "url": "https://www.insidehook.com/food/best-greektown-chicago-restaurants",
+    "yr": "2024",
+    "checked": true,
+    "veg": true
+   },
+   {
+    "t": "Artopolis Bakery, Cafe and Agora",
+    "kind": "food",
+    "what": "Greek bakery-cafe with savory artopitas, baklava and vegetarian options.",
+    "src": "InsideHook: Where to eat in Greektown",
+    "url": "https://www.insidehook.com/food/best-greektown-chicago-restaurants",
+    "yr": "2024",
+    "checked": true,
+    "veg": true
+   },
+   {
+    "t": "Rye Deli + Drink",
+    "kind": "food",
+    "what": "Deli and cocktail bar on Halsted with plenty of vegetarian sandwiches.",
+    "src": "InsideHook: Where to eat in Greektown",
+    "url": "https://www.insidehook.com/food/best-greektown-chicago-restaurants",
+    "yr": "2024",
+    "checked": true,
     "veg": true
    }
   ],
@@ -588,13 +608,31 @@
   ],
   "Douglas": [
    {
-    "t": "S.R. Crown Hall at IIT",
+    "t": "Chicago Bee Library",
     "kind": "culture",
-    "what": "Mies van der Rohe landmark you can walk around.",
-    "src": "Curator pick, not yet checked against a local source",
-    "url": "",
-    "yr": "",
-    "checked": false
+    "what": "Art Deco landmark (former Chicago Bee newspaper) turned calm library branch with workshops.",
+    "src": "South Side Weekly, Best of the South Side 2024",
+    "url": "https://southsideweekly.com/best-calm-study-space-chicago-bee-library-bronzeville/",
+    "yr": "2024",
+    "checked": true
+   },
+   {
+    "t": "IIT campus and Mies buildings",
+    "kind": "culture",
+    "what": "Mies van der Rohe campus at 35th and State, with a two-hour walking tour.",
+    "src": "WBEZ neighborhood guide: Bronzeville",
+    "url": "https://WBEZ.org/stories/a-neighborhood-guide-for-bronzeville-chicago/9ee4da19-27fb-4980-acb3-3fc64a30a81b",
+    "yr": "2024",
+    "checked": true
+   },
+   {
+    "t": "Robert W. Roloson Houses",
+    "kind": "culture",
+    "what": "The only row houses Frank Lloyd Wright ever built, on Calumet Ave.",
+    "src": "WBEZ neighborhood guide: Bronzeville",
+    "url": "https://WBEZ.org/stories/a-neighborhood-guide-for-bronzeville-chicago/9ee4da19-27fb-4980-acb3-3fc64a30a81b",
+    "yr": "2024",
+    "checked": true
    }
   ],
   "Grand Boulevard": [
@@ -876,12 +914,31 @@
    {
     "t": "Soul Veg City",
     "kind": "food",
-    "what": "Vegan restaurant since 1981, plant-based Chicago staples.",
-    "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
-    "url": "https://chicagomag.com/?p=55000",
-    "yr": "2022",
+    "what": "Vegan soul food on 75th Street since the early 1980s, known for house-made seitan.",
+    "src": "Time Out Chicago: best vegan and vegetarian restaurants",
+    "url": "https://www.timeout.com/chicago/restaurants/best-vegan-and-vegetarian-restaurants-in-chicago",
+    "yr": "2025",
     "checked": true,
     "veg": true
+   },
+   {
+    "t": "Brown Sugar Bakery",
+    "kind": "food",
+    "what": "James Beard-nominated bakery famous for caramel cake.",
+    "src": "Choose Chicago neighborhood guide: Chatham",
+    "url": "https://choosechicago.com/neighborhoods/chatham",
+    "yr": "2026",
+    "checked": true,
+    "veg": true
+   },
+   {
+    "t": "Lem's Bar-B-Q",
+    "kind": "food",
+    "what": "Chicago's oldest Black-owned barbecue spot: rib tips and hot links.",
+    "src": "Choose Chicago neighborhood guide: Chatham",
+    "url": "https://choosechicago.com/neighborhoods/chatham",
+    "yr": "2026",
+    "checked": true
    }
   ],
   "Ashburn": [
@@ -996,6 +1053,100 @@
     "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
     "url": "https://chicagomag.com/?p=55000",
     "yr": "2022",
+    "checked": true
+   }
+  ],
+  "Oakland": [
+   {
+    "t": "Oakwood Beach",
+    "kind": "outdoors",
+    "what": "Small lakefront beach with skyline views, a quiet spot to sit and write.",
+    "src": "South Side Weekly, Best of the South Side 2024",
+    "url": "https://southsideweekly.com/best-intimate-gatherings-oakwood-beach-bronzeville/",
+    "yr": "2024",
+    "checked": true
+   }
+  ],
+  "Roseland": [
+   {
+    "t": "Jamaican Gates",
+    "kind": "food",
+    "what": "Family-owned Jamaican spot on Halsted for 20+ years; rice and peas, cabbage, plantains.",
+    "src": "South Side Weekly, Best of the South Side 2024",
+    "url": "https://southsideweekly.com/best-cravings-jamaican-gates-roseland/",
+    "yr": "2024",
+    "checked": true
+   },
+   {
+    "t": "Old Fashioned Donuts",
+    "kind": "food",
+    "what": "Legendary donut shop on Michigan Ave, open since 1972; the apple fritters are huge.",
+    "src": "WBEZ",
+    "url": "https://www.wbez.org/business/2025/05/27/old-fashioned-donuts-roseland-burritt-bulloch-doughnut-tik-tok",
+    "yr": "2025",
+    "checked": true,
+    "veg": true
+   }
+  ],
+  "Avalon Park": [
+   {
+    "t": "Justice of the Pies",
+    "kind": "food",
+    "what": "Sweet and savory pies and quiche in a former dentist office; open Fri to Sun.",
+    "src": "South Side Weekly, Best of the South Side 2024",
+    "url": "https://southsideweekly.com/best-cure-for-a-sweet-tooth-justice-of-the-pies-avalon-park/",
+    "yr": "2024",
+    "checked": true,
+    "veg": true
+   },
+   {
+    "t": "Dat Donut",
+    "kind": "food",
+    "what": "Cottage Grove donut shop famous for its giant apple fritter.",
+    "src": "Choose Chicago neighborhood guide: Chatham",
+    "url": "https://choosechicago.com/neighborhoods/chatham",
+    "yr": "2026",
+    "checked": true,
+    "veg": true
+   }
+  ],
+  "Calumet Heights": [
+   {
+    "t": "Bronzeville Children's Museum",
+    "kind": "culture",
+    "what": "African American history museum for kids on Stony Island (tours on the hour, Wed to Sat).",
+    "src": "South Side Weekly, Best of the South Side 2024",
+    "url": "https://southsideweekly.com/best-childrens-museum-bronzeville-childrens-museum-calumet-heights/",
+    "yr": "2024",
+    "checked": true
+   },
+   {
+    "t": "Stony Island Soul Part 2 mural",
+    "kind": "culture",
+    "what": "Big RK Crew mural on the east side of Stony Island at 90th, with another across the street.",
+    "src": "City Cast Chicago: Get to know Calumet Heights",
+    "url": "https://chicago.citycast.fm/neighborhood-guides/get-to-know-calumet-heights",
+    "yr": "2024",
+    "checked": true
+   }
+  ],
+  "West Pullman": [
+   {
+    "t": "Salvation Army Kroc Center",
+    "kind": "activity",
+    "what": "Huge community center with a four-court gym, walking track, yoga and a water park.",
+    "src": "South Side Weekly, Best of the South Side 2024",
+    "url": "https://southsideweekly.com/best-neighborhood-playspace-the-salvation-army-joan-kroc-center-west-pullman/",
+    "yr": "2024",
+    "checked": true
+   },
+   {
+    "t": "Firehouse Engine Company 115",
+    "kind": "activity",
+    "what": "Walk in 9am to 9pm and ask for a tour if the crew isn't busy.",
+    "src": "South Side Weekly, Best of the South Side 2024",
+    "url": "https://southsideweekly.com/best-fire-station-tour-firehouse-engine-company-115-west-pullman/",
+    "yr": "2024",
     "checked": true
    }
   ]
