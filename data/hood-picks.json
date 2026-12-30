@@ -286,6 +286,24 @@
     "url": "https://www.chicagomag.com/?p=54766",
     "yr": "2022",
     "checked": true
+   },
+   {
+    "t": "Moonflower",
+    "kind": "bar",
+    "what": "Dim, plant-filled cocktail bar known for its grilled cheese, with a second bar, Nightshade, in the basement.",
+    "src": "The Infatuation",
+    "url": "https://www.theinfatuation.com/chicago/reviews/moonflower",
+    "yr": "2022",
+    "checked": true
+   },
+   {
+    "t": "Smakosz",
+    "kind": "food",
+    "what": "Old-school Polish restaurant on Lawrence; Time Out has praised its cheese and potato pierogi.",
+    "src": "The Infatuation",
+    "url": "https://www.theinfatuation.com/chicago/neighborhoods/portage-park",
+    "yr": "",
+    "checked": true
    }
   ],
   "Irving Park": [
@@ -297,6 +315,34 @@
     "url": "https://www.chicagomag.com/?p=54766",
     "yr": "2022",
     "checked": true
+   },
+   {
+    "t": "Turn Back Time",
+    "kind": "shop",
+    "what": "Cafe up front with coffee and donuts, new and used vinyl in the back room.",
+    "src": "The Infatuation",
+    "url": "https://www.theinfatuation.com/chicago/reviews/turn-back-time",
+    "yr": "2026",
+    "checked": true
+   },
+   {
+    "t": "Stay and Play Game Cafe",
+    "kind": "activity",
+    "what": "Over 600 board games plus Puerto Rican food and rum cocktails; local Meetup groups play here.",
+    "src": "The Infatuation",
+    "url": "https://www.theinfatuation.com/chicago/reviews/stay-and-play-game-cafe",
+    "yr": "2023",
+    "checked": true
+   },
+   {
+    "t": "Eris Brewery and Cider House",
+    "kind": "bar",
+    "what": "House cider and beer in an old Masonic temple, with vegan dishes on the menu.",
+    "src": "The Infatuation",
+    "url": "https://www.theinfatuation.com/chicago/reviews/eris-brewery-cider-house",
+    "yr": "2018",
+    "checked": true,
+    "veg": true
    }
   ],
   "Dunning": [
@@ -757,6 +803,15 @@
     "url": "https://www.choosechicago.com/neighborhoods/about-chicago/",
     "yr": "",
     "checked": true
+   },
+   {
+    "t": "Miyagi Records",
+    "kind": "shop",
+    "what": "Record shop on Garfield Boulevard with local vinyl, in-store sets, listening parties and workshops.",
+    "src": "South Side Weekly, Best of the South Side 2024",
+    "url": "https://southsideweekly.com/best-place-to-go-crate-digging-by-the-boulevard-miyagi-records-washington-park/",
+    "yr": "2024",
+    "checked": true
    }
   ],
   "Hyde Park": [
@@ -912,6 +967,33 @@
     "url": "https://chicagomag.com/?p=55000",
     "yr": "2022",
     "checked": true
+   },
+   {
+    "t": "Ramova Theatre",
+    "kind": "music",
+    "what": "1929 movie palace on Halsted, shut in 1985 and reopened as an 1,800-capacity concert venue.",
+    "src": "WBEZ, What to do in Bridgeport",
+    "url": "https://www.wbez.org/culture-the-arts/2023/12/27/what-to-do-in-bridgeport-ramova-theater-marz-restaurants-shops-more",
+    "yr": "2023",
+    "checked": true
+   },
+   {
+    "t": "Co-Prosperity",
+    "kind": "culture",
+    "what": "Long-running artist-run gallery on Morgan Street with frequent new shows; check for opening receptions.",
+    "src": "WBEZ, What to do in Bridgeport",
+    "url": "https://www.wbez.org/culture-the-arts/2023/12/27/what-to-do-in-bridgeport-ramova-theater-marz-restaurants-shops-more",
+    "yr": "2023",
+    "checked": true
+   },
+   {
+    "t": "Palmisano Park",
+    "kind": "outdoors",
+    "what": "Old quarry turned 26-acre park with a big hill, popular for sledding in winter.",
+    "src": "WBEZ, What to do in Bridgeport",
+    "url": "https://www.wbez.org/culture-the-arts/2023/12/27/what-to-do-in-bridgeport-ramova-theater-marz-restaurants-shops-more",
+    "yr": "2023",
+    "checked": true
    }
   ],
   "New City": [
@@ -983,6 +1065,15 @@
     "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
     "url": "https://chicagomag.com/?p=55000",
     "yr": "2022",
+    "checked": true
+   },
+   {
+    "t": "Zacatacos",
+    "kind": "food",
+    "what": "Pulaski Road taqueria known for grilled steak tacos (mostly meat).",
+    "src": "South Side Weekly, Best of the South Side 2024",
+    "url": "https://southsideweekly.com/best-steak-tacos-zacatacos-west-lawn/",
+    "yr": "2024",
     "checked": true
    }
   ],
@@ -1122,6 +1213,15 @@
     "src": "Chicago magazine, Something Good in Every Neighborhood pt 4",
     "url": "https://chicagomag.com/?p=55000",
     "yr": "2022",
+    "checked": true
+   },
+   {
+    "t": "Open Outcry Brewing Company",
+    "kind": "bar",
+    "what": "Neighborhood brewery with rotating taps, wood-fired pizza and a rooftop beer garden.",
+    "src": "South Side Weekly, Best of the South Side 2024",
+    "url": "https://southsideweekly.com/best-place-to-unwind-open-outcry-brewing-company-morgan-park/",
+    "yr": "2024",
     "checked": true
    }
   ],
@@ -1299,6 +1399,90 @@
     "src": "Choose Chicago neighborhood guide: Chatham",
     "url": "https://choosechicago.com/neighborhoods/chatham",
     "yr": "2026",
+    "checked": true
+   }
+  ],
+  "West Elsdon": [
+   {
+    "t": "Solazo",
+    "kind": "food",
+    "what": "Pulaski Road Mexican restaurant recommended for its Agave 101 tasting of tequila, mezcal and raicilla.",
+    "src": "City Cast Chicago, Get to Know West Elsdon",
+    "url": "https://chicago.citycast.fm/neighborhood-guides/get-to-know-west-elsdon",
+    "yr": "2023",
+    "checked": true
+   },
+   {
+    "t": "Las Islas Marias",
+    "kind": "food",
+    "what": "Nayarit-style Mexican seafood spot at 54th and Pulaski (not veg).",
+    "src": "City Cast Chicago, Get to Know West Elsdon",
+    "url": "https://chicago.citycast.fm/neighborhood-guides/get-to-know-west-elsdon",
+    "yr": "2023",
+    "checked": true
+   }
+  ],
+  "Archer Heights": [
+   {
+    "t": "Illinois Bar & Grill on 47th",
+    "kind": "bar",
+    "what": "Longstanding neighborhood bar with an old-Chicago feel, known for its burgers.",
+    "src": "City Cast Chicago, Get to Know Archer Heights",
+    "url": "https://chicago.citycast.fm/neighborhood-guides/get-to-know-archer-heights",
+    "yr": "2024",
+    "checked": true
+   },
+   {
+    "t": "El Popocatepetl Tortilleria",
+    "kind": "shop",
+    "what": "Family-owned tortilla maker on 47th that also sells ready-to-use masa for making your own at home.",
+    "src": "City Cast Chicago, Get to Know Archer Heights",
+    "url": "https://chicago.citycast.fm/neighborhood-guides/get-to-know-archer-heights",
+    "yr": "2024",
+    "checked": true
+   }
+  ],
+  "Fuller Park": [
+   {
+    "t": "Eden Place Farms",
+    "kind": "outdoors",
+    "what": "Former illegal dump turned urban farm and learning center, with a farm store that opened in 2025. Check hours before going.",
+    "src": "University of Illinois Extension",
+    "url": "https://extension.illinois.edu/blogs/cultivating-connections/2025-09-16-reclaiming-land-story-eden-place-farms",
+    "yr": "2025",
+    "checked": true
+   }
+  ],
+  "West Garfield Park": [
+   {
+    "t": "Sankofa Village Wellness Center",
+    "kind": "activity",
+    "what": "Opened in April 2026 on Madison Street with a YMCA, a basketball gym and an indoor running track.",
+    "src": "CBS News Chicago",
+    "url": "https://www.cbsnews.com/chicago/news/new-wellness-center-chicago-west-garfield-park-community/",
+    "yr": "2026",
+    "checked": true
+   }
+  ],
+  "Riverdale": [
+   {
+    "t": "Beaubien Woods",
+    "kind": "outdoors",
+    "what": "Forest preserve near Altgeld Gardens with a refurbished dock on the Little Calumet River, at the eastern end of the African American Heritage Water Trail.",
+    "src": "WBEZ, where to paddle in Chicago",
+    "url": "https://www.wbez.org/parks-nature/2026/06/24/chicago-kayak-canoe-paddleboard-locations-rivers-lakes-water",
+    "yr": "2026",
+    "checked": true
+   }
+  ],
+  "Burnside": [
+   {
+    "t": "Burnside Park basketball court",
+    "kind": "activity",
+    "what": "Outdoor court refurbished by the Bulls and the Park District in 2021. Best saved for warmer weather.",
+    "src": "CBS News Chicago",
+    "url": "https://www.cbsnews.com/chicago/news/chicago-bulls-basketball-court-burnside-park",
+    "yr": "2021",
     "checked": true
    }
   ]
