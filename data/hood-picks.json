@@ -483,11 +483,29 @@
    {
     "t": "Garfield Park Conservatory",
     "kind": "outdoors",
-    "what": "Huge glass conservatory, free, warm even in January.",
-    "src": "Curator pick, not yet checked against a local source",
-    "url": "",
-    "yr": "",
-    "checked": false
+    "what": "Themed plant rooms under one of the world's largest glasshouses; also hosts yoga and art classes.",
+    "src": "Choose Chicago neighborhood guide: Garfield Park",
+    "url": "https://choosechicago.com/neighborhoods/garfield-park",
+    "yr": "2026",
+    "checked": true
+   },
+   {
+    "t": "Semaphore Cafe",
+    "kind": "food",
+    "what": "Lake Street coffee shop opened in January 2026: pastries, bagels and sandwiches made in-house.",
+    "src": "Austin Weekly News",
+    "url": "https://www.austinweeklynews.com/2026/02/17/semaphore-cafe-coffee-shop-opens/",
+    "yr": "2026",
+    "checked": true
+   },
+   {
+    "t": "345 Art Gallery",
+    "kind": "culture",
+    "what": "Local artists' gallery with live music and paint-and-sip classes.",
+    "src": "Choose Chicago neighborhood guide: Garfield Park",
+    "url": "https://choosechicago.com/neighborhoods/garfield-park",
+    "yr": "2026",
+    "checked": true
    }
   ],
   "Near West Side": [
@@ -524,24 +542,60 @@
   ],
   "North Lawndale": [
    {
-    "t": "Douglass Park",
-    "kind": "outdoors",
-    "what": "Big Olmsted-era park on the West Side.",
-    "src": "Curator pick, not yet checked against a local source",
-    "url": "",
-    "yr": "",
-    "checked": false
+    "t": "Monday Coffee",
+    "kind": "food",
+    "what": "Local coffee brand's cafe inside the Starling community center on 16th St.",
+    "src": "Austin Weekly News: Coffee culture grows on the West Side",
+    "url": "https://www.austinweeklynews.com/2026/05/18/coffee-culture-grows-on-the-west-side/",
+    "yr": "2026",
+    "checked": true
+   },
+   {
+    "t": "Beelove Cafe",
+    "kind": "food",
+    "what": "Cafe on Homan run by the North Lawndale Employment Network.",
+    "src": "Austin Weekly News: Coffee culture grows on the West Side",
+    "url": "https://www.austinweeklynews.com/2026/05/18/coffee-culture-grows-on-the-west-side/",
+    "yr": "2026",
+    "checked": true
+   },
+   {
+    "t": "Green Tomato Cafe",
+    "kind": "food",
+    "what": "Long-running Ogden Ave cafe with used-book shelves and a patio.",
+    "src": "Austin Weekly News: Coffee culture grows on the West Side",
+    "url": "https://www.austinweeklynews.com/2026/05/18/coffee-culture-grows-on-the-west-side/",
+    "yr": "2026",
+    "checked": true
    }
   ],
   "South Lawndale": [
    {
-    "t": "26th Street in Little Village",
+    "t": "Osito's Tap",
+    "kind": "bar",
+    "what": "Speakeasy-style bar with craft spirits and modern Mexican touches.",
+    "src": "Choose Chicago neighborhood guide: Little Village",
+    "url": "https://www.choosechicago.com/neighborhoods/west/little-village/",
+    "yr": "2026",
+    "checked": true
+   },
+   {
+    "t": "OPEN Center for the Arts",
+    "kind": "culture",
+    "what": "Community gallery with exhibitions and workshops in Marshall Square.",
+    "src": "South Side Weekly, Best of the South Side 2025",
+    "url": "https://southsideweekly.com/best-neighborhood-within-a-neighborhood-marshall-square-little-village/",
+    "yr": "2025",
+    "checked": true
+   },
+   {
+    "t": "Kafecito",
     "kind": "food",
-    "what": "Walk under the arch for taquerias and paleterias.",
-    "src": "Curator pick, not yet checked against a local source",
-    "url": "",
-    "yr": "",
-    "checked": false
+    "what": "26th Street cafe with a Mexican touch, open more than a decade.",
+    "src": "Little Village Chamber, Business of the Month",
+    "url": "https://littlevillagechamber.org/kafecito-in-little-village-named-lvcc-business-of-the-month/",
+    "yr": "2026",
+    "checked": true
    }
   ],
   "Lower West Side": [
@@ -603,6 +657,25 @@
     "src": "Enjoy Illinois neighborhood itinerary",
     "url": "https://www.enjoyillinois.com:443/plan-your-trip/road-trip-itineraries/chicago-neighborhoods",
     "yr": "",
+    "checked": true
+   },
+   {
+    "t": "Veggie House",
+    "kind": "food",
+    "what": "Chinatown's vegetarian Chinese restaurant.",
+    "src": "Time Out Chicago: best vegan and vegetarian restaurants",
+    "url": "https://www.timeout.com/chicago/restaurants/best-vegan-and-vegetarian-restaurants-in-chicago",
+    "yr": "2025",
+    "checked": true,
+    "veg": true
+   },
+   {
+    "t": "Chinese American Museum of Chicago",
+    "kind": "culture",
+    "what": "The Midwest's only Chinese American museum, with interactive exhibits; open Wed, Fri and weekends.",
+    "src": "South Side Weekly, Best of the South Side 2024",
+    "url": "https://southsideweekly.com/best-cultural-renaissance-in-chinatown-chinese-american-museum-of-chicago-chinatown/",
+    "yr": "2024",
     "checked": true
    }
   ],
@@ -741,33 +814,60 @@
    {
     "t": "Big Marsh Park",
     "kind": "outdoors",
-    "what": "Bike park and wetlands on the far South Side.",
-    "src": "Curator pick, not yet checked against a local source",
-    "url": "",
-    "yr": "",
-    "checked": false
+    "what": "299 acres of restored marsh for birders and BMX riders.",
+    "src": "City Cast Chicago: Get to know East Side",
+    "url": "https://chicago.citycast.fm/neighborhood-guides/get-to-know-east-side",
+    "yr": "2024",
+    "checked": true
    }
   ],
   "East Side": [
    {
+    "t": "Lake Shore Model Railroad Association",
+    "kind": "activity",
+    "what": "Club with a 70-foot layout in the Calumet Park fieldhouse basement; Wed and Fri, 5 to 8pm.",
+    "src": "South Side Weekly, Best of the South Side 2025",
+    "url": "https://southsideweekly.com/best-miniature-civilization-lake-shore-model-railroad-association-east-side/",
+    "yr": "2025",
+    "checked": true
+   },
+   {
+    "t": "Southeast Chicago Historical Society",
+    "kind": "culture",
+    "what": "Museum in Calumet Park on the area's steel mills and environmental activism.",
+    "src": "City Cast Chicago: Get to know East Side",
+    "url": "https://chicago.citycast.fm/neighborhood-guides/get-to-know-east-side",
+    "yr": "2024",
+    "checked": true
+   },
+   {
     "t": "Calumet Fisheries",
     "kind": "food",
-    "what": "Old smokehouse by the 95th St bridge (not veg).",
-    "src": "Curator pick, not yet checked against a local source",
-    "url": "",
-    "yr": "",
-    "checked": false
+    "what": "Smokehouse by the 95th St bridge, reopened in 2024 after a fire (not veg).",
+    "src": "WBEZ",
+    "url": "https://wbez.org/food-and-restaurants/2024/06/07/calumet-fisheries-to-reopen-fire-restaurants-dining-food-business-smoked-seafood-chicago",
+    "yr": "2024",
+    "checked": true
    }
   ],
   "Hegewisch": [
    {
     "t": "Wolf Lake",
     "kind": "outdoors",
-    "what": "Trails and birding on the Indiana line.",
-    "src": "Curator pick, not yet checked against a local source",
-    "url": "",
-    "yr": "",
-    "checked": false
+    "what": "Lake on the Indiana line for walking, running, biking and picnics.",
+    "src": "City Cast Chicago: Get to know Hegewisch",
+    "url": "https://chicago.citycast.fm/neighborhood-guides/get-to-know-hegewisch",
+    "yr": "2024",
+    "checked": true
+   },
+   {
+    "t": "Doreen's Pizzeria",
+    "kind": "food",
+    "what": "Longtime neighborhood pizza place.",
+    "src": "City Cast Chicago: Get to know Hegewisch",
+    "url": "https://chicago.citycast.fm/neighborhood-guides/get-to-know-hegewisch",
+    "yr": "2024",
+    "checked": true
    }
   ],
   "Pullman": [
@@ -857,6 +957,15 @@
   ],
   "Clearing": [
    {
+    "t": "Acapulco Bakery #2",
+    "kind": "food",
+    "what": "Mexican bakery on 63rd: fresh conchas and a jalapeno-cream cheese bolillo.",
+    "src": "South Side Weekly, Best of the South Side 2025",
+    "url": "https://southsideweekly.com/best-place-to-satisfy-your-craving-for-pan-dulce-acapulco-bakery-2-clearing/",
+    "yr": "2025",
+    "checked": true
+   },
+   {
     "t": "Marianna's Place",
     "kind": "bar",
     "what": "Cheap-beer tavern under the Midway flight path.",
@@ -942,6 +1051,15 @@
    }
   ],
   "Ashburn": [
+   {
+    "t": "Angie's Restaurant and Pizzeria",
+    "kind": "food",
+    "what": "Family-run thin-crust pizza on Pulaski since 1967.",
+    "src": "South Side Weekly, Best of the South Side 2025",
+    "url": "https://southsideweekly.com/best-neighborhood-staple-angies-restaurant-and-pizzeria-ashburn/",
+    "yr": "2025",
+    "checked": true
+   },
    {
     "t": "Vito & Nick's Pizzeria",
     "kind": "food",
@@ -1098,16 +1216,6 @@
     "yr": "2024",
     "checked": true,
     "veg": true
-   },
-   {
-    "t": "Dat Donut",
-    "kind": "food",
-    "what": "Cottage Grove donut shop famous for its giant apple fritter.",
-    "src": "Choose Chicago neighborhood guide: Chatham",
-    "url": "https://choosechicago.com/neighborhoods/chatham",
-    "yr": "2026",
-    "checked": true,
-    "veg": true
    }
   ],
   "Calumet Heights": [
@@ -1147,6 +1255,50 @@
     "src": "South Side Weekly, Best of the South Side 2024",
     "url": "https://southsideweekly.com/best-fire-station-tour-firehouse-engine-company-115-west-pullman/",
     "yr": "2024",
+    "checked": true
+   }
+  ],
+  "South Chicago": [
+   {
+    "t": "Steelworkers Park",
+    "kind": "outdoors",
+    "what": "Lakefront prairie on the old South Works mill site; summer climbing lessons on the leftover concrete walls.",
+    "src": "South Side Weekly, Best of the South Side 2025",
+    "url": "https://southsideweekly.com/best-place-to-smell-prairie-grass-steelworkers-park-south-chicago/",
+    "yr": "2025",
+    "checked": true
+   }
+  ],
+  "Garfield Ridge": [
+   {
+    "t": "Bree Thai Restaurant",
+    "kind": "food",
+    "what": "Family-run Thai spot at Central and Archer; tofu or vegan protein available.",
+    "src": "South Side Weekly, Best of the South Side 2025",
+    "url": "https://southsideweekly.com/best-corner-of-thai-flavor-bree-thai-restaurant-clearing-garfield-ridge/",
+    "yr": "2025",
+    "checked": true,
+    "veg": true
+   }
+  ],
+  "Chatham": [
+   {
+    "t": "Dat Donut",
+    "kind": "food",
+    "what": "Cottage Grove donut shop famous for its giant apple fritter.",
+    "src": "Choose Chicago neighborhood guide: Chatham",
+    "url": "https://choosechicago.com/neighborhoods/chatham",
+    "yr": "2026",
+    "checked": true,
+    "veg": true
+   },
+   {
+    "t": "Mahalia Jackson Court",
+    "kind": "culture",
+    "what": "Outdoor plaza with live music, food trucks and holiday events.",
+    "src": "Choose Chicago neighborhood guide: Chatham",
+    "url": "https://choosechicago.com/neighborhoods/chatham",
+    "yr": "2026",
     "checked": true
    }
   ]

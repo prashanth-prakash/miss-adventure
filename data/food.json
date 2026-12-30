@@ -24,7 +24,7 @@
    "level": "vegan",
    "kind": "Cafe",
    "quick": true,
-   "why": "Small family-run vegan spot, mostly organic, a short walk from home. Closed Sundays. Try the Green Deva Bowl.",
+   "why": "Small family-run vegan spot, mostly organic. Closed Sundays. Try the Green Deva Bowl.",
    "url": "https://whatsvegetarian.com/chicago-vegetarian-restaurants/",
    "addedAt": "2026-12-13",
    "id": "loving-heart"
@@ -52,7 +52,7 @@
    "level": "friendly",
    "kind": "Bar",
    "quick": true,
-   "why": "Neighborhood bar right around the corner, with a veggie burger people mention. The kind of place that can become your regular.",
+   "why": "Low-key neighborhood bar with a veggie burger people mention. The kind of place that can become your regular.",
    "url": "https://www.yelp.com/search?find_desc=Veggie+Burger&find_loc=Wrigleyville%2C+Chicago%2C+IL",
    "addedAt": "2026-12-13",
    "id": "bar-on-buena"
@@ -126,6 +126,34 @@
    "url": "https://www.timeout.com/chicago/restaurants/best-vegan-and-vegetarian-restaurants-in-chicago",
    "addedAt": "2026-12-23",
    "id": "soul-veg-city"
+  },
+  {
+   "name": "Veggie House",
+   "address": "2109 S China Pl",
+   "hood": "Armour Square",
+   "lat": 41.8538,
+   "lng": -87.6352,
+   "level": "veg",
+   "kind": "Restaurant",
+   "quick": true,
+   "why": "Chinatown's dedicated vegetarian restaurant, with fried king mushrooms standing in for orange chicken; near the Cermak-Chinatown Red Line.",
+   "url": "https://www.timeout.com/chicago/restaurants/veggie-house",
+   "addedAt": "2026-12-30",
+   "id": "veggie-house"
+  },
+  {
+   "name": "Kale My Name",
+   "address": "3300 W Montrose Ave",
+   "hood": "Albany Park",
+   "lat": 41.9613,
+   "lng": -87.7105,
+   "level": "vegan",
+   "kind": "Restaurant",
+   "quick": true,
+   "why": "Vegan spot with a full bar and weekend brunch: jackfruit tacos, seitan wraps, cauliflower wings. Check current hours before you go.",
+   "url": "https://www.timeout.com/chicago/restaurants/kale-my-name",
+   "addedAt": "2026-12-30",
+   "id": "kale-my-name"
   }
  ]
 }

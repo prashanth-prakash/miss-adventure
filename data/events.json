@@ -46,6 +46,72 @@
    "id": "2026-12-31-hideout-soul-club"
   },
   {
+   "title": "First Day Hike at Wolf Lake",
+   "date": "2027-01-01",
+   "time": "Self-guided, 7:00 AM to 4:30 PM",
+   "venue": "William W. Powers State Recreation Area",
+   "address": "12949 S Avenue O",
+   "hood": "Hegewisch",
+   "lat": 41.6636,
+   "lng": -87.5397,
+   "price": "Free",
+   "cat": "place",
+   "tags": [
+    "hike",
+    "nature",
+    "free"
+   ],
+   "why": "Self-guided New Year's Day walk by Wolf Lake on the Indiana line, with a logbook and a sticker at check-in; easy to do solo, though there's no group to join and the park closes at 4:30.",
+   "url": "https://dnr.illinois.gov/calendar/page.first-day-hikes-at-illinois-state-parks.html",
+   "source": "curator",
+   "addedAt": "2026-12-30",
+   "id": "2027-01-01-first-day-hike"
+  },
+  {
+   "title": "Revolution Brewing public brewery tour",
+   "date": "2027-01-02",
+   "time": "2:00, 3:00 or 4:00 PM",
+   "venue": "Revolution Brewing Kedzie Taproom",
+   "address": "3340 N Kedzie Ave",
+   "hood": "Avondale",
+   "lat": 41.9425,
+   "lng": -87.7072,
+   "price": "$15 + tax",
+   "cat": "skill",
+   "tags": [
+    "beer",
+    "brewery tour",
+    "21+"
+   ],
+   "why": "A 45-minute look at how a production brewery works, with samples and a glass; a small group tour is easy to join alone, but book ahead and wear closed-toe shoes.",
+   "url": "https://revolution-brewing.myshopify.com/collections/tours-events",
+   "source": "curator",
+   "addedAt": "2026-12-30",
+   "id": "2027-01-02-revolution-tour"
+  },
+  {
+   "title": "Demonstration of Power, Ethic, Scrapin By and more",
+   "date": "2027-01-02",
+   "time": "5:00 PM",
+   "venue": "Cobra Lounge",
+   "address": "235 N Ashland Ave",
+   "hood": "Near West Side",
+   "lat": 41.8866,
+   "lng": -87.6668,
+   "price": "See venue",
+   "cat": "taste",
+   "tags": [
+    "punk",
+    "local bands",
+    "early show"
+   ],
+   "why": "Six bands on one early Saturday bill, from Chicago's community punk calendar; fine to do solo since you can drop in for a few sets, but check the price and age limit with the venue.",
+   "url": "https://chicago.askapunk.net/event/demonstration-of-power-more",
+   "source": "curator",
+   "addedAt": "2026-12-30",
+   "id": "2027-01-02-demonstration-of-power"
+  },
+  {
    "title": "50 First Jokes",
    "date": "2027-01-04",
    "time": "7:30 PM",
@@ -54,7 +120,7 @@
    "hood": "West Town",
    "lat": 41.9137,
    "lng": -87.6625,
-   "price": "See Hideout",
+   "price": "$13.66",
    "cat": "social",
    "tags": [
     "comedy",
