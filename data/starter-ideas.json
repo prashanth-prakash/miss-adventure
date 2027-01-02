@@ -1,81 +1,81 @@
 {
  "ideas": [
   {
-   "id": "guitar-1-old-town",
-   "title": "Guitar 1 at Old Town School of Folk Music",
-   "cat": "skill",
-   "place": "Old Town School, 4544 N Lincoln Ave",
-   "hood": 4,
-   "lat": 41.9645,
-   "lng": -87.6853,
-   "notes": "For complete beginners: chords, strumming, tuning, in a relaxed group. 80 minutes once a week for 8 weeks, $264 ($244 members). Winter session runs Jan 4 to Feb 28, 2027, and registration is open. Also worth a look: Rhythm Guitar Essentials (Mon or Wed). oldtownschool.org/classes/adults/beginner/",
-   "from": "custom"
+   "id": "starter-conservatory",
+   "title": "Wander the Garfield Park Conservatory",
+   "cat": "place",
+   "place": "Garfield Park Conservatory, 300 N Central Park Ave",
+   "hood": 27,
+   "lat": 41.8864,
+   "lng": -87.7172,
+   "notes": "Big glasshouses full of ferns, palms and desert plants. Warm even in January. Check hours and tickets first.",
+   "from": "starter"
   },
   {
-   "id": "cssc-basketball",
-   "title": "Winter basketball league as a free agent (Chicago Sport & Social Club)",
-   "cat": "social",
-   "place": "Ray Meyer Fitness Center, 2235 N Sheffield Ave (Friday intermediate)",
-   "hood": 7,
-   "lat": 41.9227,
-   "lng": -87.6533,
-   "notes": "Winter leagues are open for registration. Sign up as a free agent and they place you on a team. Friday intermediate at DePaul's Ray Meyer Fitness Center, or Sunday competitive at Loyola's Halas Rec Center (6458 N Winthrop). Free agent fees run about $110-155 plus a processing fee. chicagosocial.com/sports/basketball/",
-   "from": "custom"
+   "id": "starter-murals",
+   "title": "Walk the 16th Street murals",
+   "cat": "place",
+   "place": "16th St, Pilsen",
+   "hood": 31,
+   "lat": 41.8597,
+   "lng": -87.656,
+   "notes": "Blocks of murals along the railway wall. Pair it with a bite on 18th Street.",
+   "from": "starter"
   },
   {
-   "id": "cmsa-basketball",
-   "title": "CMSA winter basketball (free agent)",
-   "cat": "social",
-   "place": "Chicago Metropolitan Sports Association",
+   "id": "starter-mexican-art",
+   "title": "Visit the National Museum of Mexican Art",
+   "cat": "place",
+   "place": "1852 W 19th St",
+   "hood": 31,
+   "lat": 41.8562,
+   "lng": -87.673,
+   "notes": "A great hour or two in Pilsen. Check hours before you go.",
+   "from": "starter"
+  },
+  {
+   "id": "starter-cultural-center",
+   "title": "Look up at the Chicago Cultural Center",
+   "cat": "place",
+   "place": "78 E Washington St",
+   "hood": 32,
+   "lat": 41.8838,
+   "lng": -87.6249,
+   "notes": "Huge stained-glass domes, plus changing exhibitions. Easy to do alone.",
+   "from": "starter"
+  },
+  {
+   "id": "starter-slam",
+   "title": "Go to the Uptown Poetry Slam",
+   "cat": "creative",
+   "place": "Green Mill, 4802 N Broadway",
+   "hood": 3,
+   "lat": 41.9691,
+   "lng": -87.6598,
+   "notes": "A long-running slam in an old jazz club. Listen, or sign up to read. Check the schedule first.",
+   "from": "starter"
+  },
+  {
+   "id": "starter-montrose",
+   "title": "Watch the skyline from Montrose Point",
+   "cat": "solo",
+   "place": "Montrose Point Bird Sanctuary",
+   "hood": 3,
+   "lat": 41.9633,
+   "lng": -87.634,
+   "notes": "A quiet lakeside loop with birds and a full view of downtown.",
+   "from": "starter"
+  },
+  {
+   "id": "starter-new-hood",
+   "title": "Pick a neighborhood you've never been to",
+   "cat": "solo",
+   "place": "",
    "hood": null,
    "lat": null,
    "lng": null,
-   "notes": "Recreational, intermediate and competitive 5v5 levels, runs in winter. Free agents get assigned to a team before the season starts. chicagomsa.org/sports/basketball/",
-   "from": "custom"
-  },
-  {
-   "id": "chaos-brew-club",
-   "title": "Join CHAOS Brew Club (a makerspace for beer)",
-   "cat": "skill",
-   "place": "CHAOS Brew Club",
-   "hood": null,
-   "lat": null,
-   "lng": null,
-   "notes": "Chicago's homebrew club with its own 24/7 brewing facility: shared brew systems, fermentation rooms, beginner-to-advanced classes and casual Hoppy Hour meetups. Members-only; ask about beginner workshops. chaosbrewclub.org",
-   "from": "custom"
-  },
-  {
-   "id": "gnome-brew-class",
-   "title": "Brewing Beer in 1 Hour class at Gnome Brew",
-   "cat": "skill",
-   "place": "Gnome Brew (homebrew supply shop)",
-   "hood": null,
-   "lat": null,
-   "lng": null,
-   "notes": "A 2-hour intro class the shop runs about once a month. Good first step before buying any gear. Check gnomebrewshop.com for the next date.",
-   "from": "custom"
-  },
-  {
-   "id": "bev-art-brew-for-two",
-   "title": "Hands-on Beer Brewing class at Beverage Art",
-   "cat": "skill",
-   "place": "Beverage Art, 9030 S Hermitage Ave",
-   "hood": 72,
-   "lat": 41.7299,
-   "lng": -87.668,
-   "notes": "Beginner class where you and a partner brew a full 5-gallon batch on their equipment; they ferment it for you. Far south (Beverly), so big distance points. Bring a friend.",
-   "from": "custom"
-  },
-  {
-   "id": "chicago-beer-society",
-   "title": "Chicago Beer Society events (tastings, bottle shares)",
-   "cat": "social",
-   "place": "Chicago Beer Society",
-   "hood": null,
-   "lat": null,
-   "lng": null,
-   "notes": "Volunteer-run beer appreciation group since 1977: bottle shares, tastings, and the annual Brewpub Shootout (held late January at Half Acre in past years). chibeer.org",
-   "from": "custom"
+   "notes": "Open Neighborhoods, let it choose one, and walk the main street. Eat something there.",
+   "from": "starter"
   }
  ]
 }

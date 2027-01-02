@@ -13,8 +13,13 @@
 <meta name="apple-mobile-web-app-title" content="Miss-adventure">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Miss-adventure</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Public Sans";font-weight:400;font-display:swap;src:url(fonts/public-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-weight:600;font-display:swap;src:url(fonts/public-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-weight:700;font-display:swap;src:url(fonts/public-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-weight:600;font-display:swap;src:url(fonts/big-shoulders-display-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-weight:800;font-display:swap;src:url(fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2")}
+</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7fafc,#0c1520);--card:light-dark(#ffffff,#132131);--ink:light-dark(#0f1b2d,#eaf1f7);--mute:light-dark(#556578,#9fb0c2);--line:light-dark(#d9e3ec,#243549);--blue:#41b6e6;--blued:light-dark(#1f7fa8,#7fd0f2);--red:#e4002b;--land:light-dark(#e9eef3,#1a2a3c);--visit:light-dark(#9fd9f2,#1f6f93);--lake:light-dark(#d4effb,#0f2c40)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -174,7 +179,7 @@ section.view h2{font-size:34px;margin-bottom:6px}
 </style>
 <section class="view hide" id="v-events">
   <h2>Picked for you</h2>
-  <p class="sub">A weekly list of Chicago events, sorted on your phone to suit you. Pick one by Thursday.</p>
+  <p class="sub">Everyone gets the same weekly list, like a newsletter. Your phone sorts it to suit you. Pick one by Thursday.</p>
   <div class="row" style="margin:0 0 12px"><button class="pri" id="addEvBtn">Add an event I found</button><span class="meta" id="evUpdated" style="align-self:center"></span></div>
   <div class="evtools" role="group" aria-label="Filter events">
     <button data-f="week" aria-pressed="true">Picks this week</button>
@@ -329,7 +334,7 @@ textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:
     <h2>Welcome to <span style="white-space:nowrap">Miss-adventure</span></h2>
     <p class="sub" style="margin-bottom:10px">One small adventure a week around Chicago. Pick something, go, and write down what you liked.</p>
     <p style="margin:0 0 10px"><strong>Start with what you're into</strong>, and each week's events get sorted for you.</p>
-    <p style="margin:0 0 14px">Your journal, photos and likes stay on this phone. There's no account, so nobody else can see them or recover them. Use Export backup at the bottom of this page now and then.</p>
+    <p style="margin:0 0 14px">Your journal, photos and likes stay on this phone. There's no account, and whoever shared this with you can't see any of it. Nobody can recover it for you either. Use Export backup at the bottom of this page now and then.</p>
   </div>
   <div id="tasteHead"><h2>What I actually like</h2>
   <p class="sub">What you tell the app, and what your ratings show over time.</p></div>
@@ -384,6 +389,14 @@ textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:
       <p class="meta" style="margin:8px 0 0">The summary includes your ratings, your plan, and what you wrote about enjoying your top-rated adventures. It only goes where you paste it.</p></details>
     </div>
     <div class="card" style="grid-column:1/-1">
+      <h3>Who can see what</h3>
+      <ul style="margin:0 0 16px;padding-left:20px;font-size:15px;display:grid;gap:6px">
+        <li><strong>Your journal, photos, likes, ratings, plans and home:</strong> only you. They're stored on this phone, and leave it only if you export, copy or share something yourself.</li>
+        <li><strong>The weekly events:</strong> one public list, written by an AI before it reaches you. It's the same for everyone and knows nothing about who reads it.</li>
+        <li><strong>Ask my AI:</strong> your own AI sees the text you paste into it. Nobody else does.</li>
+        <li><strong>Calendar, map and event links:</strong> those sites see your visit when you tap them, like any link.</li>
+        <li><strong>Downloading the app:</strong> GitHub hosts the files, so it sees the same basics as any website, such as your internet address. The person who made this doesn't get that.</li>
+      </ul>
       <h3>Your data</h3>
       <p class="meta" style="margin:0 0 8px">Everything you log stays on this phone. Export a backup now and then (it includes your photos), and keep it somewhere safe like iCloud Drive or Google Drive. Deleting the app or clearing the browser's site data erases it.</p>
       <div class="row"><button class="pri" id="bkExport">Export backup</button><label class="hood" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600">Import backup<input type="file" id="bkImport" accept="application/json,.json" style="display:none"></label><button id="evRefresh">Check for new events</button></div>
@@ -869,7 +882,7 @@ function renderFood(){
 document.querySelectorAll("[data-ff]").forEach(b => b.onclick = () => { S.ff=b.dataset.ff; document.querySelectorAll("[data-ff]").forEach(x=>x.setAttribute("aria-pressed",x===b)); renderFood(); });
 
 // ---------- saved ideas ----------
-const FROM = {event:"From an event",log:"Do it again",food:"Food spot",custom:"My idea"};
+const FROM = {event:"From an event",log:"Do it again",food:"Food spot",custom:"My idea",starter:"Starter idea"};
 function ideaHTML(x){ const h = x.hood && HBYID[+x.hood] ? HBYID[+x.hood].n : (x.hoodName||"");
   return `<div class="card fd"><div class="tags"><span class="tag">${esc(FROM[x.from]||"Someday")}</span><span class="tag">${esc(CATN[x.cat]||"Adventure")}</span></div><h3>${esc(x.title)}</h3>
   <div class="meta">${esc(x.place||"")}${h?`${x.place?" · ":""}${esc(h)}`:""}${farFromHome(x)!=null?` · ${farFromHome(x).toFixed(1)} mi · about +${Math.round(farFromHome(x)*2)+10} pts`:""}</div>
