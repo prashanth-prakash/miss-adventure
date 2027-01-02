@@ -68,13 +68,15 @@ header .pri{box-shadow:0 2px 0 rgba(0,0,0,.15)}
 .plan strong{color:var(--red)}
 .plan .grow{flex:1 1 260px}
 .plan button{min-height:38px;font-size:14px}
-#status{font-size:13px;color:var(--mute)}
+#status{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;max-width:calc(100vw - 32px);width:max-content;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;font-size:14px;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+#status:empty{display:none}
+.plan.today{background:var(--red)}.plan.today button{color:var(--ink)}.plan.today,.plan.today strong{color:#fff}
 </style>
 <div class="plan">
   <div class="wrap">
     <div class="grow" id="planLine">Loading your notes…</div>
     <button id="freezeBtn" class="hide">Use this month's freeze</button>
-    <span id="status"></span>
+    <span id="status" role="status"></span>
   </div>
 </div>
 
@@ -82,13 +84,14 @@ header .pri{box-shadow:0 2px 0 rgba(0,0,0,.15)}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px;overflow-x:auto}
 nav a{flex:none;padding:12px 14px;text-decoration:none;color:var(--mute);font-weight:700;border-bottom:3px solid transparent;min-height:44px}
+.navct{display:inline-block;margin-left:6px;min-width:20px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;line-height:20px;text-align:center}
 nav a[aria-current=page]{color:var(--ink);border-color:var(--red)}
 main{padding:20px 0 60px}
 section.view h2{font-size:34px;margin-bottom:6px}
 .sub{color:var(--mute);margin:0 0 16px}
 </style>
 <nav aria-label="Views"><div class="wrap">
-  <a href="#map">Map</a><a href="#events">Events</a><a href="#journal">Journal</a><a href="#saved">Saved</a><a href="#hoods">Neighborhoods</a><a href="#food">Food</a><a href="#taste">What I like</a>
+  <a href="#map">Map</a><a href="#plan">Adventure time<b class="navct hide" id="planCt"></b></a><a href="#events">Events</a><a href="#journal">Journal</a><a href="#saved">Someday</a><a href="#hoods">Neighborhoods</a><a href="#food">Food</a><a href="#taste">What I like</a>
 </div></nav>
 
 <main><div class="wrap">
@@ -161,11 +164,31 @@ section.view h2{font-size:34px;margin-bottom:6px}
   <p class="sub">Curated weekly from event listings, based on your taste profile and what you rate highly. Pick one by Thursday.</p>
   <div class="row" style="margin:0 0 12px"><button class="pri" id="addEvBtn">Add an event I found</button><span class="meta" id="evUpdated" style="align-self:center"></span></div>
   <div class="evtools" role="group" aria-label="Filter events">
-    <button data-f="week" aria-pressed="true">This week</button>
+    <button data-f="week" aria-pressed="true">Picks this week</button>
     <button data-f="all" aria-pressed="false">All upcoming</button>
-    <button data-f="yes" aria-pressed="false">Interested</button>
+    <button id="toPlan">This week's adventures</button>
   </div>
   <div class="evlist" id="evlist"></div>
+</section>
+
+<style>
+.advgrp{font-size:22px;margin:22px 0 8px}
+.advgrp:first-child{margin-top:0}
+.advlist{display:grid;gap:10px}
+.adv{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px}
+.adv .cal{text-align:center;border-right:1px solid var(--line);padding-right:12px;color:var(--mute);font-weight:700;font-size:13px;text-transform:uppercase}
+.adv .cal b{display:block;font-family:"Big Shoulders Display";font-size:36px;line-height:1;color:var(--red)}
+.adv h3{font-size:22px}
+.adv.now{border:2px solid var(--red)}
+.adv .why{margin:6px 0 0;font-size:15px}
+.adv input[type=date]{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px}
+.adv .rem{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+.adv .rem p{margin:0 0 6px}
+</style>
+<section class="view hide" id="v-plan">
+  <h2>Adventure time</h2>
+  <p class="sub">Everything you've put on your plan, soonest first.</p>
+  <div id="advs"></div>
 </section>
 
 <style>
@@ -190,8 +213,8 @@ section.view h2{font-size:34px;margin-bottom:6px}
 </section>
 
 <section class="view hide" id="v-saved">
-  <h2>Saved adventures</h2>
-  <p class="sub">Things to do again, events and spots you bookmarked, and ideas of your own. When a week has no plan, start here.</p>
+  <h2>Someday, no rush</h2>
+  <p class="sub">Things you want to try or do again, whenever the mood strikes. When a week has no plan, start here.</p>
   <div class="row" style="margin:0 0 14px"><button class="pri" id="newIdea">New custom adventure</button></div>
   <div class="foodgrid" id="ideas"></div>
 </section>
@@ -388,7 +411,7 @@ const farFromHome = e => (S.home && isFinite(e.lat) && e.lat!==null && isFinite(
 const points = e => { const m = farFromHome(e); return 10 + (m==null?0:Math.round(m*2)) + (e.solo?5:0) + (e.met?5:0) + (e.part?5:0); };
 const httpsOnly = u => /^https:\/\//i.test(String(u||"")) ? String(u) : "";
 
-const S = { ideas:[], home:null, food:[], ff:"all", safeView:false, log:[], events:[], hoods:{}, freezes:{}, plans:{}, taste:null, db:null, assets:null, sel:null, evf:"week", hl:null };
+const S = { ideas:[], home:null, food:[], ff:"all", safeView:false, log:[], events:[], hoods:{}, freezes:{}, plans:{}, adv:[], remOpen:null, taste:null, db:null, assets:null, sel:null, evf:"week", hl:null };
 const fixName = n => n === "Mckinley Park" ? "McKinley Park" : n;
 HOODS.forEach(h => h.n = fixName(h.n));
 const HBYID = Object.fromEntries(HOODS.map(h => [h.id,h]));
@@ -465,16 +488,16 @@ $("#pickCancel").onclick = e => { e.stopPropagation(); const was=picking; pickin
 $("#zhome").onclick = () => { if(!S.db){ status("Still connecting."); return; } picking="home"; $("#pickMsg").textContent="Tap your home. It's only used to work out distance points."; $("#pickbar").classList.remove("hide"); };
 
 function showHood(id){ const h=HBYID[id]; S.hl=id; paintAreas(); const v=visitedIds().has(id); const n=S.log.filter(e=>+e.hood===id).length;
-  $("#detail").innerHTML = `<h3>${esc(h.n)}</h3><p class="meta" style="margin:0 0 6px">${v?`Explored${n?` · ${n} adventure${n>1?"s":""}`:""}`:(preOnly(id)?"Not explored yet · you've been here before (from your Timeline)":"Not explored yet")}</p>${safeLine(h.n)}<p style="margin:0 0 8px">${esc(HINTS[h.n]||"No notes yet. Walk the main commercial street and see what's there.")}</p><div class="row">${v?"":`<button data-mark="${id}">Mark explored</button>`}<button data-plan-hood="${id}">Make it this week's plan</button></div>${picksHTML(h)}${tlPlacesHTML(id)}`; }
+  $("#detail").innerHTML = `<h3>${esc(h.n)}</h3><p class="meta" style="margin:0 0 6px">${v?`Explored${n?` · ${n} adventure${n>1?"s":""}`:""}`:(preOnly(id)?"Not explored yet · you've been here before (from your Timeline)":"Not explored yet")}</p>${safeLine(h.n)}<p style="margin:0 0 8px">${esc(HINTS[h.n]||"No notes yet. Walk the main commercial street and see what's there.")}</p><div class="row">${v?"":`<button data-mark="${id}">Mark explored</button>`}<button data-plan-hood="${id}">Make it my plan</button></div>${picksHTML(h)}${tlPlacesHTML(id)}`; }
 function picksHTML(h){ const ps=picksFor(h.n); if(!ps.length) return `<p class="meta" style="margin:10px 0 0">No local picks here yet. The weekly curator adds a few neighborhoods at a time.</p>`;
-  return `<h4 style="margin:14px 0 0">Locals recommend</h4><ul class="picks">${ps.map((p,i)=>`<li><b>${esc(p.t)}</b><span class="tag">${esc(p.kind||"")}</span>${p.veg?`<span class="tag veg">veg-friendly</span>`:""}<p>${esc(p.what||"")}</p><div class="via">${p.checked?`Via ${httpsOnly(p.url)?`<a href="${esc(httpsOnly(p.url))}" target="_blank" rel="noopener">${esc(p.src)}</a>`:esc(p.src)}${p.yr?` (${esc(p.yr)}, check it's still open)`:""}`:"Curator pick, not yet checked against a local source"}</div><div class="row" style="margin-top:6px"><button data-pick-plan="${h.id}:${i}">Make it my plan</button><button data-pick-save="${h.id}:${i}">Save</button><button data-pick-went="${h.id}:${i}">I went</button></div></li>`).join("")}</ul>`; }
+  return `<h4 style="margin:14px 0 0">Locals recommend</h4><ul class="picks">${ps.map((p,i)=>`<li><b>${esc(p.t)}</b><span class="tag">${esc(p.kind||"")}</span>${p.veg?`<span class="tag veg">veg-friendly</span>`:""}<p>${esc(p.what||"")}</p><div class="via">${p.checked?`Via ${httpsOnly(p.url)?`<a href="${esc(httpsOnly(p.url))}" target="_blank" rel="noopener">${esc(p.src)}</a>`:esc(p.src)}${p.yr?` (${esc(p.yr)}, check it's still open)`:""}`:"Curator pick, not yet checked against a local source"}</div><div class="row" style="margin-top:6px"><button data-pick-plan="${h.id}:${i}">Make it my plan</button><button data-pick-save="${h.id}:${i}">Someday</button><button data-pick-went="${h.id}:${i}">I went</button></div></li>`).join("")}</ul>`; }
 function safeLine(n){ const x=SAFE[n]; if(!x) return ""; const [g,r,t]=x; return `<p style="margin:0 0 8px;font-size:14px"><strong>Safety grade ${esc(g)}</strong> · ${r} violent crimes per 1,000 residents in the last 12 months (city average about 7.6), ${t>0?"up":"down"} ${Math.abs(t)}% on the year before. Source: Chicago Police data via safeneighborhoods.app, through Oct 2026.</p>`; }
 function showFood(id){ const f=S.food.find(x=>x._id===id); if(!f) return; $("#detail").innerHTML = foodHTML(f); }
 function showLog(id){ const e=S.log.find(x=>x._id===id); if(!e) return; $("#detail").innerHTML = entryHTML(e,true); }
 function showEv(id){ const e=S.events.find(x=>x._id===id); if(!e) return; $("#detail").innerHTML = evHTML(e); }
 
 // ---------- views ----------
-const VIEWS = ["map","events","journal","saved","hoods","food","taste"];
+const VIEWS = ["map","plan","events","journal","saved","hoods","food","taste"];
 function route(){ let v = location.hash.slice(1); if(!VIEWS.includes(v)) v="map"; VIEWS.forEach(n => $("#v-"+n).classList.toggle("hide", n!==v)); document.querySelectorAll("nav a").forEach(a => { if(a.getAttribute("href")==="#"+v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); }); if(v==="map") setVB(); }
 document.querySelectorAll("nav a").forEach(a => a.removeAttribute("aria-current"));
 window.addEventListener("hashchange", route);
@@ -494,17 +517,75 @@ function renderTop(){
   $("#streak").textContent = i.streak; $("#hoodCt").textContent = v.size; $("#pts").textContent = S.log.reduce((t,e)=>t+points(e),0);
   $("#wkState").textContent = i.isDone ? "done" : i.frozen ? "frozen" : "open";
   $("#wkChip").classList.toggle("done", i.isDone);
-  const p = S.plans[i.wk]; const dow = new Date().getDay();
+  const up = advItems(), t0 = today(), todays = up.filter(x=>x.date===t0), wkUp = up.filter(x=>x.date>t0&&x.date<=addDays(i.wk,6)), loose = up.filter(x=>!x.date); const dow = new Date().getDay();
   let line;
-  if(i.isDone){ const e = S.log.filter(x=>monday(x.date)===i.wk).sort((a,b)=>b.date.localeCompare(a.date))[0]; line = `This week's adventure is logged: <strong>${esc(e.title)}</strong>. Anything extra is a bonus.`; }
+  $(".plan").classList.toggle("today", todays.length>0);
+  if(todays.length) line = `<strong>Today: ${esc(todays[0].title)}</strong>${todays[0].time?` · ${esc(todays[0].time)}`:""}${todays[0].venue?` · ${esc(todays[0].venue)}`:""}${todays.length>1?`, plus ${todays.length-1} more`:""}. Go get it.`;
+  else if(i.isDone){ const e = S.log.filter(x=>monday(x.date)===i.wk).sort((a,b)=>b.date.localeCompare(a.date))[0]; line = `This week's adventure is logged: <strong>${esc(e.title)}</strong>. Anything extra is a bonus.`; }
   else if(i.frozen) line = "This week is on a freeze. The streak is safe; rest up.";
-  else if(p) line = `This week's plan: <strong>${esc(p.text)}</strong>${p.day?` · ${esc(nice(p.day))}`:""}. Go, then log it.`;
+  else if(wkUp.length) line = `Next up: <strong>${esc(wkUp[0].title)}</strong> · ${esc(nice(wkUp[0].date))}${wkUp[0].time?`, ${esc(wkUp[0].time)}`:""}${wkUp.length>1?`, plus ${wkUp.length-1} more this week`:""}.`;
+  else if(loose.length) line = `On your plan with no date yet: <strong>${esc(loose[0].title)}</strong>. Pick a day in Adventure time.`;
   else if(dow===4||dow===5||dow===6||dow===0) line = `<strong>It's ${["Sunday","","","","Thursday","Friday","Saturday"][dow]}, no plan yet.</strong> Pick one from Events or let the Neighborhoods tab choose for you.`;
   else line = "No plan for this week yet. Choose one by Thursday.";
   $("#planLine").innerHTML = line;
   $("#freezeBtn").classList.toggle("hide", i.isDone || i.frozen || i.usedFreeze || !S.db);
 }
 $("#freezeBtn").onclick = async () => { const i=weekInfo(); try{ await S.db.doc("freezes/"+i.wk).set({month: today().slice(0,7), at: new Date().toISOString()}); }catch(e){ status("Couldn't save the freeze. Try again."); } };
+
+// ---------- adventure time (the plan) ----------
+// Minutes after midnight for sorting. "6:30 or 9:00 PM" sorts by its first time; vague times sort by their word, unknown last.
+function timeMin(t){ t=String(t||""); const m=/(\d{1,2})(?::(\d{2}))?/.exec(t); const ap=m&&/\b([ap])\.?m/i.exec(t.slice(m.index));
+  if(m&&(ap||m[2])){ let h=+m[1]; if(ap) h=h%12+(ap[1].toLowerCase()==="p"?12:0); return h*60+(+m[2]||0); }
+  return /morning/i.test(t)?540:/noon/i.test(t)?780:/early evening/i.test(t)?1050:/evening/i.test(t)?1140:/night/i.test(t)?1260:1441; }
+// Only a single clear clock time is precise enough to put in a calendar.
+const exactTime = t => /^\s*(\d{1,2}(:\d{2})?\s*[ap]\.?m\.?|\d{1,2}:\d{2})\s*$/i.test(String(t||"")) ? timeMin(t) : null;
+const EVF = ["title","date","time","venue","address","hood","lat","lng","url","price","why","cat"];
+const pickEv = e => Object.fromEntries(EVF.filter(k=>e[k]!=null).map(k=>[k,e[k]]));
+// The saved copy keeps an event on the plan after the weekly list moves on; a live event still updates it.
+const advItems = () => S.adv.map(x => { const ev = x.eventId && S.events.find(e=>e._id===x.eventId); return ev ? {...x,...pickEv(ev)} : x; })
+  .sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999") || timeMin(a.time)-timeMin(b.time) || String(a.at||"").localeCompare(String(b.at||"")));
+const onPlan = id => S.adv.some(x=>x._id===id);
+const planLabel = on => on ? "On my plan ✓" : "Make it my plan";
+const planBtn = e => { const on=onPlan("ev-"+e._id); return `<button class="${on?"":"pri"}" data-plan-ev="${esc(e._id)}" aria-pressed="${on}">${planLabel(on)}</button>`; };
+function paintPlanBtns(){ document.querySelectorAll("#detail [data-plan-ev]").forEach(b=>{ const on=onPlan("ev-"+b.dataset.planEv); b.textContent=planLabel(on); b.classList.toggle("pri",!on); b.setAttribute("aria-pressed",on); }); }
+async function addPlan(key, d){ if(!S.db) return; if(onPlan(key)){ status("Already in Adventure time."); return; } try{ await LDB.doc("adv/"+key).set({...d,at:new Date().toISOString()}); status(d.date?`Added to Adventure time for ${nice(d.date)}.`:"Added to Adventure time. Pick a day for it there."); }catch(e){ status("Couldn't save the plan."); } }
+async function dropPlan(key, quiet){ try{ await LDB.doc("adv/"+key).delete(); if(!quiet) status("Taken off your plan."); }catch(e){ status("Couldn't save that."); } }
+function advHTML(x){ const d=x.date?parse(x.date):null, past=x.date&&x.date<today(), url=httpsOnly(x.url), id=esc(x._id);
+  return `<div class="card adv ${x.date===today()?"now":""}"><div class="cal">${d?`${esc(d.toLocaleDateString(undefined,{weekday:"short"}))}<b>${d.getDate()}</b>${esc(d.toLocaleDateString(undefined,{month:"short"}))}`:"Any<b>?</b>day"}</div><div>
+  <h3>${esc(x.title)}</h3><div class="meta">${[x.time,x.venue,x.hood,x.price].filter(Boolean).map(esc).join(" · ")}</div>
+  ${x.why?`<p class="why">${esc(x.why)}</p>`:""}
+  <div class="row">${past||x.date===today()?`<button class="pri" data-adv-went="${id}">I went</button>`:""}${x.eventId?"":`<input type="date" data-adv-date="${id}" value="${esc(x.date||"")}" aria-label="Day for ${esc(x.title)}">`}${x.date&&!past?`<button data-adv-rem="${id}" aria-expanded="${S.remOpen===x._id}">Remind me</button>`:""}${!x.date?`<button data-adv-went="${id}">I went</button>`:""}<button data-adv-del="${id}">${past?"Didn't go":"Take off plan"}</button>${url?`<a href="${esc(url)}" target="_blank" rel="noopener" style="align-self:center;font-weight:700;color:var(--blued)">Details</a>`:""}</div>
+  ${S.remOpen===x._id&&x.date&&!past?`<div class="rem"><p>Add it to your calendar and your phone will remind you.</p><div class="row" style="padding:0"><button data-adv-ics="${id}">Calendar file</button><a class="btnlike" style="text-decoration:none;color:inherit" href="${esc(gcalURL(x))}" target="_blank" rel="noopener">Google Calendar</a></div><p class="meta" style="margin:8px 0 0">The calendar file alerts you ${exactTime(x.time)!=null&&exactTime(x.time)<=540?"2 hours before":exactTime(x.time)>=720?"at 9 AM that day and 2 hours before":"at 9 AM that day"}. Google uses your own default alerts, and sends this event to your Google account.</p></div>`:""}
+  </div></div>`; }
+function renderPlan(){ const L=advItems(), t=today(), we=addDays(monday(t),6), G=[["How did it go?",x=>x.date&&x.date<t],["Today",x=>x.date===t],["This week's adventures",x=>x.date>t&&x.date<=we],["Further out",x=>x.date>we],["No day picked yet",x=>!x.date]];
+  const n=L.filter(x=>!x.date||x.date>=t).length; $("#planCt").textContent=n; $("#planCt").classList.toggle("hide",!n);
+  $("#advs").innerHTML = L.length ? G.map(([h,f])=>{ const g=L.filter(f); return g.length?`<h3 class="advgrp">${h}</h3><div class="advlist">${g.map(advHTML).join("")}</div>`:""; }).join("") : `<div class="empty">Nothing planned yet. Tap "Make it my plan" on any event and it lands here.</div>`; }
+$("#toPlan").onclick = () => { location.hash="#plan"; };
+// calendar reminders (built on the phone)
+const calText = x => [x.time&&exactTime(x.time)==null?`Time: ${x.time}`:"",x.why||"",httpsOnly(x.url)].filter(Boolean).join("\n");
+const calWhere = x => [x.venue,x.address].filter((v,i,a)=>v&&a.indexOf(v)===i).join(", ");
+function calTimes(x){ const m=exactTime(x.time), c=s=>s.replace(/-/g,""); if(m==null) return {all:true,a:c(x.date),b:c(addDays(x.date,1))}; const f=q=>c(addDays(x.date,Math.floor(q/1440)))+"T"+pad(Math.floor(q%1440/60))+pad(q%60)+"00"; return {all:false,a:f(m),b:f(m+120),m}; }
+function gcalURL(x){ const t=calTimes(x); return "https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:x.title,dates:`${t.a}/${t.b}`,ctz:"America/Chicago",location:calWhere(x),details:calText(x)}); }
+function icsFor(x){ const t=calTimes(x), q=s=>String(s||"").replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/([,;])/g,"\\$1");
+  const enc=new TextEncoder(), fold=l=>{ let out="",n=0; for(const ch of l){ const k=enc.encode(ch).length; if(n+k>73){ out+="\r\n "; n=1; } out+=ch; n+=k; } return out; };
+  const alarm=trig=>["BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${q(x.title)}`,`TRIGGER:${trig}`,"END:VALARM"];
+  const off=t.all?540:540-t.m, al=[...(t.all||t.m>540?alarm(`${off<0?"-":""}PT${Math.abs(off)}M`):[]),...(!t.all&&(t.m>=720||t.m<=540)?alarm("-PT120M"):[])];
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Miss-adventure//EN","BEGIN:VEVENT",`UID:${x._id}@miss-adventure`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,"")}`,
+    t.all?`DTSTART;VALUE=DATE:${t.a}`:`DTSTART:${t.a}`,t.all?`DTEND;VALUE=DATE:${t.b}`:`DTEND:${t.b}`,`SUMMARY:${q(x.title)}`,`LOCATION:${q(calWhere(x))}`,`DESCRIPTION:${q(calText(x))}`,...al,"END:VEVENT","END:VCALENDAR"].map(fold).join("\r\n")+"\r\n"; }
+document.addEventListener("click", async e => { const b=e.target.closest("button"); if(!b) return; const D=b.dataset, id=D.advWent||D.advDel||D.advRem||D.advIcs; if(!id) return; const x=advItems().find(z=>z._id===id); if(!x) return;
+  if(D.advRem){ S.remOpen = S.remOpen===id?null:id; renderPlan(); }
+  else if(D.advDel) dropPlan(id);
+  else if(D.advIcs) dl(`${x.title.replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"").slice(0,50)||"adventure"}.ics`, new Blob([icsFor(x)],{type:"text/calendar;charset=utf-8"}));
+  else { const h=x.hood?HOODS.find(z=>z.n.toLowerCase()===String(x.hood).toLowerCase()):null; newForm({title:x.title,date:x.date&&x.date<=today()?x.date:today(),cat:x.cat||"taste",place:x.venue||"",hood:h?h.id:null,lat:x.lat??null,lng:x.lng??null,eventId:x.eventId||null,planId:id}); $("#sheet").classList.remove("hide"); } });
+document.addEventListener("change", async e => { const id=e.target.dataset&&e.target.dataset.advDate; if(!id) return; const x=S.adv.find(z=>z._id===id); if(!x) return; const {_id,...d}=x; try{ await LDB.doc("adv/"+id).set({...d,date:e.target.value||""}); status(e.target.value?`Set for ${nice(e.target.value)}.`:"Day cleared."); }catch(err){ status("Couldn't save that."); } });
+// one-time move from the old one-plan-per-week slot and the old Interested list
+let migrating=false;
+async function migratePlans(){ if(migrating||!S.events.length||(await LDB.doc("meta/planlist").get()).exists) return; migrating=true; try{ const t=today(), wk=monday(t);
+  for(const e of S.events) if(e.vote==="yes"&&e.date>=t&&!onPlan("ev-"+e._id)) await LDB.doc("adv/ev-"+e._id).set({...pickEv(e),eventId:e._id,at:new Date().toISOString()});
+  for(const [w,p] of Object.entries(S.plans)){ if(!p||!p.text||!(w>=wk||(p.day&&p.day>=t))) continue; if(p.eventId){ if(onPlan("ev-"+p.eventId)||S.log.some(l=>l.eventId===p.eventId)) continue; const ev=S.events.find(e=>e._id===p.eventId); await LDB.doc("adv/ev-"+p.eventId).set({...(ev?pickEv(ev):{title:p.text,date:p.day||""}),eventId:p.eventId,at:p.at||""}); } else if(!S.log.some(l=>l.title===p.text)) await LDB.doc("adv/old-"+w).set({title:p.text,date:p.day||"",at:p.at||""}); }
+  await LDB.doc("meta/planlist").set({at:new Date().toISOString()}); }catch(e){} migrating=false; }
+
+const hoodPlan = id => { const h=HBYID[+id]; return {title:`Explore ${h.n}`,date:"",hood:h.n,cat:"place",lat:+h.c[1].toFixed(5),lng:+h.c[0].toFixed(5)}; };
 
 // ---------- events ----------
 function evHTML(e){
@@ -514,17 +595,16 @@ function evHTML(e){
   ${e.notes?`<p class="why" style="margin:0;white-space:pre-wrap">${esc(e.notes)}</p>`:""}
   ${e.why?`<p class="why">${esc(e.why)}</p>`:""}
   <div class="tags">${(Array.isArray(e.tags)?e.tags:[]).slice(0,5).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
-  <div class="row"><button class="pri" data-plan-ev="${esc(e._id)}">Make it my plan</button>${e.mine?`<button data-ev-edit="${esc(e._id)}">Edit</button>`:""}<button data-went="${esc(e._id)}">I went</button><button data-save-ev="${esc(e._id)}">Save</button><button data-vote="${esc(e._id)}" data-v="${e.vote==="yes"?"":"yes"}" aria-pressed="${e.vote==="yes"}">${e.vote==="yes"?"Interested ✓":"Interested"}</button><button data-vote="${esc(e._id)}" data-v="${e.vote==="no"?"":"no"}">${e.vote==="no"?"Undo":"Not for me"}</button>${url?`<a href="${esc(url)}" target="_blank" rel="noopener" style="align-self:center;font-weight:700;color:var(--blued)">Details</a>`:""}</div></div>`;
+  <div class="row">${planBtn(e)}${e.mine?`<button data-ev-edit="${esc(e._id)}">Edit</button>`:""}<button data-went="${esc(e._id)}">I went</button><button data-save-ev="${esc(e._id)}">Someday</button><button data-vote="${esc(e._id)}" data-v="${e.vote==="no"?"":"no"}">${e.vote==="no"?"Undo":"Not for me"}</button>${url?`<a href="${esc(url)}" target="_blank" rel="noopener" style="align-self:center;font-weight:700;color:var(--blued)">Details</a>`:""}</div></div>`;
 }
 function renderEvents(){
   const now=today(), wkEnd=addDays(monday(now),6);
   let list = S.events.filter(e => e.date>=now);
   if(S.evf==="week") list = list.filter(e => e.date<=wkEnd);
-  if(S.evf==="yes") list = list.filter(e => e.vote==="yes");
-  list.sort((a,b) => (a.vote==="no")-(b.vote==="no") || a.date.localeCompare(b.date) || String(a.time||"").localeCompare(String(b.time||"")));
+  list.sort((a,b) => (a.vote==="no")-(b.vote==="no") || a.date.localeCompare(b.date) || timeMin(a.time)-timeMin(b.time));
   $("#evlist").innerHTML = list.length ? list.map(evHTML).join("") : `<div class="empty">${S.events.length ? (S.evf==="week" ? "Nothing curated for the rest of this week. Try All upcoming." : "Nothing here yet.") : "No events yet. The curator adds a fresh batch every Wednesday."}</div>`;
 }
-document.querySelectorAll(".evtools button").forEach(b => b.onclick = () => { S.evf=b.dataset.f; document.querySelectorAll(".evtools button").forEach(x=>x.setAttribute("aria-pressed", x===b)); renderEvents(); });
+document.querySelectorAll(".evtools [data-f]").forEach(b => b.onclick = () => { S.evf=b.dataset.f; document.querySelectorAll(".evtools [data-f]").forEach(x=>x.setAttribute("aria-pressed", x===b)); renderEvents(); });
 
 // ---------- journal ----------
 const stars = n => "★".repeat(n||0)+"☆".repeat(5-(n||0));
@@ -538,7 +618,7 @@ function entryHTML(e, compact){
   ${e.enjoyed?`<p class="enj">${esc(e.enjoyed)}</p>`:""}
   ${!compact && e.notes?`<p style="margin:0;white-space:pre-wrap">${esc(e.notes)}</p>`:""}
   ${e.media&&e.media.length?`<div class="media">${mediaHTML(e.media)}</div>`:""}
-  <div class="row"><button data-edit="${esc(e._id)}">Edit</button><button data-save-log="${esc(e._id)}">Save to repeat</button></div></div>`;
+  <div class="row"><button data-edit="${esc(e._id)}">Edit</button><button data-save-log="${esc(e._id)}">Do it again someday</button></div></div>`;
 }
 function renderJournal(){
   const L = [...S.log].sort((a,b)=>b.date.localeCompare(a.date) || String(b.at||"").localeCompare(String(a.at||"")));
@@ -558,7 +638,7 @@ function renderHoods(){
 }
 let pickId = null;
 $("#sPick").onclick = () => { const v=visitedIds(); const pool = HOODS.filter(h=>!v.has(h.id)); if(!pool.length){ $("#sName").textContent="You've seen them all"; return; } const withHint = pool.filter(h=>HINTS[h.n]); const src = withHint.length && Math.random()<.75 ? withHint : pool; const h = src[Math.floor(Math.random()*src.length)]; pickId=h.id; $("#sName").textContent=h.n; { const lp=picksFor(h.n); $("#sHint").textContent = (HINTS[h.n] || "No notes yet. Walk its main commercial street and see what you find.") + (lp.length?` Locals recommend: ${lp.slice(0,2).map(p=>p.t).join(", ")}.`:""); } $("#sPlan").classList.remove("hide"); $("#sShow").classList.remove("hide"); $("#sPick").textContent="Pick another"; };
-$("#sPlan").onclick = () => pickId && planText(`Explore ${HBYID[pickId].n}`, "");
+$("#sPlan").onclick = () => pickId && addPlan("hood-"+pickId, hoodPlan(pickId));
 $("#sShow").onclick = () => { if(!pickId) return; location.hash="#map"; const h=HBYID[pickId]; const cx=px(h.c[0]), cy=py(h.c[1]); const w=(W+40)/3.5, hh=w*(vb.h/vb.w); vb={x:cx-w/2,y:cy-hh/2,w,h:hh}; showHood(pickId); setVB(); };
 
 // ---------- food ----------
@@ -587,12 +667,12 @@ document.querySelectorAll("[data-ff]").forEach(b => b.onclick = () => { S.ff=b.d
 // ---------- saved ideas ----------
 const FROM = {event:"From an event",log:"Do it again",food:"Food spot",custom:"My idea"};
 function ideaHTML(x){ const h = x.hood && HBYID[+x.hood] ? HBYID[+x.hood].n : (x.hoodName||"");
-  return `<div class="card fd"><div class="tags"><span class="tag">${esc(FROM[x.from]||"Saved")}</span><span class="tag">${esc(CATN[x.cat]||"Adventure")}</span></div><h3>${esc(x.title)}</h3>
+  return `<div class="card fd"><div class="tags"><span class="tag">${esc(FROM[x.from]||"Someday")}</span><span class="tag">${esc(CATN[x.cat]||"Adventure")}</span></div><h3>${esc(x.title)}</h3>
   <div class="meta">${esc(x.place||"")}${h?`${x.place?" · ":""}${esc(h)}`:""}${farFromHome(x)!=null?` · ${farFromHome(x).toFixed(1)} mi · about +${Math.round(farFromHome(x)*2)+10} pts`:""}</div>
   ${x.notes?`<p class="why" style="margin:4px 0 0;white-space:pre-wrap">${esc(x.notes)}</p>`:""}
   <div class="row"><button class="pri" data-idea-plan="${esc(x._id)}">Make it my plan</button><button data-idea-log="${esc(x._id)}">Did it</button><button data-idea-del="${esc(x._id)}">Remove</button></div></div>`; }
-function renderIdeas(){ const L=[...S.ideas].sort((a,b)=>String(b.at||"").localeCompare(String(a.at||""))); $("#ideas").innerHTML = L.length ? L.map(ideaHTML).join("") : `<div class="empty">Nothing saved yet. Tap Save on an event, Save to repeat on a journal entry, or add your own idea.</div>`; }
-async function saveIdea(d){ if(!S.db) return; try{ await S.db.collection("ideas").doc().set({...d, at:new Date().toISOString()}); status("Saved to your list."); }catch(e){ status(e&&e.code==="quota_exceeded"?"Storage is full.":"Couldn't save that."); } }
+function renderIdeas(){ const L=[...S.ideas].sort((a,b)=>String(b.at||"").localeCompare(String(a.at||""))); $("#ideas").innerHTML = L.length ? L.map(ideaHTML).join("") : `<div class="empty">Nothing here yet. Tap Someday on an event or local pick, Do it again someday on a journal entry, or add your own idea.</div>`; }
+async function saveIdea(d){ if(!S.db) return; try{ await S.db.collection("ideas").doc().set({...d, at:new Date().toISOString()}); status("Added to Someday. No rush."); }catch(e){ status(e&&e.code==="quota_exceeded"?"Storage is full.":"Couldn't save that."); } }
 $("#iCat").innerHTML = CATS.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
 $("#iHood").innerHTML += [...HOODS].sort((a,b)=>a.n.localeCompare(b.n)).map(h=>`<option value="${h.id}">${esc(h.n)}</option>`).join("");
 $("#newIdea").onclick = () => { $("#iName").value=""; $("#iNotes").value=""; $("#iHood").value=""; $("#iErr").textContent=""; $("#ideaSheet").classList.remove("hide"); $("#iName").focus(); };
@@ -611,7 +691,7 @@ function renderTaste(){
 }
 $("#tasteSave").onclick = async () => { if(!S.db) return; try{ await S.db.doc("prefs/taste").set({text: $("#tasteTxt").value.slice(0,4000), updated: new Date().toISOString()}); $("#tasteMsg").textContent="Saved. The next curation uses it."; }catch(e){ $("#tasteMsg").textContent="Couldn't save. Try again."; } };
 
-function renderAll(){ renderTop(); paintAreas(); drawOverlay(); renderEvents(); renderJournal(); renderIdeas(); renderHoods(); renderFood(); renderTaste(); }
+function renderAll(){ renderTop(); paintAreas(); drawOverlay(); renderEvents(); renderPlan(); renderJournal(); renderIdeas(); renderHoods(); renderFood(); renderTaste(); }
 
 // ---------- form ----------
 const F = {};
@@ -653,18 +733,17 @@ $("#form").onsubmit = async e => {
   if(!F.date){ $("#fErr").textContent="Pick a date."; return; }
   const body = {title:F.title,date:F.date,cat:F.cat,place:F.place,hood:F.hood,lat:F.lat,lng:F.lng,solo:F.solo,met:F.met,part:F.part,rating:F.rating||0,enjoyed:F.enjoyed,notes:F.notes,media:F.media,eventId:F.eventId||null,foodId:F.foodId||null,at:F.at||new Date().toISOString()};
   $("#fSave").disabled=true;
-  try{ const ref = F.id ? S.db.collection("log").doc(F.id) : S.db.collection("log").doc(); await ref.set(body); closeSheet(); location.hash="#journal"; }
+  try{ const ref = F.id ? S.db.collection("log").doc(F.id) : S.db.collection("log").doc(); const wasNew=!F.id, pid=F.planId||(F.eventId?"ev-"+F.eventId:""); await ref.set(body); if(wasNew&&pid&&onPlan(pid)) await dropPlan(pid,true); closeSheet(); location.hash="#journal"; }
   catch(err){ $("#fErr").textContent = err && err.code==="quota_exceeded" ? "Storage is full: delete some old entries." : "Couldn't save. Check your connection and try again."; }
   $("#fSave").disabled=false;
 };
 $("#fDel").onclick = async () => { if(!F.id) return; if($("#fDel").dataset.armed!=="1"){ $("#fDel").dataset.armed="1"; $("#fDel").textContent="Tap again to delete"; return; } try{ await S.db.collection("log").doc(F.id).delete(); closeSheet(); }catch(err){ $("#fErr").textContent="Couldn't delete."; } $("#fDel").dataset.armed=""; $("#fDel").textContent="Delete"; };
 
 // ---------- shared click actions ----------
-async function planText(text, day, eventId){ if(!S.db) return; const wk=monday(today()); try{ await S.db.doc("plans/"+wk).set({text,day:day||"",eventId:eventId||"",at:new Date().toISOString()}); status("Plan set for this week."); }catch(e){ status("Couldn't save the plan."); } }
 document.addEventListener("click", async e => {
   const b = e.target.closest("button"); if(!b) return;
   if(b.dataset.edit){ const x=S.log.find(l=>l._id===b.dataset.edit); if(x){ newForm({...x,id:x._id,media:[...(x.media||[])]}); $("#sheet").classList.remove("hide"); } }
-  else if(b.dataset.planEv){ const ev=S.events.find(x=>x._id===b.dataset.planEv); if(ev) planText(ev.title, ev.date, ev._id); }
+  else if(b.dataset.planEv){ const ev=S.events.find(x=>x._id===b.dataset.planEv); if(!ev) return; if(onPlan("ev-"+ev._id)) dropPlan("ev-"+ev._id); else addPlan("ev-"+ev._id,{...pickEv(ev),eventId:ev._id}); }
   else if(b.dataset.went){ const ev=S.events.find(x=>x._id===b.dataset.went); if(!ev) return; const h = ev.hood ? HOODS.find(x=>x.n.toLowerCase()===String(ev.hood).toLowerCase()) : (isFinite(ev.lng)?hoodAt(ev.lng,ev.lat):null); newForm({title:ev.title,date:ev.date<=today()?ev.date:today(),cat:ev.cat||"taste",place:ev.venue||"",hood:h?h.id:null,lat:isFinite(ev.lat)?ev.lat:null,lng:isFinite(ev.lng)?ev.lng:null,eventId:ev._id}); $("#sheet").classList.remove("hide"); }
   else if(b.dataset.vote){ if(!S.db) return; try{ await S.db.collection("events").doc(b.dataset.vote).update({vote:b.dataset.v||""}); }catch(err){ status("Couldn't save that."); } }
   else if(b.dataset.hood || b.dataset.mark){ if(!S.db) return; const id=b.dataset.hood||b.dataset.mark; const fromLog=S.log.some(x=>+x.hood===+id); const cur=!!(S.hoods[id]&&S.hoods[id].visited&&S.hoods[id].src!=="timeline"); if(fromLog && b.dataset.hood){ status("That one's checked off by a journal entry."); return; } try{ await S.db.doc("hoods/"+id).set({visited:!cur,date:today()}); if(b.dataset.mark) showHood(+id); }catch(err){ status("Couldn't save that."); } }
@@ -672,14 +751,14 @@ document.addEventListener("click", async e => {
   else if(b.dataset.foodFav){ if(!S.db) return; const f=S.food.find(x=>x._id===b.dataset.foodFav); try{ await S.db.collection("food").doc(b.dataset.foodFav).update({fav:!(f&&f.fav)}); }catch(err){ status("Couldn't save that."); } }
   else if(b.dataset.saveEv){ const ev=S.events.find(x=>x._id===b.dataset.saveEv); if(ev) saveIdea({title:ev.title,cat:ev.cat||"taste",place:ev.venue||"",hoodName:ev.hood||"",lat:isFinite(ev.lat)?ev.lat:null,lng:isFinite(ev.lng)?ev.lng:null,notes:[ev.date?`Was on ${nice(ev.date)}`:"",ev.why||""].filter(Boolean).join(". "),from:"event",srcId:ev._id}); }
   else if(b.dataset.saveLog){ const x=S.log.find(l=>l._id===b.dataset.saveLog); if(x) saveIdea({title:x.title,cat:x.cat,place:x.place||"",hood:x.hood||null,lat:x.lat??null,lng:x.lng??null,notes:x.enjoyed?`Last time: ${x.enjoyed}`:"",from:"log",srcId:x._id}); }
-  else if(b.dataset.ideaPlan){ const x=S.ideas.find(i=>i._id===b.dataset.ideaPlan); if(x) planText(x.title,""); }
+  else if(b.dataset.ideaPlan){ const x=S.ideas.find(i=>i._id===b.dataset.ideaPlan); if(x) addPlan("idea-"+x._id,{title:x.title,date:"",venue:x.place||"",hood:x.hood&&HBYID[+x.hood]?HBYID[+x.hood].n:(x.hoodName||""),lat:x.lat??null,lng:x.lng??null,cat:x.cat||"place",why:x.notes||""}); }
   else if(b.dataset.ideaLog){ const x=S.ideas.find(i=>i._id===b.dataset.ideaLog); if(!x) return; const h = x.hood ? x.hood : (x.hoodName ? (HOODS.find(z=>z.n.toLowerCase()===String(x.hoodName).toLowerCase())||{}).id : null); newForm({title:x.title,date:today(),cat:x.cat||"place",place:x.place||"",hood:h||null,lat:x.lat??null,lng:x.lng??null}); $("#sheet").classList.remove("hide"); }
   else if(b.dataset.ideaDel){ if(!S.db) return; if(b.dataset.armed!=="1"){ b.dataset.armed="1"; b.textContent="Tap to confirm"; return; } try{ await S.db.collection("ideas").doc(b.dataset.ideaDel).delete(); }catch(err){ status("Couldn't remove it."); } }
   else if(b.dataset.pickPlan||b.dataset.pickSave||b.dataset.pickWent){ const [hid,ix]=(b.dataset.pickPlan||b.dataset.pickSave||b.dataset.pickWent).split(":"); const h=HBYID[+hid]; const p=h&&picksFor(h.n)[+ix]; if(!p) return; const cat={bar:"social",music:"social",food:"taste",outdoors:"place",culture:"place",shop:"place",activity:"social"}[p.kind]||"place";
-    if(b.dataset.pickPlan) planText(`${p.t} (${h.n})`,"");
+    if(b.dataset.pickPlan) addPlan(`pick-${h.id}-${p.t.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`,{title:p.t,date:"",venue:p.t,hood:h.n,cat,why:p.what||""});
     else if(b.dataset.pickSave) saveIdea({title:p.t,cat,place:p.t,hood:h.id,notes:[p.what,p.checked?`Recommended via ${p.src}`:""].filter(Boolean).join(" "),from:"local-pick"});
     else { newForm({title:p.t,date:today(),cat,place:p.t,hood:h.id}); $("#sheet").classList.remove("hide"); } }
-  else if(b.dataset.planHood){ planText(`Explore ${HBYID[+b.dataset.planHood].n}`,""); }
+  else if(b.dataset.planHood){ addPlan("hood-"+b.dataset.planHood, hoodPlan(b.dataset.planHood)); }
 });
 
 let stT; function status(t){ $("#status").textContent=t; clearTimeout(stT); stT=setTimeout(()=>$("#status").textContent="",4000); }
@@ -762,7 +841,7 @@ function readEv(){ E.title=$("#eName").value.trim(); E.date=$("#eDate").value; E
 $("#evForm").onsubmit = async e => { e.preventDefault(); readEv(); if(!E.title){ $("#eErr").textContent="Give it a name."; return; } if(!E.date){ $("#eErr").textContent="Pick a date."; return; }
   if(E.lat==null && E.hood){ const h=HOODS.find(z=>z.n===E.hood); if(h){ E.lat=+h.c[1].toFixed(5); E.lng=+h.c[0].toFixed(5); } }
   const id = E.id || ("me-"+LDB.rid()); const body={title:E.title,date:E.date,time:E.time,venue:E.venue,url:E.url,cat:E.cat,hood:E.hood,lat:E.lat,lng:E.lng,notes:E.notes,tags:E.url&&/instagram\.com/i.test(E.url)?["from Instagram"]:[],mine:true,source:"me",addedAt:today()};
-  await LDB.doc("events/"+id).set(body); $("#evSheet").classList.add("hide"); S.evf="all"; document.querySelectorAll(".evtools button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all")); location.hash="#events"; renderEvents(); status("Event saved."); };
+  await LDB.doc("events/"+id).set(body); $("#evSheet").classList.add("hide"); S.evf="all"; document.querySelectorAll(".evtools [data-f]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all")); location.hash="#events"; renderEvents(); status("Event saved."); };
 $("#eDel").onclick = async () => { if(!E.id) return; if($("#eDel").dataset.armed!=="1"){ $("#eDel").dataset.armed="1"; $("#eDel").textContent="Tap again to delete"; return; } await LDB.doc("events/"+E.id).delete(); $("#eDel").dataset.armed=""; $("#eDel").textContent="Delete"; $("#evSheet").classList.add("hide"); };
 document.addEventListener("click", e => { const b=e.target.closest("[data-ev-edit]"); if(!b) return; const x=S.events.find(z=>z._id===b.dataset.evEdit); if(x) openEv({...x,id:x._id}); });
 
@@ -780,17 +859,17 @@ $("#bkExport").onclick = async () => { $("#bkMsg").textContent="Packing your bac
 $("#bkImport").onchange = async e => { const f=e.target.files[0]; if(!f) return; $("#bkMsg").textContent="Reading backup…"; try{
   const j=JSON.parse(await f.text()); if(j.app!=="miss-adventure"||!j.docs) throw new Error("That file isn't a Miss-adventure backup.");
   for(const [k,v] of Object.entries(j.blobs||{})){ const blob=await (await fetch(v.data)).blob(); await LDB.blobPut(k,{blob,type:v.type}); delete BLOB_URLS[k]; BLOB_LOADING.delete(k); }
-  await LDB.replaceAll(j.docs); $("#bkMsg").textContent=`Restored ${Object.keys(j.docs).length} items and ${Object.keys(j.blobs||{}).length} photos/videos.`;
+  await LDB.replaceAll(j.docs); await migratePlans(); $("#bkMsg").textContent=`Restored ${Object.keys(j.docs).length} items and ${Object.keys(j.blobs||{}).length} photos/videos.`;
 }catch(err){ $("#bkMsg").textContent="Import failed: "+(err&&err.message||err); } e.target.value=""; };
 
 // feedback for the weekly curator
 $("#fbCopy").onclick = async () => {
-  const yes=S.events.filter(e=>e.vote==="yes").map(e=>e.title), no=S.events.filter(e=>e.vote==="no").map(e=>e.title);
+  const yes=advItems().map(e=>e.title), no=S.events.filter(e=>e.vote==="no").map(e=>e.title);
   const by={}; S.log.forEach(e=>{ if(e.rating) (by[CATN[e.cat]||e.cat] ||= []).push(e.rating); });
   const kinds=Object.entries(by).map(([k,a])=>`${k} ${(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1)}/5 (${a.length})`).join("; ");
   const loved=S.log.filter(e=>(e.rating||0)>=4).slice(-8).map(e=>`${e.title}${e.enjoyed?` — ${e.enjoyed}`:""}`);
   const meh=S.log.filter(e=>e.rating && e.rating<=2).slice(-5).map(e=>e.title);
-  const t=[`Miss-adventure feedback (${today()})`,`Taste profile:\n${$("#tasteTxt").value||"(not set)"}`,`Ratings by kind: ${kinds||"none yet"}`,`Loved: ${loved.join("; ")||"none yet"}`,`Didn't enjoy: ${meh.join("; ")||"none"}`,`Interested in: ${yes.join("; ")||"none"}`,`Not for me: ${no.join("; ")||"none"}`].join("\n\n");
+  const t=[`Miss-adventure feedback (${today()})`,`Taste profile:\n${$("#tasteTxt").value||"(not set)"}`,`Ratings by kind: ${kinds||"none yet"}`,`Loved: ${loved.join("; ")||"none yet"}`,`Didn't enjoy: ${meh.join("; ")||"none"}`,`On my plan: ${yes.join("; ")||"none"}`,`Not for me: ${no.join("; ")||"none"}`].join("\n\n");
   try{ await navigator.clipboard.writeText(t); $("#tasteMsg").textContent="Copied. Paste it into your Claude chat to tune next week's picks."; }catch(e){ $("#tasteTxt").value += "\n\n"+t; $("#tasteMsg").textContent="Couldn't copy, so it's added at the bottom of the profile. Select and copy it from there."; }
 };
 
@@ -880,7 +959,7 @@ document.addEventListener("click", async e => { const b=e.target.closest("button
 });
 const _renderHoods = renderHoods; renderHoods = function(){ _renderHoods(); const n=Object.values(S.hoods||{}).filter(v=>v&&v.src==="timeline").length + Object.keys(S.tlp||{}).length; $("#tlClear").classList.toggle("hide",!n); };
 
-window.__ma = {timelineVisits, groupVisits, S, LDB, get F(){return F}, points, visitedIds, today, timelinePoints, timelineTally, get meDot(){return meDot}}; // debug handle for tests
+window.__ma = {timeMin, exactTime, icsFor, gcalURL, advItems, timelineVisits, groupVisits, S, LDB, get F(){return F}, points, visitedIds, today, timelinePoints, timelineTally, get meDot(){return meDot}}; // debug handle for tests
 // ---------- start ----------
 route(); setVB(); renderAll();
 new ResizeObserver(() => drawOverlay()).observe(svg);
@@ -898,14 +977,15 @@ new ResizeObserver(() => drawOverlay()).observe(svg);
   LDB.collection("hoods").onSnapshot(s => { S.hoods = map(s); renderAll(); });
   LDB.collection("tlplaces").onSnapshot(s => { S.tlp = map(s); renderHoods(); if(S.hl) showHood(S.hl); });
   LDB.collection("freezes").onSnapshot(s => { S.freezes = map(s); renderAll(); });
-  LDB.collection("plans").onSnapshot(s => { S.plans = map(s); renderTop(); });
+  LDB.collection("plans").onSnapshot(s => { S.plans = map(s); });
+  LDB.collection("adv").onSnapshot(s => { S.adv = list(s).filter(x=>x.title); renderTop(); renderEvents(); renderPlan(); paintPlanBtns(); });
   LDB.doc("prefs/taste").onSnapshot(s => { if(s.exists && document.activeElement!==$("#tasteTxt")) $("#tasteTxt").value = String((s.data()||{}).text||""); });
   if(!(await LDB.doc("meta/seeded").get()).exists){
     try{ const r=await fetch("data/starter-ideas.json",{cache:"no-cache"}); const j=await r.json(); for(const x of (j.ideas||[])){ const {id,...rest}=x; await LDB.doc("ideas/"+id).set({...rest,at:new Date().toISOString()}); } }catch(e){}
     await LDB.doc("prefs/taste").set({text:DEFAULT_TASTE,updated:today()});
     await LDB.doc("meta/seeded").set({at:new Date().toISOString()});
   }
-  loadRemote(false);
+  loadRemote(false).then(migratePlans);
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
 }
