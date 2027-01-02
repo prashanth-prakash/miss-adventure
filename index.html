@@ -721,7 +721,7 @@ document.addEventListener("change", async e => { const id=e.target.dataset&&e.ta
 let migrating=false;
 async function migratePlans(){ if(migrating||!S.events.length||(await LDB.doc("meta/planlist").get()).exists) return; migrating=true; try{ const t=today(), wk=monday(t);
   for(const e of S.events) if(e.vote==="yes"&&e.date>=t&&!onPlan("ev-"+e._id)) await LDB.doc("adv/ev-"+e._id).set({...pickEv(e),eventId:e._id,at:new Date().toISOString()});
-  for(const [w,p] of Object.entries(S.plans)){ if(!p||!p.text||!(w>=wk||(p.day&&p.day>=t))) continue; if(p.eventId){ if(onPlan("ev-"+p.eventId)||S.log.some(l=>l.eventId===p.eventId)) continue; const ev=S.events.find(e=>e._id===p.eventId); await LDB.doc("adv/ev-"+p.eventId).set({...(ev?pickEv(ev):{title:p.text,date:p.day||""}),eventId:p.eventId,at:p.at||""}); } else if(!S.log.some(l=>l.title===p.text)) await LDB.doc("adv/old-"+w).set({title:p.text,date:p.day||"",at:p.at||""}); }
+  for(const [w,p] of Object.entries(LDB.all()).filter(([k])=>k.startsWith("plans/")).map(([k,v])=>[k.slice(6),v])){ if(!p||!p.text||!(w>=wk||(p.day&&p.day>=t))) continue; if(p.eventId){ if(onPlan("ev-"+p.eventId)||S.log.some(l=>l.eventId===p.eventId)) continue; const ev=S.events.find(e=>e._id===p.eventId); await LDB.doc("adv/ev-"+p.eventId).set({...(ev?pickEv(ev):{title:p.text,date:p.day||""}),eventId:p.eventId,at:p.at||""}); } else if(!S.log.some(l=>l.title===p.text)) await LDB.doc("adv/old-"+w).set({title:p.text,date:p.day||"",at:p.at||""}); }
   await LDB.doc("meta/planlist").set({at:new Date().toISOString()}); }catch(e){} migrating=false; }
 
 const hoodPlan = id => { const h=HBYID[+id]; return {title:`Explore ${h.n}`,date:"",hood:h.n,cat:"place",lat:+h.c[1].toFixed(5),lng:+h.c[0].toFixed(5)}; };
