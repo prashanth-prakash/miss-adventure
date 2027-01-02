@@ -1,0 +1,26 @@
+{
+ "updated": "2027-01-02",
+ "sources": [
+  {"name": "Do312", "url": "https://do312.com/"},
+  {"name": "Block Club Chicago", "url": "https://blockclubchicago.org/"},
+  {"name": "Chicago Reader", "url": "https://chicagoreader.com/"},
+  {"name": "Eventbrite", "url": "https://www.eventbrite.com/"},
+  {"name": "Meetup", "url": "https://www.meetup.com/"},
+  {"name": "Chicago Park District", "url": "https://www.chicagoparkdistrict.com/"},
+  {"name": "Old Town School of Folk Music", "url": "https://www.oldtownschool.org/"},
+  {"name": "Hideout", "url": "https://www.hideoutchicago.com/"},
+  {"name": "Empty Bottle", "url": "https://www.emptybottle.com/"},
+  {"name": "Metro", "url": "https://metrochicago.com/"},
+  {"name": "Bottom Lounge", "url": "https://bottomlounge.com/"},
+  {"name": "Beat Kitchen", "url": "https://www.beatkitchen.com/"},
+  {"name": "Lincoln Hall and Schubas", "url": "https://www.lh-st.com/"},
+  {"name": "Green Mill", "url": "https://greenmilljazz.com/"},
+  {"name": "Annoyance Theatre", "url": "https://www.theannoyance.com/"},
+  {"name": "Second City", "url": "https://www.secondcity.com/"},
+  {"name": "CHIRP Radio", "url": "https://chirpradio.org/"},
+  {"name": "Ask a Punk Chicago", "url": "https://chicago.askapunk.net/"},
+  {"name": "OutXOut", "url": "https://outxout.com/"},
+  {"name": "Illinois DNR", "url": "https://dnr.illinois.gov/"},
+  {"name": "Revolution Brewing", "url": "https://revolution-brewing.myshopify.com/"}
+ ]
+}
